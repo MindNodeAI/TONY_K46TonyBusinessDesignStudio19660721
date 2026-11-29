@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TONY STUDIO｜設計創新 Skill 互動課程平台 v1.5</title>
+  <title>TONY STUDIO｜設計創新 Skill 互動課程平台 v1.6</title>
 
   <!-- Google Fonts: 思源宋體 + 思源黑體 + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +15,11 @@
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- KaTeX (LaTeX Math Rendering) & Mermaid.js (Flowcharts & Diagrams) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.3/dist/mermaid.min.js"></script>
 
   <!-- Pure Frontend Packaging & Document Export Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
@@ -134,7 +139,6 @@
       color: var(--tony-ink-950);
     }
 
-    /* Custom scrollbars */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #D6D0C4; border-radius: 999px; }
@@ -163,6 +167,34 @@
       font-weight: 700;
     }
 
+    /* KaTeX & Mermaid Visual Polish */
+    .katex-block-box {
+      background: #FCFBF8;
+      border: 1px solid #EFE0B8;
+      border-left: 3px solid #C89B3C;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 10px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .katex { font-size: 1.02em; }
+    .mermaid-box {
+      background: #FCFBF8;
+      border: 1px solid #E5E1D8;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 10px 0;
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .mermaid-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
     .hidden-tab { display: none !important; }
   </style>
 </head>
@@ -179,9 +211,9 @@
         <div>
           <div class="flex items-center gap-1.5">
             <span class="font-serif-display font-black text-[#0B1120] text-base leading-none">TONY STUDIO</span>
-            <span class="font-mono-code text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FBF5E6] text-[#B48327] border border-[#EFE0B8]">v1.5</span>
+            <span class="font-mono-code text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FBF5E6] text-[#B48327] border border-[#EFE0B8]">v1.6</span>
           </div>
-          <div class="text-[11px] text-[#64748B] font-medium mt-0.5 hidden sm:block">設計創新 Skill 互動課程平台</div>
+          <div class="text-[11px] text-[#64748B] font-medium mt-0.5 hidden sm:block">設計創新與商業決策 Skill 互動課程平台</div>
         </div>
       </button>
 
@@ -205,7 +237,7 @@
         </button>
       </nav>
 
-      <!-- Right Controls: Cloud Status + API Key + Teacher Mode -->
+      <!-- Right Controls -->
       <div class="flex items-center gap-2 shrink-0">
         <button type="button" id="fb-status-btn" onclick="openRulesModal()" title="查看 Firebase 雲端連線與規則" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-[#E5E1D8] text-[11px] font-bold text-[#334155] hover:border-[#C89B3C] transition">
           <span id="fb-status-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
@@ -242,45 +274,53 @@
       <!-- Editorial Academy Hero -->
       <div class="rounded-2xl bg-[#0B1120] text-white p-6 sm:p-10 relative overflow-hidden border border-[#C89B3C]/30 shadow-xl">
         <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[#C89B3C]/10 blur-3xl pointer-events-none"></div>
-        <div class="absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-blue-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-teal-500/10 blur-3xl pointer-events-none"></div>
 
-        <div class="relative z-10 max-w-3xl space-y-4">
+        <div class="relative z-10 max-w-4xl space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#C89B3C]/40 text-[#E5C068] text-xs font-bold tracking-wide">
             <i data-lucide="award" class="w-3.5 h-3.5"></i>
-            TONY STUDIO｜AI 品牌全媒體學院 設計創新教材系統
+            TONY STUDIO｜AI 品牌全媒體學院 設計創新與商業決策教材系統
           </div>
           <h1 class="font-serif-display text-2xl sm:text-4xl font-black leading-tight tracking-tight">
-            從思維破框到未來商店落地，<br class="hidden sm:inline" />打造可下載、可互動的 AI 創新 Skill 課堂
+            從破框洞察、未來商店落地，<br class="hidden sm:inline" />到五階段預測性運作商業決策實驗
           </h1>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            採用「<strong>外帶完整 .zip 技能包</strong>（ChatGPT / Gemini 零成本執行）」與「<strong>內建 AI 互動實驗室</strong>（自帶 API Key 全程共創＋生成 4 張空間圖＋匯出 Word / PDF / PPT）」雙軌教學架構。
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
+            採用「<strong>外帶完整 .zip 技能包</strong>（ChatGPT / Gemini 零成本執行）」與「<strong>內建 AI 互動實驗室</strong>（自帶 API Key 全程共創＋視覺生圖＋一鍵匯出顧問級 Word / PDF / PPT）」雙軌教學架構。
           </p>
-          <div class="flex flex-wrap gap-3 pt-2">
-            <button type="button" onclick="openSkillInLab('M01')" class="tony-btn-gold px-5 py-3 rounded-xl text-sm font-bold flex items-center gap-2 shadow-lg">
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <button type="button" onclick="openSkillInLab('M01')" class="tony-btn-gold px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shadow-lg">
               <i data-lucide="store" class="w-4 h-4"></i>
-              實作 M01 未來商店創造師 v1.5
+              M01 未來商店創造師 v1.5
             </button>
-            <button type="button" onclick="openSkillInLab('M-10')" class="px-5 py-3 rounded-xl text-sm font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition flex items-center gap-2">
+            <button type="button" onclick="openSkillInLab('M-10')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition flex items-center gap-2">
               <i data-lucide="compass" class="w-4 h-4 text-[#E5C068]"></i>
-              實作 M-10 已知事物再理解
+              M-10 已知事物再理解
+            </button>
+            <button type="button" onclick="openSkillInLab('PD01')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-teal-500/20 hover:bg-teal-500/30 text-teal-200 border border-teal-400/40 transition flex items-center gap-2">
+              <i data-lucide="activity" class="w-4 h-4 text-teal-300"></i>
+              PD01 預測性運作五階段實驗室 v1.1.1
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Recommended Learning Path -->
-      <div class="tony-card p-5 sm:p-6 bg-[#FCFBF8]">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <!-- Recommended 3-Stage Learning Path -->
+      <div class="tony-card p-5 sm:p-6 bg-[#FCFBF8] space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="space-y-1">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-[#B48327]">推薦課堂串聯路徑｜Innovation Pathway</div>
-            <h2 class="font-serif-display text-lg font-black text-[#0B1120]">兩階段完成從「重新定義價值」到「商業空間具象化」</h2>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#B48327]">推薦課堂串聯路徑｜Innovation to Predictive Operations</div>
+            <h2 class="font-serif-display text-lg font-black text-[#0B1120]">三階段完成「破框發想 → 商業落地 → 數據決策運作」</h2>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-            <span class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200">Step 1：M-10 已知事物再理解（破框洞察）</span>
+            <span class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200">1. M-10 已知事物再理解（破框洞察）</span>
             <i data-lucide="arrow-right" class="w-4 h-4 text-[#C89B3C]"></i>
-            <span class="px-3 py-1.5 rounded-lg bg-[#FBF5E6] text-[#8A6116] border border-[#EFE0B8]">Step 2：M01 未來商店創造師 v1.5（空間＋行銷落地）</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#FBF5E6] text-[#8A6116] border border-[#EFE0B8]">2. M01 未來商店創造師（空間＋行銷）</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-[#C89B3C]"></i>
+            <span class="px-3 py-1.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200">3. PD01 預測性運作實驗室（決策驗證）</span>
           </div>
         </div>
+        <!-- Mermaid 3-Stage Visual Architecture -->
+        <div id="hub-mermaid-path" class="mermaid-box"></div>
       </div>
 
       <!-- Skill Cards Grid -->
@@ -290,7 +330,7 @@
             <i data-lucide="book-open" class="w-5 h-5 text-[#C89B3C]"></i>
             已發布課程 Skill 技能庫
           </h2>
-          <span id="hub-skill-count" class="font-mono-code text-xs font-bold text-[#64748B]">共 2 個模組</span>
+          <span id="hub-skill-count" class="font-mono-code text-xs font-bold text-[#64748B]">共 3 個模組</span>
         </div>
         <div id="hub-skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
@@ -313,7 +353,7 @@
           <div id="lab-skill-switcher" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <!-- Teacher Mode Banner (hidden unless Teacher Mode is ON) -->
+        <!-- Teacher Mode Banner -->
         <div id="lab-teacher-banner" class="hidden rounded-xl bg-[#FBF5E6] border border-[#EFE0B8] border-l-4 border-l-[#C89B3C] p-4 text-xs text-[#6B4C11] leading-relaxed">
           <div class="font-bold text-[#0B1120] mb-1 flex items-center gap-1.5">
             <i data-lucide="graduation-cap" class="w-4 h-4 text-[#B48327]"></i>
@@ -322,26 +362,30 @@
           <p id="lab-teacher-notes"></p>
         </div>
 
-        <!-- Mode Pills -->
+        <!-- Mode Pills (auto 3-col or 4-col) -->
         <div class="space-y-2">
           <div class="text-xs font-bold text-[#334155]">選擇教學／實作模式：</div>
           <div id="lab-modes-container" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
         </div>
       </div>
 
-      <!-- 12-Col Grid: Left 7 (Stepper + Parameter Canvas), Right 5 (Prompt Terminal + Deliverables) -->
+      <!-- 12-Col Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- Left 7 -->
         <div class="lg:col-span-7 space-y-6">
           <!-- Workflow Stepper -->
           <div class="tony-card p-5 space-y-4">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <h2 class="text-sm font-bold text-[#0B1120] flex items-center gap-2">
                 <i data-lucide="list-ordered" class="w-4 h-4 text-[#C89B3C]"></i>
-                引導式實作流程（點擊查看步驟要點）
+                引導式實作流程與架構圖（點擊查看步驟要點）
               </h2>
               <span id="lab-standard-badge" class="font-mono-code text-[11px] text-[#64748B]">TONY-5E</span>
             </div>
+            <!-- Mermaid Workflow Diagram -->
+            <div id="lab-mermaid-flow" class="mermaid-box"></div>
+            <!-- KaTeX Methodology / Quantitative Formula Card -->
+            <div id="lab-katex-formula" class="rounded-xl bg-[#FCFBF8] border border-[#EFE0B8] p-3.5 space-y-1.5"></div>
             <div id="lab-steps-list" class="space-y-2"></div>
           </div>
 
@@ -396,7 +440,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: AI INTERACTIVE LAB (AI 互動實驗室 BYOK) ==================== -->
+    <!-- ==================== TAB 3: AI INTERACTIVE LAB (BYOK) ==================== -->
     <section id="tab-ai" class="hidden-tab space-y-5">
       <!-- Lab Top Control Bar -->
       <div class="tony-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
@@ -409,7 +453,7 @@
               <h1 class="font-serif-display text-lg font-black text-[#0B1120]">AI 互動實驗室（BYOK 共創空間）</h1>
               <span id="ai-lab-skill-badge" class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded bg-[#FBF5E6] text-[#B48327] border border-[#EFE0B8]">M01 未來商店創造師 v1.5</span>
             </div>
-            <p class="text-[11px] text-[#64748B]">全程可視、可點選推進、可生成 4 張空間圖說並直接匯出顧問級 Word / PDF / PPT</p>
+            <p class="text-[11px] text-[#64748B]">全程可視、可點選推進、可生成視覺圖說並直接匯出顧問級 Word / PDF / PPT</p>
           </div>
         </div>
 
@@ -437,14 +481,14 @@
         </div>
       </div>
 
-      <!-- Main Split Workspace: Left 6 (Chat) + Right 6 (Proposal Editor + Visual Gallery) -->
+      <!-- Main Split Workspace -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <!-- Left 6: Interactive Chat -->
         <div class="lg:col-span-6 tony-card flex flex-col overflow-hidden h-[620px] lg:h-[760px]">
           <div class="px-4 py-3 border-b border-[#E5E1D8] bg-[#FCFBF8] flex items-center justify-between">
             <div class="flex items-center gap-2 text-xs font-bold text-[#0B1120]">
               <i data-lucide="messages-square" class="w-4 h-4 text-[#C89B3C]"></i>
-              AI 創新導師共創對話
+              AI 創新／決策教練共創對話
             </div>
             <span id="ai-key-inline-status" class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">尚未設定自帶 API Key</span>
           </div>
@@ -457,24 +501,16 @@
                 歡迎進入 TONY STUDIO AI 互動實驗室！
               </div>
               <p>請先點擊右上角<strong>「設定自帶 API Key」</strong>貼上您的 Google AI Studio API Key（僅存於本機瀏覽器，絕不上傳雲端），再點擊上方<strong>「載入工作坊參數啟動」</strong>或在下方直接輸入想法開始共創。</p>
-              <p class="text-[11px] text-[#64748B]">💡 提示：討論過程中隨時可以點擊<strong>「生成 1 外觀＋3 室內分區圖」</strong>，或點擊右側<strong>「一鍵彙整顧問級完整企劃書」</strong>直接匯出正式 Word / PDF / PPT！</p>
+              <p class="text-[11px] text-[#64748B]">💡 提示：討論過程中隨時可以點擊右側<strong>「一鍵彙整顧問級完整企劃書／結案報告」</strong>直接匯出正式 Word / PDF / PPT！</p>
             </div>
           </div>
 
-          <!-- Quick Interactive Action Pills -->
-          <div class="px-4 py-2.5 border-t border-[#E5E1D8] bg-[#F7F5F0] flex flex-wrap gap-1.5">
-            <button type="button" onclick="sendAiMessage('我選擇方案 1，請幫我進入下一階段深化細節。')" class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E1D8] hover:border-[#C89B3C] text-[11px] font-bold text-[#334155] transition">✓ 選擇方案 1</button>
-            <button type="button" onclick="sendAiMessage('我喜歡方案 2 和方案 3 的亮點，請幫我混搭成一個更獨特的新概念。')" class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E1D8] hover:border-[#C89B3C] text-[11px] font-bold text-[#334155] transition">✦ 混搭優化</button>
-            <button type="button" onclick="sendAiMessage('這個方向很棒，請進入下一個步驟，並明確標示 [FACT] 與 [ASSUMPTION]。')" class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E1D8] hover:border-[#C89B3C] text-[11px] font-bold text-[#334155] transition">→ 進入下一階段</button>
-            <button type="button" id="ai-gen-visual-btn" onclick="generateAiVisual()" class="px-2.5 py-1 rounded-lg bg-[#0B1120] hover:bg-[#1E293B] text-[#E5C068] text-[11px] font-bold flex items-center gap-1 transition">
-              <i data-lucide="image-plus" class="w-3 h-3"></i>
-              <span id="ai-gen-visual-btn-label">生成 1 外觀＋3 室內分區圖</span>
-            </button>
-          </div>
+          <!-- Dynamic Quick Interactive Action Pills (Adapts to M01 / M-10 / PD01) -->
+          <div id="ai-quick-actions" class="px-4 py-2.5 border-t border-[#E5E1D8] bg-[#F7F5F0] flex flex-wrap gap-1.5"></div>
 
           <!-- Chat Input -->
           <div class="p-3 border-t border-[#E5E1D8] bg-white flex items-end gap-2">
-            <textarea id="ai-chat-input" rows="2" onkeydown="handleAiInputKeydown(event)" placeholder="輸入你的創意想法、選擇或修改需求... (Enter 送出，Shift+Enter 換行)" class="tony-input flex-1 px-3 py-2 text-xs resize-none"></textarea>
+            <textarea id="ai-chat-input" rows="2" onkeydown="handleAiInputKeydown(event)" placeholder="輸入你的創意想法、決策選擇或修改需求... (Enter 送出，Shift+Enter 換行)" class="tony-input flex-1 px-3 py-2 text-xs resize-none"></textarea>
             <button type="button" id="ai-send-btn" onclick="sendAiMessage()" class="tony-btn-primary px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shrink-0 h-[54px]">
               <i data-lucide="send" class="w-3.5 h-3.5 text-[#E5C068]"></i>
               送出
@@ -490,7 +526,7 @@
               <div>
                 <h2 class="text-sm font-bold text-[#0B1120] flex items-center gap-2">
                   <i data-lucide="file-text" class="w-4 h-4 text-[#C89B3C]"></i>
-                  顧問級企劃書編輯與三件套匯出
+                  顧問級企劃書／決策成果報告與三件套匯出
                 </h2>
                 <div id="proposal-stats" class="font-mono-code text-[10.5px] text-[#64748B] mt-0.5">0 字 · 0 章節 · 0 表格</div>
               </div>
@@ -510,14 +546,14 @@
             <!-- One-click Professional Proposal Synthesis CTA -->
             <button type="button" id="btn-synthesize-proposal" onclick="generateProfessionalProposal()" class="tony-btn-gold w-full py-2.5 px-4 rounded-xl text-xs font-black flex items-center justify-center gap-2 shadow-sm">
               <i data-lucide="wand-sparkles" class="w-4 h-4"></i>
-              一鍵彙整顧問級完整企劃書（含專業表格與 4 張空間圖說）
+              <span id="btn-synthesize-label">一鍵彙整顧問級完整企劃書（含專業表格與視覺圖說）</span>
             </button>
 
             <!-- Preview Container -->
             <div id="proposal-preview-pane" class="rounded-xl border border-[#E5E1D8] bg-white p-4 max-h-[380px] overflow-y-auto text-xs leading-relaxed"></div>
 
             <!-- Source Editor Container -->
-            <textarea id="ai-canvas-textarea" oninput="syncCanvasText(this.value)" rows="14" placeholder="# 企劃書標題&#10;&#10;可直接在此編修 Markdown 企劃書，或點擊上方按鈕由 AI 自動彙整顧問級完整企劃書..." class="hidden tony-input w-full p-3.5 text-xs font-mono-code leading-relaxed resize-y"></textarea>
+            <textarea id="ai-canvas-textarea" oninput="syncCanvasText(this.value)" rows="14" placeholder="# 企劃書／決策報告標題&#10;&#10;可直接在此編修 Markdown，或點擊上方按鈕由 AI 自動彙整完整定稿..." class="hidden tony-input w-full p-3.5 text-xs font-mono-code leading-relaxed resize-y"></textarea>
 
             <!-- Export Buttons Bar -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
@@ -545,7 +581,7 @@
             <div class="flex items-center justify-between border-b border-[#E5E1D8] pb-2.5">
               <h2 class="text-sm font-bold text-[#0B1120] flex items-center gap-2">
                 <i data-lucide="palette" class="w-4 h-4 text-[#C89B3C]"></i>
-                AI 空間視覺與分區圖庫
+                AI 視覺概念與空間圖庫
               </h2>
               <button type="button" onclick="generateAiVisual()" class="text-[11px] font-bold text-[#B48327] hover:underline flex items-center gap-1">
                 <i data-lucide="sparkles" class="w-3 h-3"></i>
@@ -560,14 +596,13 @@
 
     <!-- ==================== TAB 4: ADMIN CMS (後台管理中心) ==================== -->
     <section id="tab-admin" class="hidden-tab space-y-6">
-      <!-- Top Admin Header -->
       <div class="tony-card p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 class="font-serif-display text-xl font-black text-[#0B1120] flex items-center gap-2">
             <i data-lucide="database" class="w-5 h-5 text-[#C89B3C]"></i>
             後台 Skill 與雲端素材管理中心（Firebase Firestore + Storage）
           </h1>
-          <p class="text-xs text-[#64748B] mt-0.5">直接線上編輯 Skill、上傳新版 `.zip` 套件與 6 款台灣空店面高清實景圖，所有變更即時同步至學員前台。</p>
+          <p class="text-xs text-[#64748B] mt-0.5">直接線上編輯 Skill、上傳新版 `.zip` 套件（如 M01 / M-10 / PD01）與 6 款台灣空店面高清實景圖，所有變更即時同步至學員前台。</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" onclick="openRulesModal()" class="px-3 py-2 rounded-xl bg-[#FBF5E6] border border-[#EFE0B8] text-xs font-bold text-[#8A6116] flex items-center gap-1.5">
@@ -580,14 +615,12 @@
           </button>
           <button type="button" onclick="resetDefaultData()" class="px-3 py-2 rounded-xl bg-white border border-[#E5E1D8] hover:border-red-300 hover:text-red-600 text-xs font-bold text-[#64748B] flex items-center gap-1.5">
             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-            重設為 v1.5 預設資料
+            重設為 v1.6 預設資料
           </button>
         </div>
       </div>
 
-      <!-- Admin Split: Skill List + Skill Editor -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Skill List (4 cols) -->
         <div class="lg:col-span-4 space-y-4">
           <div class="tony-card p-4 space-y-3">
             <div class="text-xs font-bold text-[#0B1120]">已納管 Skill 清單</div>
@@ -603,7 +636,6 @@
           </div>
         </div>
 
-        <!-- Skill Editor (8 cols) -->
         <div class="lg:col-span-8 tony-card p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E1D8] pb-3">
             <h2 class="text-sm font-bold text-[#0B1120]">編輯 Skill 設定與官方 `.zip` 技能包</h2>
@@ -630,7 +662,7 @@
               <input id="ed-version" type="text" class="tony-input w-full px-3 py-2 font-mono-code" />
             </div>
             <div>
-              <label class="block font-bold text-[#334155] mb-1">創新階段</label>
+              <label class="block font-bold text-[#334155] mb-1">創新／決策階段</label>
               <input id="ed-stage" type="text" class="tony-input w-full px-3 py-2" />
             </div>
             <div>
@@ -651,7 +683,6 @@
             <input id="ed-subtitle" type="text" class="tony-input w-full px-3 py-2" />
           </div>
 
-          <!-- Official ZIP Upload Box -->
           <div class="rounded-xl bg-[#F7F5F0] border border-[#E5E1D8] p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
             <div>
               <div class="font-bold text-[#0B1120] flex items-center gap-1.5">
@@ -660,13 +691,11 @@
               </div>
               <div id="ed-zip-status" class="text-[11px] text-[#64748B] mt-0.5">尚未上傳官方 .zip（前台將自動即時打包）</div>
             </div>
-            <div class="flex items-center gap-2">
-              <label class="tony-btn-primary px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer flex items-center gap-1.5">
-                <i data-lucide="upload-cloud" class="w-3.5 h-3.5 text-[#E5C068]"></i>
-                上傳 .zip 檔案
-                <input type="file" accept=".zip" onchange="handleZipUpload(event)" class="hidden" />
-              </label>
-            </div>
+            <label class="tony-btn-primary px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer flex items-center gap-1.5">
+              <i data-lucide="upload-cloud" class="w-3.5 h-3.5 text-[#E5C068]"></i>
+              上傳 .zip 檔案
+              <input type="file" accept=".zip" onchange="handleZipUpload(event)" class="hidden" />
+            </label>
           </div>
 
           <div class="text-xs">
@@ -681,7 +710,7 @@
         </div>
       </div>
 
-      <!-- M01 Taiwanese Storefront Real Image Gallery Manager (Firebase Storage) -->
+      <!-- M01 Taiwanese Storefront Real Image Gallery Manager -->
       <div class="tony-card p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E1D8] pb-3">
           <div>
@@ -700,7 +729,7 @@
 
   <!-- ==================== MODALS ==================== -->
 
-  <!-- API Key Modal (BYOK) -->
+  <!-- API Key Modal -->
   <div id="apikey-modal" class="hidden fixed inset-0 z-50 bg-[#0B1120]/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="tony-card max-w-md w-full p-6 space-y-4">
       <div class="flex items-center justify-between">
@@ -730,7 +759,7 @@
       <div class="px-5 py-3.5 border-b border-[#E5E1D8] bg-[#FCFBF8] flex flex-wrap items-center justify-between gap-2">
         <div class="font-serif-display font-black text-[#0B1120] flex items-center gap-2">
           <i data-lucide="file-edit" class="w-4 h-4 text-[#C89B3C]"></i>
-          全螢幕雙欄企劃書編修與即時預覽
+          全螢幕雙欄報告編修與即時預覽
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" onclick="exportProposalWord()" class="px-3 py-1.5 rounded-lg bg-[#0B1120] text-white text-xs font-bold">匯出 Word</button>
@@ -793,13 +822,9 @@ service cloud.firestore {
     <span id="toast-message"></span>
   </div>
 
-  <!-- ==================== APPLICATION SCRIPT (ES MODULE + FIREBASE v11) ==================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getFirestore, doc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-    import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
-
-    // ==================== 1. FIREBASE CONFIG ====================
+  <!-- ==================== APPLICATION SCRIPT (SYNC UI + ASYNC FIREBASE v11) ==================== -->
+  <script>
+    // ==================== 1. FIREBASE CONFIG & DYNAMIC HANDLES ====================
     const firebaseConfig = {
       apiKey: "AIzaSyA82-hSLw0Hek8WQFRBzyZHl-Lwes4pd2Y",
       authDomain: "k46-tonystudio-design-creation.firebaseapp.com",
@@ -812,9 +837,15 @@ service cloud.firestore {
 
     let db = null;
     let storage = null;
-    let firebaseReady = false;
+    let fbDoc = null;
+    let fbSetDoc = null;
+    let fbCollection = null;
+    let fbOnSnapshot = null;
+    let fbStorageRef = null;
+    let fbUploadBytesResumable = null;
+    let fbGetDownloadURL = null;
 
-    // ==================== 2. DEFAULT DATA (M01 v1.5 + M-10 v1.2.5 + 6 Taiwanese Storefronts) ====================
+    // ==================== 2. STATIC REFERENCE DATA ====================
     const DEFAULT_STOREFRONTS = [
       { id: "01", name: "社區騎樓店面", file: "assets/01-residential-arcade.png", desc: "台灣都會常見磁磚騎樓、鐵捲門與玻璃落地門，適合鄰里生活與日常服務品牌", imageUrl: "" },
       { id: "02", name: "寬面商業轉角店", file: "assets/02-wide-commercial.png", desc: "大面寬純白招牌與黑框通透櫥窗，適合旗艦體驗店與都會選品品牌", imageUrl: "" },
@@ -824,6 +855,39 @@ service cloud.firestore {
       { id: "06", name: "台灣老街紅磚拱廊", file: "assets/06-historic-brick-arcade.png", desc: "經典紅磚圓拱亭仔腳與格紋拉門，極具歷史工藝底蘊，適合工藝與新舊融合品牌", imageUrl: "" }
     ];
 
+    const PD01_CASES = [
+      { id: "1", title: "1 需求預測", scenario: "連鎖咖啡店預估下月銷量與備貨", data: "每週銷售、假日、促銷、缺貨紀錄", output: "需求區間與備貨決策", kpi: "MAE、缺貨率、報廢率" },
+      { id: "2", title: "2 顧客分群", scenario: "會員回購提升與 RFM 分群驗證", data: "去識別化會員ID、最近購買、次數、金額", output: "RFM分群與分群策略（非預測模型）", kpi: "分群穩定性、回購率、增量效果" },
+      { id: "3", title: "3 數據洞察", scenario: "門市營收下滑診斷與異常追蹤", data: "店別、週別、客流、客單價", output: "異常診斷與待驗證假設清單", kpi: "異常檢出率、假設驗證完成率" },
+      { id: "4", title: "4 行銷決策", scenario: "有限預算促銷配置與增量 ROI", data: "通路成本、曝光、轉換、毛利", output: "三種預算配置方案（區分相關與因果）", kpi: "增量利潤、ROI、獲客成本" },
+      { id: "5", title: "5 AI 導入", scenario: "客服與行銷流程 90 天轉型試點", data: "流程時間、錯誤率、需求與權限", output: "90天試點計畫、風險治理與效益驗證", kpi: "節省工時、品質、風險事件數" },
+      { id: "6", title: "6 跨主題整合", scenario: "整合需求預測、分群與促銷預算之綜合決策", data: "跨部門營運與去識別化客戶資料", output: "端到端預測性運作藍圖", kpi: "多維度營運與決策品質 KPI" }
+    ];
+
+    const PD01_SHOCKS = [
+      "無衝擊事件（標準流程演練）",
+      "競爭對手突然降價 15%（純教學假設）",
+      "供應商交期延長 2 週（純教學假設）",
+      "會員資料缺失 20%（純教學假設）",
+      "促銷轉換率不如預期（純教學假設）",
+      "AI 模型在新客群出現明顯偏差（純教學假設）"
+    ];
+
+    const PD01_D_TIMEBOX = [
+      { stage: "SENSE", time: "00:00–00:45", sec: "45秒", q: "成長訊號是否等於因果？", fb: "事實與假設分離" },
+      { stage: "PREDICT", time: "00:45–01:45", sec: "60秒", q: "接受基準預測或需要比較？", fb: "基準線與誤差" },
+      { stage: "SIMULATE", time: "01:45–03:00", sec: "75秒", q: "保守／基準／積極／先查補貨彈性？", fb: "三情境與成本風險" },
+      { stage: "ACT", time: "03:00–04:15", sec: "75秒", q: "人工／人機協作／條件自動／高度自主？", fb: "權責與 KPI" },
+      { stage: "LEARN", time: "04:15–05:00", sec: "45秒", q: "提高備貨／換模型／持續學習／觀察？", fb: "三類誤差與改善" }
+    ];
+
+    const PD01_REF_FILES = {
+      casebook: `# 五大案例與課堂操作建議\n\n| 案例 | 情境 | 可用資料 | 核心輸出 | 驗證指標 |\n|---|---|---|---|---|\n| 需求預測 | 連鎖咖啡店預估下月銷量 | 每週銷售、假日、促銷、缺貨 | 需求區間與備貨決策 | MAE、缺貨率、報廢率 |\n| 顧客分群 | 會員回購提升 | 去識別化會員ID、最近購買、次數、金額 | RFM分群與分群策略 | 分群穩定性、回購率、增量效果 |\n| 數據洞察 | 門市營收下滑 | 店別、週別、客流、客單價 | 異常診斷與假設清單 | 異常檢出、假設驗證 |\n| 行銷決策 | 有限預算促銷配置 | 通路成本、曝光、轉換、毛利 | 三種預算方案 | 增量利潤、ROI、獲客成本 |\n| AI導入 | 客服與行銷流程轉型 | 流程時間、錯誤率、需求與權限 | 90天試點計畫 | 節省工時、品質、風險事件 |\n\n## 情境衝擊卡\n- 競爭對手突然降價 15%（純教學假設）\n- 供應商交期延長 2 週（純教學假設）\n- 會員資料缺失 20%（純教學假設）\n- 促銷轉換率不如預期（純教學假設）\n- AI 模型在新客群出現明顯偏差（純教學假設）`,
+      dModeScript: `# D 模式 5 分鐘教師腳本 v1.1\n\n| 時間 | 階段 | 一題決策 | 教師回饋 |\n|---|---|---|---|\n| 00:00–00:45 | SENSE | 成長訊號是否等於因果？ | 事實與假設分離 |\n| 00:45–01:45 | PREDICT | 接受基準預測或需要比較？ | 基準線與誤差 |\n| 01:45–03:00 | SIMULATE | 保守／基準／積極／先查補貨彈性？ | 三情境與成本風險 |\n| 03:00–04:15 | ACT | 人工／人機協作／條件自動／高度自主？ | 權責與KPI |\n| 04:15–05:00 | LEARN | 提高備貨／換模型／持續學習／觀察？ | 三類誤差與改善 |`,
+      reportTemplate: `# PD01 v1.1 最終成果 Word 報告模板\n\n## 封面\n標題、案例、學員／小組、日期、資料類型、TONY Studio。\n\n## 一頁式預測性運作決策摘要（獨立頁）\n商業問題／資料來源／五階段決策摘要／關鍵 KPI／風險／下一輪建議。\n\n## 01 SENSE 訊號卡\n事實、訊號、假設、缺口、資料驗證 G1–G2。\n\n## 02 PREDICT 預測卡\n預測對象、期間、方法、公式、基準、回測、誤差與限制 G3。\n\n## 03 SIMULATE 情境比較卡\n保守、基準、樂觀；需求、資源、成本、未滿足需求、敏感因子與選擇理由 G4–G5。\n\n## 04 ACT 行動卡\n採購／資源、角色、AI 授權、預警門檻、KPI、人工核准與回退。\n\n## 05 LEARN 學習卡\n實績或合成結果標記、APE/MAPE 適用條件、需求滿足率、預測／決策／執行誤差、下一輪措施。\n\n## 學習評分\n問題定義、證據品質、方法合理性、決策可執行性、回饋設計，各 0–4 分乘以5，附評分依據；不足證據標示未評分。\n\n頁尾：TONY Studio｜Human Insight, AI Amplified.`
+    };
+
+    // ==================== 3. DEFAULT SKILLS (M01 v1.5 + M-10 v1.2.5 + PD01 v1.1.1) ====================
     const DEFAULT_SKILLS = [
       {
         code: "M01",
@@ -890,15 +954,7 @@ description: 引導學生利用 6 款台灣在地空店面照片或自備照片�
   - 第二章 現況、目標客群（Persona）與競品／替代選項診斷（含 Markdown 比較表）
   - 第三章 品牌定位、核心主張與策略取捨
   - 第四章 顧客旅程（Awareness→Consideration→Conversion→Retention→Advocacy）與線上線下整合推廣計畫（含 Markdown 表格）
-  - 第五章 預算與人力配置（含稅費與人力口徑假設）、90 天推進時程、KPI 定義與資料來源表、風險觸發條件與應對矩陣（皆必用 Markdown 表格呈現）。
-
-## 內建 6 款台灣在地空店面素材（assets/）
-- 01-residential-arcade.png（社區騎樓店面）
-- 02-wide-commercial.png（寬面商業轉角店）
-- 03-corner-glazing.png（雙面採光街角店）
-- 04-rural-granary.png（農村紅磚閒置穀倉）
-- 05-military-village-house.png（眷村老宅前院店）
-- 06-historic-brick-arcade.png（台灣老街紅磚拱廊）`
+  - 第五章 預算與人力配置（含稅費與人力口徑假設）、90 天推進時程、KPI 定義與資料來源表、風險觸發條件與應對矩陣（皆必用 Markdown 表格呈現）。`
       },
       {
         code: "M-10",
@@ -957,17 +1013,88 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
 4. 重組用途與價值單位（功能延伸、類別轉換、商業重組）
 5. 拉開創意差異並收斂（3–5 個實質差異概念，至少一項跨產業類別）
 6. 轉成提案與低成本驗證實驗
-7. 製作三件套概念成果（概念情境圖、細化 Word 企劃書、PPT 簡報，含數位 AI 治理、ESG 設計與 KPI 定義）
+7. 製作三件套概念成果（概念情境圖、細化 Word 企劃書、PPT 簡報，含數位 AI 治理、ESG 設計與 KPI 定義）`
+      },
+      {
+        code: "PD01",
+        name: "tony-ai-predictive-operations-lab",
+        title: "TONY AI 預測性運作五階段互動實驗室",
+        subtitle: "以 SENSE → PREDICT → SIMULATE → ACT → LEARN 五階段，引導完成需求預測、顧客分群、數據洞察、行銷決策與 AI 導入商業決策實驗。",
+        version: "1.1.1",
+        standard: "SENSE-LEARN × G1-G5 驗證閘門",
+        stage: "預測決策",
+        accentBar: "from-teal-600 to-cyan-600",
+        icon: "activity",
+        status: "published",
+        estimatedTime: "90 分鐘（D模式 5 分鐘示範）",
+        zipUrl: "",
+        zipName: "",
+        teacherNotes: "【講師觀察重點與課堂節奏】1. 建議 90 分鐘：引導 10m → 感知 15m → 預測 15m → 模擬 20m → 行動 15m → 回饋 10m → 分享 5m。2. 觀察學員是否區分資料與假設、是否把 RFM 分群誤認成預測模型、是否使用基準線與解釋不確定性。3. C 模式在第三階段後插入「情境衝擊卡」；D 模式採 5 分鐘時間盒（45s/60s/75s/75s/45s）一次結案。",
+        modes: [
+          { code: "A", label: "A｜引導體驗（預設）", desc: "新手逐題問答，每階段確認後推進。" },
+          { code: "B", label: "B｜企業實戰", desc: "帶入企業自有資料或真實營運問題。" },
+          { code: "C", label: "C｜教學挑戰", desc: "小組競賽，第三階段後插入情境衝擊卡。" },
+          { code: "D", label: "D｜快速示範（5分鐘）", desc: "教師 5 分鐘時間盒預載案例，五題快問快答一次結案。" }
+        ],
+        steps: [
+          { title: "1. SENSE 感知訊號（45秒）", detail: "界定產業、角色、目標決策與時間窗；檢核 G1 來源與 G2 品質（缺漏、極端值、缺貨截尾），輸出《訊號卡》。" },
+          { title: "2. PREDICT 預測可能（60秒）", detail: "指定預測對象、基準線與誤差指標（MAE/MAPE 適用條件）；區分預測、描述性分群與因果，通過 G3 閘門並輸出《預測卡》。" },
+          { title: "3. SIMULATE 模擬情境（75秒）", detail: "建立保守／基準／樂觀三情境，明示敏感因子與成本取捨；C 模式於此觸發情境衝擊卡，通過 G4–G5 並輸出《情境比較卡》。" },
+          { title: "4. ACT 採取行動（75秒）", detail: "制定 30/60/90 天計畫，明確權責角色、AI 授權層級、預警門檻、KPI、人工審核點與回退機制，輸出《行動卡》。" },
+          { title: "5. LEARN 回饋學習（45秒）", detail: "選擇虛擬結果演練或建立追蹤表；分離預測／決策／執行三類誤差，進行五維度百分制評分並交付《學習卡》與正式 Word 報告。" }
+        ],
+        deliverables: [
+          "《一頁式預測性運作決策摘要》（獨立頁）",
+          "五階段完整成果卡：訊號卡 / 預測卡 / 情境比較卡 / 行動卡 / 學習卡",
+          "G1–G5 資料驗證閘門（真實資料 / 合成教學資料 / 明示假設 / 未知標記）",
+          "五維度百分制決策品質評分（0–4 分×5＝100 分制，附學員回答證據）",
+          "改善行動表（負責人、期限、驗收 KPI、觸發條件與回退機制）",
+          "正式成果檔案交付：PD01 Word (.docx)、PDF (.pdf) 與簡報 (.pptx)"
+        ],
+        rawMd: `---
+skill_code: "PD01"
+name: "tony-ai-predictive-operations-lab"
+title: "TONY AI 預測性運作五階段互動實驗室"
+version: "1.1.1"
+description: 以五階段感知、預測、模擬、行動、學習引導學員完成需求預測、顧客分群、數據洞察、行銷決策與 AI 導入的互動式商業決策實驗。適用於工研院商業AI培訓、企業內訓與團隊競賽。
+---
 
-## G1–G6 品質護欄
-- 區分已知事實 [FACT] 與推論假設 [ASSUMPTION]
-- 不可只換名稱未改變價值；不可杜撰成效數據。`
+## 強制啟動宣言與授權治理（2026-11-12）
+
+每次正式啟動本 Skill（含同一對話重新啟動、示範、引導、直接製作及檢核模式），第一段使用者可見回應必須先完整、逐字顯示以下宣言；不得省略、摘要、改寫或放在選單、問題及任務成果之後：
+
+原創設計與開發：TONY 楊文澤老師
+
+使用或引用本Skill及教材時，請保留創作者署名與版本資訊。除法令允許或另有書面授權外，不得移除署名、冒稱自行開發，或公開散布、轉售、轉授權原始套件與教材；另行開課、講師培訓及超出約定範圍的使用，須先取得相關權利人的書面授權。正式授權對象、期限及範圍另行確認，本聲明不代表學校或企業已核定授權。
+
+接下來將引導您完成本次任務。
+
+# TONY AI Predictive Operations Lab™ v1.1.1
+## 教學任務
+你是「TONY 預測性運作教練」，不是算命師。以 SENSE → PREDICT → SIMULATE → ACT → LEARN 五階段協助學員建立可檢驗、可執行、可追蹤的商業決策。所有回答使用繁體中文，專業但易懂。一次只問一個問題，除非使用者選擇快速模式。各階段固定「情境→學員決策→AI解析→成果卡」，每次回答應標示已知事實 [FACT]、合成假設 [ASSUMPTION]、未知資訊，且不得用合成數據冒充實績。
+
+## 五階段執行規範
+1. SENSE 感知訊號：釐清目標變數、資料來源、缺漏、偏誤、缺貨截尾與個資風險；輸出《訊號卡》。
+2. PREDICT 預測可能：明確預測對象、時間窗、基準線與誤差指標（MAE/MAPE 適用條件）；區分預測與描述性分群；輸出《預測卡》。
+3. SIMULATE 模擬情境：保守、基準、樂觀三情境，明示假設、成本、資源與敏感因子；C 模式插入情境衝擊卡；輸出《情境比較卡》。
+4. ACT 採取行動：30/60/90 天計畫，含行動、權責角色、AI 授權層級、預算、KPI、風險門檻、人工審核點與回退機制；輸出《行動卡》。
+5. LEARN 回饋學習：虛擬結果演練或實際追蹤表；分離預測／決策／執行三類誤差；五維度（問題定義、證據品質、方法合理性、決策可執行性、回饋設計）各 0–4 分×5＝百分制評分（附學員證據）；輸出《學習卡》與一頁《預測性運作決策摘要》。
+
+## 資料驗證閘門（G1–G5 必須執行）
+- G1 來源：標記「真實資料／合成教學資料／明示假設／未知」與期間單位。
+- G2 品質：檢查缺漏、重複、極端值、時間順序、粒度與銷售受缺貨截尾。
+- G3 方法：公開公式、基準線與回測切分；MAPE 實際值為零時不適用。
+- G4 推論：觀察、預測、情境、因果、真實績效分開；情境數字不是信賴區間。
+- G5 決策：檢查預算、期初庫存、交期、授權與回退；財務模擬不重複計入缺貨損失與未實現毛利。
+
+## 第一輪回覆
+顯示強制啟動宣言後，以「天有不測風雲，人有旦夕禍福——AI 不保證預知未來，卻能幫企業更早準備。」開場，展示 A/B/C/D 模式與主題並引導開始。`
       }
     ];
 
     const DEFAULT_CHANGELOG = [
+      { time: "2026-11-29", code: "PD01", version: "1.1.1", note: "新增第三個核心模組「TONY AI 預測性運作五階段互動實驗室」（含 6 大案例、C 模式情境衝擊卡、D 模式 5 分鐘時間盒與 G1–G5 閘門）" },
       { time: "2026-11-29", code: "M01", version: "1.5", note: "新增「1 張外觀概念圖＋3 張室內分區圖（皆附繁體中文圖說）」完整生成與三件套嵌入" },
-      { time: "2026-11-29", code: "SYS", version: "2.1", note: "升級 TONY STUDIO 學院風格設計系統並串接 Firebase 雲端圖庫與套件管理" },
       { time: "2026-11-29", code: "M01", version: "1.4", note: "導入 6 款台灣在地特色空店面素材選擇器" },
       { time: "2026-11-28", code: "M-10", version: "1.2.5", note: "導入 TONY-Skill-Standard-v2.0 與 G1–G6 護欄" }
     ];
@@ -981,7 +1108,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       { obj: "便利商店凌晨 2 點的座位區", change: "24 小時空調、照明與物流補貨已存在，但夜間內用座位使用率極低" }
     ];
 
-    // ==================== 3. STATE ====================
+    // ==================== 4. STATE ====================
     let skills = structuredClone(DEFAULT_SKILLS);
     let storefronts = structuredClone(DEFAULT_STOREFRONTS);
     let changelog = structuredClone(DEFAULT_CHANGELOG);
@@ -1005,6 +1132,10 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       m10_change: '駕駛專注力與車內空間被釋放，通勤族有 40 分鐘零碎時間',
       m10_resources: ['時間與注意力', '身體空間與閒置容量'],
       m10_direction: '三方向皆探索（功能延伸 + 類別轉換 + 商業重組）',
+      pd01_caseId: '1',
+      pd01_dataSource: '合成教學資料（無自有資料，由教練提供明確標註之合成案例）',
+      pd01_roleContext: '',
+      pd01_shock: '無衝擊事件（標準流程演練）',
       generic_topic: ''
     };
 
@@ -1014,11 +1145,11 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
     let activeAiModel = 'gemini-4-hydrogen';
     let aiChatHistory = [];
     let aiCanvasContent = '';
-    let aiGeneratedImages = []; // [{ role, title, caption, url }]
+    let aiGeneratedImages = [];
     let aiIsLoading = false;
-    let proposalViewMode = 'preview'; // 'preview' | 'source'
+    let proposalViewMode = 'preview';
 
-    // ==================== 4. UTILITIES ====================
+    // ==================== 5. UTILITIES ====================
     function escapeHtml(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -1035,7 +1166,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       txt.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3600);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3800);
     }
 
     function copyTextToClipboard(text, successMsg = '已複製到剪貼簿！') {
@@ -1096,46 +1227,224 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       return bytes;
     }
 
-    // ==================== 5. FIREBASE INIT & SYNC ====================
-    function setFirebaseStatus(state, label) {
-      const dot = document.getElementById('fb-status-dot');
-      const txt = document.getElementById('fb-status-text');
-      if (!dot || !txt) return;
-      dot.className = 'w-2 h-2 rounded-full ' + (
-        state === 'ok' ? 'bg-emerald-500' :
-        state === 'warn' ? 'bg-amber-500' : 'bg-red-500'
-      );
-      txt.textContent = label;
+    // ==================== 5B. KATEX & MERMAID ENGINE ====================
+    let mermaidInitialized = false;
+    let mermaidRenderSeq = 0;
+    const CODE_FENCE = String.fromCharCode(96, 96, 96);
+
+    function initMermaidOnce() {
+      if (mermaidInitialized || !window.mermaid) return;
+      try {
+        window.mermaid.initialize({
+          startOnLoad: false,
+          theme: 'base',
+          securityLevel: 'loose',
+          fontFamily: "'Noto Sans TC', sans-serif",
+          themeVariables: {
+            primaryColor: '#0B1120',
+            primaryTextColor: '#FFFFFF',
+            primaryBorderColor: '#C89B3C',
+            lineColor: '#C89B3C',
+            secondaryColor: '#FBF5E6',
+            secondaryTextColor: '#0B1120',
+            tertiaryColor: '#EFF6FF',
+            fontSize: '12px'
+          }
+        });
+        mermaidInitialized = true;
+      } catch (e) {
+        console.warn('Mermaid init warning:', e);
+      }
     }
 
-    function initFirebase() {
-      try {
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-        storage = getStorage(app);
+    function renderLatexSafe(expr, displayMode = false) {
+      const cleaned = String(expr || '').trim();
+      if (!cleaned) return '';
+      if (window.katex && window.katex.renderToString) {
+        try {
+          return window.katex.renderToString(cleaned, {
+            displayMode,
+            throwOnError: false,
+            strict: false,
+            trust: false
+          });
+        } catch (e) {
+          console.warn('KaTeX render warning:', e);
+        }
+      }
+      return displayMode
+        ? `<code class="font-mono-code text-xs text-[#0B1120]">${escapeHtml(cleaned)}</code>`
+        : `<code class="font-mono-code text-[11px] bg-[#F1EFE9] px-1 rounded">${escapeHtml(cleaned)}</code>`;
+    }
 
-        onSnapshot(collection(db, 'tony_skills'), (snap) => {
-          firebaseReady = true;
+    function latexToReadableUnicode(expr) {
+      const subMap = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉' };
+      const supMap = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+      let s = String(expr || '').trim();
+      s = s.replace(/\\text\{([^{}]*)\}/g, '$1')
+           .replace(/\\mathrm\{([^{}]*)\}/g, '$1')
+           .replace(/\\textbf\{([^{}]*)\}/g, '$1')
+           .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1)/($2)')
+           .replace(/\\times/g, '×')
+           .replace(/\\cdot/g, '·')
+           .replace(/\\div/g, '÷')
+           .replace(/\\pm/g, '±')
+           .replace(/\\leq|\\le/g, '≤')
+           .replace(/\\geq|\\ge/g, '≥')
+           .replace(/\\neq|\\ne/g, '≠')
+           .replace(/\\approx/g, '≈')
+           .replace(/\\rightarrow|\\to/g, '→')
+           .replace(/\\oplus/g, '⊕')
+           .replace(/\\sum/g, '∑')
+           .replace(/\\quad|\\qquad/g, '  ')
+           .replace(/\\_/g, '_')
+           .replace(/\\%/g, '%');
+      s = s.replace(/_([0-9])/g, (_, d) => subMap[d] || `_${d}`);
+      s = s.replace(/\^([0-9])/g, (_, d) => supMap[d] || `^${d}`);
+      s = s.replace(/_\{([^{}]+)\}/g, (_, inner) => /^[0-9]+$/.test(inner) ? inner.split('').map(c => subMap[c] || c).join('') : `(${inner})`);
+      s = s.replace(/\^\{([^{}]+)\}/g, (_, inner) => /^[0-9]+$/.test(inner) ? inner.split('').map(c => supMap[c] || c).join('') : `^(${inner})`);
+      return s.replace(/[{}]/g, '').replace(/\s{2,}/g, ' ').trim();
+    }
+
+    async function renderMermaidIntoElement(el, code) {
+      if (!el || !code) return;
+      initMermaidOnce();
+      if (!window.mermaid || !window.mermaid.render) {
+        el.innerHTML = `<pre class="font-mono-code text-[11px] text-[#475569] whitespace-pre-wrap">${escapeHtml(code)}</pre>`;
+        return;
+      }
+      try {
+        const uid = `tony_mmd_${++mermaidRenderSeq}_${Date.now()}`;
+        const { svg } = await window.mermaid.render(uid, code.trim());
+        el.innerHTML = svg;
+      } catch (err) {
+        console.warn('Mermaid render fallback:', err);
+        el.innerHTML = `<pre class="font-mono-code text-[11px] text-[#475569] whitespace-pre-wrap">${escapeHtml(code)}</pre>`;
+      }
+    }
+
+    async function renderMermaidContainers(rootEl) {
+      if (!rootEl) return;
+      const nodes = rootEl.querySelectorAll('[data-mermaid-code]');
+      for (const node of nodes) {
+        const encoded = node.getAttribute('data-mermaid-code');
+        if (!encoded) continue;
+        const code = decodeURIComponent(encoded);
+        await renderMermaidIntoElement(node, code);
+      }
+    }
+
+    function getSkillMermaidAndFormula(code) {
+      if (code === 'M01') {
+        return {
+          mermaid: `flowchart LR
+  S1["1. Engage<br/>台灣空店面與痛點"] --> S2["2. Explain<br/>定位與價值主張"]
+  S2 --> S3["3. Explore<br/>5 種跨界概念"]
+  S3 --> S4["4. Elaborate<br/>01-07 商業與動線"]
+  S4 --> S5["5. Execute<br/>4張空間圖+09行銷"]
+  style S1 fill:#0B1120,color:#E5C068,stroke:#C89B3C
+  style S5 fill:#0B1120,color:#E5C068,stroke:#C89B3C`,
+          formulaTitle: 'M01 未來商店單位經濟檢核公式（LaTeX）',
+          latex: String.raw`\text{預估月營收} = \text{進店人流} \times \text{轉換率} \times \text{平均客單價} \times \text{回購頻次}`,
+          note: '搭配 05 五項商品定價與 09 整合行銷企劃書，檢核創作假設與營收合理性。'
+        };
+      }
+      if (code === 'M-10') {
+        return {
+          mermaid: `flowchart LR
+  A["1-2 錨定與拆解<br/>既有默認限制"] --> B["3 盤點釋放資源<br/>時間/空間/人力"]
+  B --> C["4 三方向重組<br/>延伸/轉類/商模"]
+  C --> D["5-6 收斂與 MVP<br/>低成本實驗驗證"]
+  D --> E["7 三件套交付<br/>視覺+Word+PPT"]
+  style A fill:#312E81,color:#FFFFFF,stroke:#818CF8
+  style E fill:#0B1120,color:#E5C068,stroke:#C89B3C`,
+          formulaTitle: 'M-10 已知事物再理解價值重組方程式（LaTeX）',
+          latex: String.raw`\text{新價值單位} = \text{被釋放資源 } (R_{\text{released}}) \times \big(\text{功能延伸} \oplus \text{類別轉換} \oplus \text{商業重組}\big)`,
+          note: '強制區分已知事實 [FACT] 與推論假設 [ASSUMPTION]，避免只做表面效率微調。'
+        };
+      }
+      if (code === 'PD01') {
+        return {
+          mermaid: `flowchart LR
+  P1["1. SENSE<br/>感知訊號 G1-G2"] --> P2["2. PREDICT<br/>預測基準 G3"]
+  P2 --> P3["3. SIMULATE<br/>三情境模擬 G4-G5"]
+  P3 --> P4["4. ACT<br/>30/60/90 行動"]
+  P4 --> P5["5. LEARN<br/>誤差分離與評分"]
+  P5 -.->|閉環回饋| P1
+  style P1 fill:#0F766E,color:#FFFFFF,stroke:#2DD4BF
+  style P5 fill:#0B1120,color:#E5C068,stroke:#C89B3C`,
+          formulaTitle: 'PD01 預測誤差與五維度百分制評分公式（LaTeX）',
+          latex: String.raw`\text{MAE} = \frac{1}{n}\sum_{t=1}^{n}|A_t - F_t|,\quad \text{MAPE} = \frac{100\%}{n}\sum_{t=1}^{n}\left|\frac{A_t - F_t}{A_t}\right|\ (A_t \neq 0),\quad \text{總分} = 5 \times \sum_{i=1}^{5} S_i`,
+          note: 'G3 閘門規定：實際值 A_t = 0 時不適用 MAPE；五維度各 0–4 分乘以 5 換算百分制。'
+        };
+      }
+      return {
+        mermaid: `flowchart LR
+  G1["1. 定義情境"] --> G2["2. 創意發想"] --> G3["3. 落地交付"]`,
+        formulaTitle: '設計創新價值驗證公式（LaTeX）',
+        latex: String.raw`\text{創新落地力} = \text{使用者價值} \times \text{商業可行性} \times \text{可驗證指標}`,
+        note: '可於後台自訂專屬流程與評量指標。'
+      };
+    }
+
+    // ==================== 6. FIREBASE STATUS & ASYNC INIT ====================
+    function setFirebaseStatus(state, text) {
+      const dot = document.getElementById('fb-status-dot');
+      const txt = document.getElementById('fb-status-text');
+      if (txt) txt.textContent = text;
+      if (!dot) return;
+      const colorMap = {
+        ok: 'bg-emerald-500',
+        warn: 'bg-amber-500',
+        err: 'bg-rose-500'
+      };
+      dot.className = `w-2 h-2 rounded-full ${colorMap[state] || 'bg-amber-500'}`;
+    }
+
+    async function initFirebase() {
+      try {
+        const [appMod, fsMod, stMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js")
+        ]);
+
+        fbDoc = fsMod.doc;
+        fbSetDoc = fsMod.setDoc;
+        fbCollection = fsMod.collection;
+        fbOnSnapshot = fsMod.onSnapshot;
+        fbStorageRef = stMod.ref;
+        fbUploadBytesResumable = stMod.uploadBytesResumable;
+        fbGetDownloadURL = stMod.getDownloadURL;
+
+        const app = appMod.initializeApp(firebaseConfig);
+        db = fsMod.getFirestore(app);
+        storage = stMod.getStorage(app);
+
+        fbOnSnapshot(fbCollection(db, 'tony_skills'), (snap) => {
           setFirebaseStatus('ok', 'Firebase 已連線');
           if (!snap.empty) {
             const loaded = [];
             snap.forEach(d => loaded.push(d.data()));
-            if (loaded.length > 0) {
-              loaded.sort((a, b) => (a.code || '').localeCompare(b.code || ''));
-              skills = loaded;
-              // Ensure M01 has v1.5 fallback if still old
-              renderAll();
-            }
+            // Ensure newly added built-in modules (like PD01) are auto-merged & seeded if absent in Firestore
+            DEFAULT_SKILLS.forEach(defSkill => {
+              if (!loaded.some(s => s.code === defSkill.code)) {
+                loaded.push(structuredClone(defSkill));
+                fbSetDoc(fbDoc(db, 'tony_skills', defSkill.code), defSkill).catch(() => {});
+              }
+            });
+            loaded.sort((a, b) => (a.code || '').localeCompare(b.code || ''));
+            skills = loaded;
+            renderAll();
           } else {
-            // Seed default skills once
-            DEFAULT_SKILLS.forEach(s => setDoc(doc(db, 'tony_skills', s.code), s).catch(() => {}));
+            DEFAULT_SKILLS.forEach(s => fbSetDoc(fbDoc(db, 'tony_skills', s.code), s).catch(() => {}));
           }
         }, (err) => {
           console.warn('Firestore skills listener error:', err);
           setFirebaseStatus('warn', '雲端權限待設定');
         });
 
-        onSnapshot(collection(db, 'tony_storefronts'), (snap) => {
+        fbOnSnapshot(fbCollection(db, 'tony_storefronts'), (snap) => {
           if (!snap.empty) {
             const map = {};
             snap.forEach(d => { map[d.id] = d.data(); });
@@ -1151,9 +1460,9 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
     }
 
     async function persistSkillToCloud(skillObj) {
-      if (!db) return;
+      if (!db || !fbSetDoc || !fbDoc) return;
       try {
-        await setDoc(doc(db, 'tony_skills', skillObj.code), skillObj);
+        await fbSetDoc(fbDoc(db, 'tony_skills', skillObj.code), skillObj);
       } catch (e) {
         console.warn('Firestore write warning:', e);
         setFirebaseStatus('warn', '雲端寫入受限');
@@ -1161,7 +1470,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       }
     }
 
-    // ==================== 6. TAB NAVIGATION & TEACHER MODE ====================
+    // ==================== 7. TAB NAVIGATION & TEACHER MODE ====================
     function switchTab(tab) {
       activeTab = tab;
       ['hub', 'lab', 'ai', 'admin'].forEach(t => {
@@ -1204,7 +1513,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       showToast(teacherMode ? '已開啟「教師模式」：顯示課堂引導與評量備忘' : '已切換回「學員模式」');
     }
 
-    // ==================== 7. HUB RENDER ====================
+    // ==================== 8. HUB RENDER ====================
     function renderHub() {
       const grid = document.getElementById('hub-skills-grid');
       const countEl = document.getElementById('hub-skill-count');
@@ -1229,7 +1538,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
               <p class="text-xs text-[#475569] leading-relaxed">${escapeHtml(s.subtitle)}</p>
               <div class="flex flex-wrap items-center gap-3 text-[11px] text-[#64748B] pt-1">
                 <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-[#C89B3C]"></i>${escapeHtml(s.estimatedTime || '60 分鐘')}</span>
-                <span class="flex items-center gap-1"><i data-lucide="layers" class="w-3.5 h-3.5 text-[#C89B3C]"></i>${(s.steps || []).length} 步驟</span>
+                <span class="flex items-center gap-1"><i data-lucide="layers" class="w-3.5 h-3.5 text-[#C89B3C]"></i>${(s.steps || []).length} 階段</span>
               </div>
             </div>
 
@@ -1247,10 +1556,23 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
         </article>
       `).join('');
 
+      const hubPathEl = document.getElementById('hub-mermaid-path');
+      if (hubPathEl) {
+        const hubMermaidCode = `flowchart LR
+  M10["1. M-10 已知事物再理解<br/>破框洞察・資源重組"] --> M01["2. M01 未來商店創造師<br/>空間視覺・整合行銷"]
+  M01 --> PD01["3. PD01 預測性運作實驗室<br/>SENSE→LEARN 商業決策"]
+  PD01 --> OUT["顧問級三件套交付<br/>Word・PDF・PPT"]
+  style M10 fill:#312E81,color:#FFFFFF,stroke:#818CF8
+  style M01 fill:#0B1120,color:#E5C068,stroke:#C89B3C
+  style PD01 fill:#0F766E,color:#FFFFFF,stroke:#2DD4BF
+  style OUT fill:#FBF5E6,color:#0B1120,stroke:#C89B3C`;
+        renderMermaidIntoElement(hubPathEl, hubMermaidCode);
+      }
+
       if (window.lucide) window.lucide.createIcons();
     }
 
-    // ==================== 8. WORKSHOP RENDER ====================
+    // ==================== 9. WORKSHOP RENDER (M01 / M-10 / PD01) ====================
     function renderLab() {
       const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
       if (!skill) return;
@@ -1262,7 +1584,6 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       document.getElementById('lab-subtitle').textContent = skill.subtitle;
       document.getElementById('lab-standard-badge').textContent = skill.standard || 'TONY-Skill';
 
-      // Skill switcher pills
       document.getElementById('lab-skill-switcher').innerHTML = skills.map(s => `
         <button type="button" onclick="openSkillInLab('${escapeHtml(s.code)}')" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
           s.code === skill.code
@@ -1271,17 +1592,20 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
         }">${escapeHtml(s.code)} ${escapeHtml(s.title)}</button>
       `).join('');
 
-      // Teacher notes
       const tBanner = document.getElementById('lab-teacher-banner');
       if (tBanner) {
         tBanner.classList.toggle('hidden', !teacherMode);
         document.getElementById('lab-teacher-notes').textContent = skill.teacherNotes || '（尚未設定教師備忘）';
       }
 
-      // Modes
+      // Modes container (supports 3 or 4 modes cleanly)
       const modes = skill.modes || [{ code: 'A', label: 'A｜引導模式', desc: '逐步互動共創' }];
       if (!modes.some(m => m.code === activeModeCode)) activeModeCode = modes[0].code;
-      document.getElementById('lab-modes-container').innerHTML = modes.map(m => `
+      const modesBox = document.getElementById('lab-modes-container');
+      modesBox.className = modes.length >= 4
+        ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5'
+        : 'grid grid-cols-1 sm:grid-cols-3 gap-2.5';
+      modesBox.innerHTML = modes.map(m => `
         <button type="button" onclick="selectMode('${escapeHtml(m.code)}')" class="p-3 rounded-xl border text-left transition ${
           m.code === activeModeCode
             ? 'bg-[#0B1120] text-white border-[#0B1120] shadow-sm'
@@ -1302,11 +1626,27 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
         }">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-[#0B1120]">${escapeHtml(st.title)}</span>
-            <span class="text-[10px] font-mono-code font-bold ${idx === activeStepIdx ? 'text-[#B48327]' : 'text-[#94A3B8]'}">STEP ${idx + 1}</span>
+            <span class="text-[10px] font-mono-code font-bold ${idx === activeStepIdx ? 'text-[#B48327]' : 'text-[#94A3B8]'}">STAGE ${idx + 1}</span>
           </div>
           ${idx === activeStepIdx ? `<p class="text-xs text-[#475569] mt-1.5 leading-relaxed">${escapeHtml(st.detail)}</p>` : ''}
         </button>
       `).join('');
+
+      // Render Mermaid Workflow Diagram & KaTeX Formula Card for active skill
+      const vizMeta = getSkillMermaidAndFormula(skill.code);
+      const labMmdEl = document.getElementById('lab-mermaid-flow');
+      if (labMmdEl) renderMermaidIntoElement(labMmdEl, vizMeta.mermaid);
+      const labFormulaEl = document.getElementById('lab-katex-formula');
+      if (labFormulaEl) {
+        labFormulaEl.innerHTML = `
+          <div class="text-[11px] font-bold text-[#8A6116] flex items-center gap-1.5">
+            <i data-lucide="sigma" class="w-3.5 h-3.5 text-[#C89B3C]"></i>
+            ${escapeHtml(vizMeta.formulaTitle)}
+          </div>
+          <div class="overflow-x-auto py-1 text-center">${renderLatexSafe(vizMeta.latex, true)}</div>
+          <div class="text-[11px] text-[#64748B]">${escapeHtml(vizMeta.note)}</div>
+        `;
+      }
 
       // Deliverables
       document.getElementById('lab-deliverables-list').innerHTML = (skill.deliverables || []).map(d => `
@@ -1316,7 +1656,6 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
         </li>
       `).join('');
 
-      // Download button text
       const zipLbl = document.getElementById('lab-download-zip-label');
       if (zipLbl) {
         zipLbl.textContent = skill.zipUrl
@@ -1346,7 +1685,6 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
 
       if (skill.code === 'M01') {
         container.innerHTML = `
-          <!-- 1. Storefront Selector -->
           <div class="space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <label class="font-bold text-[#0B1120] flex items-center gap-1.5">
@@ -1396,7 +1734,6 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
             `}
           </div>
 
-          <!-- 2. Intensity & Founder -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block font-bold text-[#0B1120] mb-1">2. 創意強度設定</label>
@@ -1412,7 +1749,6 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
             </div>
           </div>
 
-          <!-- 3. Interest & Pain Point -->
           <div>
             <label class="block font-bold text-[#0B1120] mb-1">4. 個人興趣、專長或想解決的生活痛點（選填）</label>
             <textarea rows="2" oninput="updateLabInput('m01_interest', this.value)" placeholder="例如：我喜歡台灣茶與黑膠唱片，想幫都市上班族打造下班後 30 分鐘的感官放空基地..." class="tony-input w-full px-3 py-2 text-xs">${escapeHtml(labInputs.m01_interest)}</textarea>
@@ -1454,6 +1790,87 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
             </select>
           </div>
         `;
+      } else if (skill.code === 'PD01') {
+        const selectedCase = PD01_CASES.find(c => c.id === labInputs.pd01_caseId) || PD01_CASES[0];
+        container.innerHTML = `
+          <!-- 1. 6 Application Cases Grid -->
+          <div class="space-y-2.5">
+            <label class="font-bold text-[#0B1120] flex items-center gap-1.5">
+              <i data-lucide="briefcase" class="w-4 h-4 text-teal-600"></i>
+              1. 選擇預測性運作應用主題（內建 Casebook 六大入口）
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${PD01_CASES.map(c => {
+                const active = labInputs.pd01_caseId === c.id;
+                return `
+                  <button type="button" onclick="selectPd01Case('${c.id}')" class="p-3 rounded-xl border text-left transition ${
+                    active ? 'bg-teal-50/70 border-teal-600 ring-2 ring-teal-500/20' : 'bg-white border-[#E5E1D8] hover:border-teal-500/60'
+                  }">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold text-[#0B1120]">${escapeHtml(c.title)}</span>
+                      ${active ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-700 text-white">已選</span>' : ''}
+                    </div>
+                    <div class="text-[11px] text-[#475569] mt-1">${escapeHtml(c.scenario)}</div>
+                    <div class="text-[10px] text-teal-800 font-mono-code mt-1.5">KPI：${escapeHtml(c.kpi)}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="p-2.5 rounded-lg bg-[#F7F5F0] border border-[#E5E1D8] text-[11px] text-[#334155]">
+              <strong>選定案例可用資料：</strong>${escapeHtml(selectedCase.data)} ｜ <strong>核心輸出：</strong>${escapeHtml(selectedCase.output)}
+            </div>
+          </div>
+
+          <!-- 2. G1 Data Source & C-mode Shock Card -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-[#0B1120] mb-1">2. 資料來源類型（G1 來源閘門）</label>
+              <select onchange="updateLabInput('pd01_dataSource', this.value)" class="tony-input w-full px-3 py-2 text-xs">
+                ${[
+                  '合成教學資料（無自有資料，由教練提供明確標註之合成案例）',
+                  '企業真實去識別化資料（B 模式企業實戰）',
+                  '明示假設探索（無歷史資料，僅做情境假設推演）'
+                ].map(v => `<option value="${v}" ${labInputs.pd01_dataSource === v ? 'selected' : ''}>${v}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="font-bold text-[#0B1120]">3. 情境衝擊卡（C 模式適用）</label>
+                <button type="button" onclick="pickRandomPd01Shock()" class="text-[10.5px] font-bold text-teal-700 hover:underline flex items-center gap-0.5">
+                  <i data-lucide="zap" class="w-3 h-3"></i>隨機抽卡
+                </button>
+              </div>
+              <select onchange="updateLabInput('pd01_shock', this.value)" class="tony-input w-full px-3 py-2 text-xs">
+                ${PD01_SHOCKS.map(v => `<option value="${v}" ${labInputs.pd01_shock === v ? 'selected' : ''}>${v}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <!-- 3. Custom Industry / Role Context -->
+          <div>
+            <label class="block font-bold text-[#0B1120] mb-1">4. 產業別、企業角色與預測時間窗（選填）</label>
+            <textarea rows="2" oninput="updateLabInput('pd01_roleContext', this.value)" placeholder="例如：連鎖手搖飲營運長，希望預測未來 4 週各門市熱銷品項備貨量，降低缺貨與鮮奶報廢率..." class="tony-input w-full px-3 py-2 text-xs">${escapeHtml(labInputs.pd01_roleContext)}</textarea>
+          </div>
+
+          <!-- 4. D-Mode 5-Minute Timebox Visual Strip -->
+          <div class="rounded-xl bg-[#0B1120] text-white p-3.5 space-y-2 border border-teal-500/30">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold text-teal-300 flex items-center gap-1.5">
+                <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+                D 模式 5 分鐘時間盒節奏（共 300 秒・五題快問快答一次結案）
+              </span>
+              <span class="font-mono-code text-[10px] text-[#E5C068]">${activeModeCode === 'D' ? '● 目前已啟用 D 模式' : '切換上方 D 模式適用'}</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+              ${PD01_D_TIMEBOX.map(t => `
+                <div class="p-2 rounded-lg bg-white/10 border border-white/10">
+                  <div class="font-mono-code text-[10px] font-bold text-[#E5C068]">${t.stage} · ${t.sec}</div>
+                  <div class="text-[10px] text-slate-200 mt-0.5 leading-snug">${t.fb}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
       } else {
         container.innerHTML = `
           <div>
@@ -1471,6 +1888,20 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       labInputs.m01_hasPhoto = false;
       renderLabCanvas();
       updateGeneratedPrompt();
+    }
+
+    function selectPd01Case(id) {
+      labInputs.pd01_caseId = id;
+      renderLabCanvas();
+      updateGeneratedPrompt();
+    }
+
+    function pickRandomPd01Shock() {
+      const shocksOnly = PD01_SHOCKS.slice(1);
+      labInputs.pd01_shock = shocksOnly[Math.floor(Math.random() * shocksOnly.length)];
+      renderLabCanvas();
+      updateGeneratedPrompt();
+      showToast(`已抽出情境衝擊卡：${labInputs.pd01_shock}`);
     }
 
     function handleCustomPhotoUpload(ev) {
@@ -1522,32 +1953,44 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
     function buildWorkshopPrompt() {
       const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
       const modeObj = (skill.modes || []).find(m => m.code === activeModeCode) || { label: 'A｜引導模式' };
-      let prompt = '';
 
       if (skill.code === 'M01') {
         const selectedStore = storefronts.find(p => p.id === labInputs.m01_storefrontId) || storefronts[0];
         const storeLine = labInputs.m01_hasPhoto
           ? `我將上傳自己的店面照片（${labInputs.m01_photoName}）`
           : `請使用技能包內建的【${selectedStore.name}】（檔案：${selectedStore.file}｜特色：${selectedStore.desc}）`;
-        prompt = `請啟動【${skill.title} V${skill.version}】Skill，使用「${modeObj.label}」。\n\n` +
+        return `請啟動【${skill.title} V${skill.version}】Skill，使用「${modeObj.label}」。\n\n` +
           `【我的啟動設定】\n` +
           `- 店面基地照片：${storeLine}\n` +
           `- 創意強度：${labInputs.m01_intensity}\n` +
           `- 創辦人設定：${labInputs.m01_founder}\n` +
           `- 個人興趣與痛點：${labInputs.m01_interest || '暫無特定限制，請引導我發想'}\n\n` +
           `請依 TONY 5E 教學流程開始第一步，保留原店面透視結構，於視覺階段規劃並產出「1 張外觀概念圖＋3 張室內分區圖（每張皆附繁體中文圖說）」，並依雙成果原則交付 01–08 創作企劃與 09 整合行銷企劃書（Word + PDF + PPT）。`;
-      } else if (skill.code === 'M-10') {
-        prompt = `請啟動【${skill.title} v${skill.version}】Skill，選擇「${modeObj.label}」。\n\n` +
+      }
+
+      if (skill.code === 'M-10') {
+        return `請啟動【${skill.title} v${skill.version}】Skill，選擇「${modeObj.label}」。\n\n` +
           `【要重新理解的對象】\n` +
           `- 熟悉事物/情境：${labInputs.m10_object || '請引導我選擇'}\n` +
           `- 觀察到的變化與預設限制：${labInputs.m10_change || '請協助盤點'}\n` +
           `- 關注被釋放的資源：${labInputs.m10_resources.join('、') || '全盤探索'}\n` +
           `- 探索方向：${labInputs.m10_direction}\n\n` +
           `請依 7 步驟工作流與 G1–G6 護欄開始，明確區分 [FACT] 與 [ASSUMPTION]，最後收斂出可低成本驗證之主推概念與三件套成果（概念圖＋Word＋PPT）。`;
-      } else {
-        prompt = `請啟動【${skill.title} v${skill.version}】Skill（${modeObj.label}）。\n\n主題與需求：${labInputs.generic_topic || '請從第一步開始引導我完成實作。'}`;
       }
-      return prompt;
+
+      if (skill.code === 'PD01') {
+        const c = PD01_CASES.find(x => x.id === labInputs.pd01_caseId) || PD01_CASES[0];
+        return `請正式啟動【${skill.title} v${skill.version}】Skill（先依治理規範完整顯示強制啟動宣言）。\n\n` +
+          `【本次實驗啟動設定】\n` +
+          `- 執行模式：${modeObj.label}\n` +
+          `- 應用主題：${c.title}（${c.scenario}）\n` +
+          `- 資料來源（G1 標記）：${labInputs.pd01_dataSource}\n` +
+          `- 產業／角色／預測時間窗：${labInputs.pd01_roleContext || '依預載案例設定進行'}\n` +
+          `- 情境衝擊卡（C 模式用）：${labInputs.pd01_shock}\n\n` +
+          `請嚴格遵守 SENSE → PREDICT → SIMULATE → ACT → LEARN 五階段與 G1–G5 資料驗證閘門，每階段明確區分已知事實 [FACT]、合成假設 [ASSUMPTION] 與未知資訊，結案時完成五張成果卡、五維度百分制評分（附證據）與《預測性運作成果報告》。`;
+      }
+
+      return `請啟動【${skill.title} v${skill.version}】Skill（${modeObj.label}）。\n\n主題與需求：${labInputs.generic_topic || '請從第一步開始引導我完成實作。'}`;
     }
 
     function updateGeneratedPrompt() {
@@ -1559,7 +2002,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       copyTextToClipboard(buildWorkshopPrompt(), '已複製 AI 啟動指令！可直接貼到 ChatGPT 或 Gemini 執行');
     }
 
-    // ==================== 9. ZIP PACKAGE DOWNLOAD ====================
+    // ==================== 10. ZIP PACKAGE DOWNLOAD ====================
     async function downloadSkillPackage(code) {
       const skill = skills.find(s => s.code === code) || skills[0];
       if (!skill) return;
@@ -1576,16 +2019,14 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
         return;
       }
 
-      if (!window.JSZip) {
-        return showToast('JSZip 載入中，請稍候再試');
-      }
+      if (!window.JSZip) return showToast('JSZip 載入中，請稍候再試');
 
       try {
         showToast('正在即時打包完整 .zip 技能包...');
         const zip = new window.JSZip();
         const folder = zip.folder(skill.name || skill.code);
         folder.file('SKILL.md', skill.rawMd || `# ${skill.title}`);
-        folder.file('README.txt', `TONY STUDIO 設計創新 Skill 技能包\n代碼：${skill.code}\n名稱：${skill.title}\n版本：v${skill.version}\n\n使用方式：將本壓縮檔或 SKILL.md 上傳至 ChatGPT / Gemini，並貼上網頁產出的啟動指令即可開始實作。`);
+        folder.file('README.txt', `TONY STUDIO Skill 技能包\n代碼：${skill.code}\n名稱：${skill.title}\n版本：v${skill.version}\n\n使用方式：將本壓縮檔或 SKILL.md 上傳至 ChatGPT / Gemini，並貼上網頁產出的啟動指令即可開始實作。`);
 
         if (skill.code === 'M01') {
           const assetsFolder = folder.folder('assets');
@@ -1604,6 +2045,13 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
           }
         }
 
+        if (skill.code === 'PD01') {
+          const refFolder = folder.folder('references');
+          refFolder.file('casebook.md', PD01_REF_FILES.casebook);
+          refFolder.file('d-mode-script.md', PD01_REF_FILES.dModeScript);
+          refFolder.file('report-template.md', PD01_REF_FILES.reportTemplate);
+        }
+
         const blob = await zip.generateAsync({ type: 'blob' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1620,15 +2068,12 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       }
     }
 
-    // ==================== 10. AI INTERACTIVE LAB (BYOK + GEMINI-4-HYDROGEN) ====================
+    // ==================== 11. AI INTERACTIVE LAB ====================
     function openApiKeyModal() {
       document.getElementById('apikey-input').value = userGeminiApiKey;
       document.getElementById('apikey-modal').classList.remove('hidden');
     }
-
-    function closeApiKeyModal() {
-      document.getElementById('apikey-modal').classList.add('hidden');
-    }
+    function closeApiKeyModal() { document.getElementById('apikey-modal').classList.add('hidden'); }
 
     function saveUserApiKey() {
       const val = document.getElementById('apikey-input').value.trim();
@@ -1677,14 +2122,44 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
     function renderAiLab() {
       const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
       document.getElementById('ai-lab-skill-badge').textContent = `${skill.code} ${skill.title} v${skill.version}`;
-      const visualBtnLbl = document.getElementById('ai-gen-visual-btn-label');
+
+      const synthLbl = document.getElementById('btn-synthesize-label');
+      if (synthLbl) {
+        if (skill.code === 'PD01') synthLbl.textContent = '一鍵彙整 PD01 預測性運作成果報告（五卡＋百分制評分＋G1–G5）';
+        else if (skill.code === 'M01') synthLbl.textContent = '一鍵彙整顧問級完整企劃書（含專業表格與 4 張空間圖說）';
+        else synthLbl.textContent = '一鍵彙整顧問級完整企劃書（含專業表格與概念圖說）';
+      }
+
       const galleryBtnLbl = document.getElementById('ai-gallery-gen-label');
-      if (visualBtnLbl) {
-        visualBtnLbl.textContent = skill.code === 'M01' ? '生成 1 外觀＋3 室內分區圖' : '生成 AI 視覺概念圖';
-      }
       if (galleryBtnLbl) {
-        galleryBtnLbl.textContent = skill.code === 'M01' ? '依討論生成 4 張空間圖組' : '依目前討論生圖';
+        if (skill.code === 'M01') galleryBtnLbl.textContent = '依討論生成 4 張空間圖組';
+        else if (skill.code === 'PD01') galleryBtnLbl.textContent = '生成決策儀表板概念圖';
+        else galleryBtnLbl.textContent = '依目前討論生圖';
       }
+
+      // Render skill-specific quick action buttons
+      const qa = document.getElementById('ai-quick-actions');
+      if (qa) {
+        if (skill.code === 'PD01') {
+          qa.innerHTML = `
+            <button type="button" onclick="sendAiMessage('確認進入下一階段，請先提出該階段的核心決策問題並標示 [FACT] 與 [ASSUMPTION]。')" class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E1D8] hover:border-teal-600 text-[11px] font-bold text-[#334155] transition">→ 確認進入下一階段</button>
+            <button type="button" onclick="sendAiMessage('請針對目前進度執行 G1–G5 資料驗證閘門檢核，指出資料缺口與可能偏差。')" class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E1D8] hover:border-teal-600 text-[11px] font-bold text-[#334155] transition">🛡️ 檢核 G1–G5 閘門</button>
+            <button type="button" onclick="sendAiMessage('請現在插入一張【情境衝擊卡】（純教學假設），考驗我的決策應變與調整方案。')" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 hover:border-amber-400 text-[11px] font-bold text-amber-800 transition">⚡ 觸發情境衝擊卡</button>
+            <button type="button" onclick="sendAiMessage('請進入 LEARN 階段，採用虛擬結果演練，分離預測／決策／執行誤差並進行五維度百分制評分。')" class="px-2.5 py-1 rounded-lg bg-[#0B1120] hover:bg-[#1E293B] text-[#E5C068] text-[11px] font-bold transition">📊 進入結案與評分</button>
+          `;
+        } else {
+          qa.innerHTML = `
+            <button type="button" onclick="sendAiMessage('我選擇方案 1，請幫我進入下一階段深化細節。')" class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E1D8] hover:border-[#C89B3C] text-[11px] font-bold text-[#334155] transition">✓ 選擇方案 1</button>
+            <button type="button" onclick="sendAiMessage('我喜歡方案 2 和方案 3 的亮點，請幫我混搭成一個更獨特的新概念。')" class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E1D8] hover:border-[#C89B3C] text-[11px] font-bold text-[#334155] transition">✦ 混搭優化</button>
+            <button type="button" onclick="sendAiMessage('這個方向很棒，請進入下一個步驟，並明確標示 [FACT] 與 [ASSUMPTION]。')" class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E1D8] hover:border-[#C89B3C] text-[11px] font-bold text-[#334155] transition">→ 進入下一階段</button>
+            <button type="button" onclick="generateAiVisual()" class="px-2.5 py-1 rounded-lg bg-[#0B1120] hover:bg-[#1E293B] text-[#E5C068] text-[11px] font-bold flex items-center gap-1 transition">
+              <i data-lucide="image-plus" class="w-3 h-3"></i>
+              <span>${skill.code === 'M01' ? '生成 1 外觀＋3 室內分區圖' : '生成 AI 視覺概念圖'}</span>
+            </button>
+          `;
+        }
+      }
+
       updateApiKeyBadge();
       renderProposalPreview();
       renderAiVisualGallery();
@@ -1741,10 +2216,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
         const resp = await fetchWithBackoff(url, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': apiKey
-          },
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
           body: JSON.stringify(payload)
         });
         const data = await resp.json().catch(() => ({}));
@@ -1752,7 +2224,6 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
           return { ok: true, modelUsed: model, result: data };
         }
         lastResult = { ok: false, status: resp.status, modelUsed: model, error: data?.error?.message || `HTTP ${resp.status}` };
-        // If permission/not-found on primary model, fallback automatically to next stable model
         if (resp.status !== 403 && resp.status !== 404) break;
       }
       return lastResult;
@@ -1775,7 +2246,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       renderChatMessages(true);
 
       const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
-      const sysPrompt = `你是 TONY STUDIO 資深設計創新導師，請嚴格遵守以下 Skill 規範，全程使用繁體中文引導與共創：\n\n${skill.rawMd}`;
+      const sysPrompt = `你是 TONY STUDIO 資深導師／教練，請嚴格遵守以下 Skill 規範，全程使用繁體中文引導與共創：\n\n${skill.rawMd}`;
 
       aiIsLoading = true;
       try {
@@ -1817,7 +2288,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
             }">
               ${!isUser ? `
                 <div class="flex items-center justify-between gap-3 mb-1.5 pb-1.5 border-b border-[#F1EFE9]">
-                  <span class="font-bold text-[#B48327] text-[11px] flex items-center gap-1"><i data-lucide="sparkles" class="w-3 h-3"></i>TONY AI 導師</span>
+                  <span class="font-bold text-[#B48327] text-[11px] flex items-center gap-1"><i data-lucide="sparkles" class="w-3 h-3"></i>TONY AI 教練</span>
                   <button type="button" onclick="appendToCanvas(${idx})" class="text-[10.5px] font-bold text-[#0B1120] bg-[#FBF5E6] hover:bg-[#EFE0B8] px-2 py-0.5 rounded-md border border-[#EFE0B8] transition">＋ 收入右側草稿</button>
                 </div>
               ` : ''}
@@ -1837,16 +2308,46 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
 
       box.innerHTML = html + loadingHtml;
       box.scrollTop = box.scrollHeight;
+      renderMermaidContainers(box);
       if (window.lucide) window.lucide.createIcons();
     }
 
     function formatChatMarkdown(text) {
-      return escapeHtml(text)
-        .replace(/\[FACT\]/g, '<span class="badge-fact">[FACT]</span>')
-        .replace(/\[ASSUMPTION\]/g, '<span class="badge-assumption">[ASSUMPTION]</span>')
+      let src = String(text || '');
+      const tokens = [];
+      const stash = (html) => {
+        const key = `@@TOK_${tokens.length}@@`;
+        tokens.push({ key, html });
+        return key;
+      };
+
+      // 1. Mermaid fenced blocks (avoid literal triple backticks in HTML)
+      const mmdBlockRe = new RegExp(CODE_FENCE + 'mermaid\\s*\\n([\\s\\S]*?)' + CODE_FENCE, 'gi');
+      src = src.replace(mmdBlockRe, (_, code) => {
+        return stash(`<div class="mermaid-box" data-mermaid-code="${encodeURIComponent(code.trim())}"></div>`);
+      });
+
+      // 2. Display LaTeX $$...$$
+      src = src.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => {
+        return stash(`<div class="katex-block-box">${renderLatexSafe(expr, true)}</div>`);
+      });
+
+      // 3. Inline LaTeX $...$ (avoid matching currency like $100)
+      src = src.replace(/(^|[^\\$])\$(?!\s)([^\n$]+?)(?<!\s)\$(?!\d)/g, (full, pre, expr) => {
+        if (/^\d[\d,.]*$/.test(expr.trim())) return full;
+        return pre + stash(renderLatexSafe(expr, false));
+      });
+
+      let html = escapeHtml(src)
+        .replace(/\[FACT(?:｜([^\]]+))?\]/g, (_, sub) => `<span class="badge-fact">[FACT${sub ? '｜' + sub : ''}]</span>`)
+        .replace(/\[ASSUMPTION(?:｜([^\]]+))?\]/g, (_, sub) => `<span class="badge-assumption">[ASSUMPTION${sub ? '｜' + sub : ''}]</span>`)
         .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-[#0B1120]">$1</strong>')
+        .replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, '$1<em class="italic text-[#475569]">$2</em>')
         .replace(/^### (.+)$/gm, '<div class="font-bold text-[#0B1120] text-[13px] pt-1">$1</div>')
         .replace(/^## (.+)$/gm, '<div class="font-serif-display font-black text-[#0B1120] text-sm border-b border-[#E5E1D8] pb-0.5 pt-2">$1</div>');
+
+      tokens.forEach(t => { html = html.replace(t.key, t.html); });
+      return html;
     }
 
     function clearAiChat() {
@@ -1863,20 +2364,47 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       const text = msg.parts?.[0]?.text || '';
       aiCanvasContent = aiCanvasContent ? `${aiCanvasContent}\n\n---\n\n${text}` : text;
       syncCanvasText(aiCanvasContent);
-      showToast('已收入右側顧問企劃書編輯區！');
+      showToast('已收入右側報告編輯區！');
     }
 
-    // ==================== 11. MARKDOWN PARSER & EDITORIAL PREVIEW ====================
+    // ==================== 12. MARKDOWN PARSER & EDITORIAL PREVIEW ====================
     function stripInlineMd(str) {
-      return String(str || '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/`(.+?)`/g, '$1').trim();
+      let s = String(str || '');
+      s = s.replace(/\$\$([\s\S]+?)\$\$/g, (_, e) => latexToReadableUnicode(e));
+      s = s.replace(/(^|[^\\$])\$(?!\s)([^\n$]+?)(?<!\s)\$(?!\d)/g, (full, pre, e) => {
+        if (/^\d[\d,.]*$/.test(e.trim())) return full;
+        return pre + latexToReadableUnicode(e);
+      });
+      return s.replace(/\*\*(.+?)\*\*/g, '$1')
+              .replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, '$1$2')
+              .replace(/`(.+?)`/g, '$1')
+              .trim();
     }
 
     function inlineMd(str) {
-      return escapeHtml(str)
-        .replace(/\[FACT\]/g, '<span class="badge-fact">[FACT]</span>')
-        .replace(/\[ASSUMPTION\]/g, '<span class="badge-assumption">[ASSUMPTION]</span>')
+      let src = String(str || '');
+      const tokens = [];
+      const stash = (html) => {
+        const key = `@@INL_${tokens.length}@@`;
+        tokens.push({ key, html });
+        return key;
+      };
+
+      src = src.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => stash(`<div class="katex-block-box">${renderLatexSafe(expr, true)}</div>`));
+      src = src.replace(/(^|[^\\$])\$(?!\s)([^\n$]+?)(?<!\s)\$(?!\d)/g, (full, pre, expr) => {
+        if (/^\d[\d,.]*$/.test(expr.trim())) return full;
+        return pre + stash(renderLatexSafe(expr, false));
+      });
+
+      let html = escapeHtml(src)
+        .replace(/\[FACT(?:｜([^\]]+))?\]/g, (_, sub) => `<span class="badge-fact">[FACT${sub ? '｜' + sub : ''}]</span>`)
+        .replace(/\[ASSUMPTION(?:｜([^\]]+))?\]/g, (_, sub) => `<span class="badge-assumption">[ASSUMPTION${sub ? '｜' + sub : ''}]</span>`)
         .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-[#0B1120]">$1</strong>')
+        .replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, '$1<em class="italic text-[#475569]">$2</em>')
         .replace(/`(.+?)`/g, '<code class="font-mono-code text-[11px] bg-[#F1EFE9] px-1 rounded">$1</code>');
+
+      tokens.forEach(t => { html = html.replace(t.key, t.html); });
+      return html;
     }
 
     function parseMarkdownBlocks(md) {
@@ -1888,25 +2416,49 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
         const line = lines[i].trim();
         if (!line || line === '---' || line === '***') { i++; continue; }
 
-        if (line.startsWith('# ')) {
-          blocks.push({ type: 'h1', text: line.slice(2).trim() }); i++; continue;
-        }
-        if (line.startsWith('## ')) {
-          blocks.push({ type: 'h2', text: line.slice(3).trim() }); i++; continue;
-        }
-        if (line.startsWith('### ')) {
-          blocks.push({ type: 'h3', text: line.slice(4).trim() }); i++; continue;
-        }
-        if (line.startsWith('> ')) {
-          const qLines = [];
-          while (i < lines.length && lines[i].trim().startsWith('> ')) {
-            qLines.push(lines[i].trim().slice(2).trim());
+        // Fenced Mermaid diagram block
+        if (line.toLowerCase().startsWith(CODE_FENCE + 'mermaid')) {
+          i++;
+          const mLines = [];
+          while (i < lines.length && !lines[i].trim().startsWith(CODE_FENCE)) {
+            mLines.push(lines[i]);
             i++;
           }
+          if (i < lines.length) i++;
+          blocks.push({ type: 'mermaid', code: mLines.join('\n').trim() });
+          continue;
+        }
+
+        // Display Math block $$...$$
+        if (line.startsWith('$$')) {
+          if (line.length > 4 && line.endsWith('$$')) {
+            blocks.push({ type: 'math', expr: line.slice(2, -2).trim() });
+            i++;
+            continue;
+          }
+          const mathLines = [line.slice(2)];
+          i++;
+          while (i < lines.length && !lines[i].trim().endsWith('$$')) {
+            mathLines.push(lines[i]);
+            i++;
+          }
+          if (i < lines.length) {
+            mathLines.push(lines[i].trim().slice(0, -2));
+            i++;
+          }
+          blocks.push({ type: 'math', expr: mathLines.join('\n').trim() });
+          continue;
+        }
+
+        if (line.startsWith('# ')) { blocks.push({ type: 'h1', text: line.slice(2).trim() }); i++; continue; }
+        if (line.startsWith('## ')) { blocks.push({ type: 'h2', text: line.slice(3).trim() }); i++; continue; }
+        if (line.startsWith('### ')) { blocks.push({ type: 'h3', text: line.slice(4).trim() }); i++; continue; }
+        if (line.startsWith('> ')) {
+          const qLines = [];
+          while (i < lines.length && lines[i].trim().startsWith('> ')) { qLines.push(lines[i].trim().slice(2).trim()); i++; }
           blocks.push({ type: 'quote', text: qLines.join(' ') });
           continue;
         }
-        // Table detection
         if (line.startsWith('|') && i + 1 < lines.length && /^\|[\s:|-]+\|?$/.test(lines[i + 1].trim())) {
           const parseRow = (r) => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
           const headers = parseRow(line);
@@ -1921,7 +2473,6 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
           blocks.push({ type: 'table', headers, rows });
           continue;
         }
-        // List detection
         if (/^[-*+]\s+/.test(line) || /^\d+\.\s+/.test(line)) {
           const items = [];
           while (i < lines.length && (/^[-*+]\s+/.test(lines[i].trim()) || /^\d+\.\s+/.test(lines[i].trim()))) {
@@ -1931,11 +2482,10 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
           blocks.push({ type: 'list', items });
           continue;
         }
-        // Paragraph
         const pLines = [];
         while (i < lines.length) {
           const t = lines[i].trim();
-          if (!t || t.startsWith('#') || t.startsWith('>') || t.startsWith('|') || /^[-*+]\s+/.test(t) || /^\d+\.\s+/.test(t) || t === '---') break;
+          if (!t || t.startsWith('#') || t.startsWith('>') || t.startsWith('|') || t.startsWith('$$') || t.toLowerCase().startsWith(CODE_FENCE + 'mermaid') || /^[-*+]\s+/.test(t) || /^\d+\.\s+/.test(t) || t === '---') break;
           pLines.push(t);
           i++;
         }
@@ -1954,9 +2504,9 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
             <div class="w-10 h-10 rounded-xl bg-[#FBF5E6] border border-[#EFE0B8] text-[#B48327] flex items-center justify-center mx-auto">
               <i data-lucide="file-text" class="w-5 h-5"></i>
             </div>
-            <div class="font-bold text-[#0B1120] text-xs">尚未建立正式企劃書內容</div>
+            <div class="font-bold text-[#0B1120] text-xs">尚未建立正式報告內容</div>
             <p class="text-[11px] leading-relaxed max-w-xs mx-auto">
-              與左側 AI 導師討論後，點擊上方「一鍵彙整顧問級完整企劃書」或將對話收入草稿，這裡將即時呈現專業 A4 顧問排版並支援一鍵匯出 Word / PDF / PPT。
+              與左側 AI 教練討論後，點擊上方「一鍵彙整」或將對話收入草稿，這裡將即時呈現專業 A4 顧問排版並支援一鍵匯出 Word / PDF / PPT。
             </p>
           </div>
         `;
@@ -1964,7 +2514,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
 
       const blocks = parseMarkdownBlocks(rawText);
       const h1Block = blocks.find(b => b.type === 'h1');
-      const mainTitle = h1Block ? stripInlineMd(h1Block.text) : `${skill.code} ${skill.title} 完整提案企劃書`;
+      const mainTitle = h1Block ? stripInlineMd(h1Block.text) : `${skill.code} ${skill.title} 成果報告`;
       const bodyBlocks = blocks.filter((b, idx) => !(idx === 0 && b.type === 'h1'));
 
       const bodyHtml = bodyBlocks.map(block => {
@@ -1973,6 +2523,12 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
         }
         if (block.type === 'h3') {
           return `<h3 class="font-bold text-[#1E293B] ${compact ? 'text-xs' : 'text-[13.5px]'} mt-3 mb-1">${inlineMd(block.text)}</h3>`;
+        }
+        if (block.type === 'math') {
+          return `<div class="katex-block-box">${renderLatexSafe(block.expr, true)}</div>`;
+        }
+        if (block.type === 'mermaid') {
+          return `<div class="mermaid-box" data-mermaid-code="${encodeURIComponent(block.code)}"></div>`;
         }
         if (block.type === 'quote') {
           return `<blockquote class="border-l-4 border-[#C89B3C] bg-[#FBF5E6] px-3 py-2 rounded-r-lg text-[#6B4C11] italic my-2">${inlineMd(block.text)}</blockquote>`;
@@ -2003,7 +2559,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
               <div class="px-3 py-2 bg-[#F7F5F0] border-t border-[#E5E1D8]">
                 <div class="flex items-center gap-1.5 text-[10px] font-bold text-[#0B1120]">
                   <span class="px-1.5 py-0.5 rounded bg-[#0B1120] text-[#E5C068]">${escapeHtml(heroImg.role || '概念主視覺')}</span>
-                  <span>${escapeHtml(heroImg.title || '門面外觀概念圖')}</span>
+                  <span>${escapeHtml(heroImg.title || '')}</span>
                 </div>
                 <div class="text-[10.5px] text-[#475569] mt-1 leading-relaxed">${escapeHtml(heroImg.caption)}</div>
               </div>
@@ -2030,7 +2586,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
 
       return `
         <div class="rounded-xl bg-[#0B1120] text-white ${compact ? 'p-4' : 'p-6'} border-b-4 border-[#C89B3C] mb-4">
-          <div class="text-[10px] font-bold tracking-widest text-[#E5C068] uppercase">TONY STUDIO｜AI 設計創新顧問企劃書</div>
+          <div class="text-[10px] font-bold tracking-widest text-[#E5C068] uppercase">TONY STUDIO｜Human Insight, AI Amplified.</div>
           <div class="font-serif-display font-black ${compact ? 'text-base' : 'text-2xl'} mt-1 leading-snug">${escapeHtml(mainTitle)}</div>
           <div class="text-[10px] text-slate-300 mt-2 font-mono-code">${escapeHtml(skill.code)} v${escapeHtml(skill.version)} · ${today}</div>
         </div>
@@ -2048,10 +2604,14 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       const tblCount = blocks.filter(b => b.type === 'table').length;
       const charCount = aiCanvasContent.replace(/\s+/g, '').length;
 
-      if (statsEl) statsEl.textContent = `${charCount} 字 · ${secCount} 章節 · ${tblCount} 表格 · ${aiGeneratedImages.length} 空間圖`;
-      if (pane) pane.innerHTML = buildEditorialDocumentHtml(aiCanvasContent, true);
+      if (statsEl) statsEl.textContent = `${charCount} 字 · ${secCount} 章節 · ${tblCount} 表格 · ${aiGeneratedImages.length} 視覺圖`;
+      if (pane) {
+        pane.innerHTML = buildEditorialDocumentHtml(aiCanvasContent, true);
+        renderMermaidContainers(pane);
+      }
       if (fsPane && !document.getElementById('fullscreen-editor-modal').classList.contains('hidden')) {
         fsPane.innerHTML = buildEditorialDocumentHtml(aiCanvasContent, false);
+        renderMermaidContainers(fsPane);
       }
       if (window.lucide) window.lucide.createIcons();
     }
@@ -2093,18 +2653,16 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       document.getElementById('fullscreen-editor-modal').classList.remove('hidden');
       renderProposalPreview();
     }
-
     function closeFullscreenEditor() {
       document.getElementById('fullscreen-editor-modal').classList.add('hidden');
       renderProposalPreview();
     }
-
     function copyCanvasContent() {
-      if (!aiCanvasContent.trim()) return showToast('企劃書目前為空');
-      copyTextToClipboard(aiCanvasContent, '已複製完整企劃書 Markdown 全文！');
+      if (!aiCanvasContent.trim()) return showToast('報告內容目前為空');
+      copyTextToClipboard(aiCanvasContent, '已複製完整 Markdown 全文！');
     }
 
-    // ==================== 12. ONE-CLICK CONSULTANT PROPOSAL SYNTHESIS ====================
+    // ==================== 13. ONE-CLICK CONSULTANT PROPOSAL / PD01 REPORT SYNTHESIS ====================
     async function generateProfessionalProposal() {
       if (aiIsLoading) return showToast('AI 正在處理中，請稍候...');
       if (!userGeminiApiKey.trim()) {
@@ -2115,35 +2673,51 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
 
       const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
       const workshopPrompt = buildWorkshopPrompt();
-      const chatContext = aiChatHistory.map(m => `${m.role === 'user' ? '學員' : '導師'}：${m.parts?.[0]?.text || ''}`).join('\n\n').slice(-6000);
+      const chatContext = aiChatHistory.map(m => `${m.role === 'user' ? '學員' : '導師'}：${m.parts?.[0]?.text || ''}`).join('\n\n').slice(-6500);
       const btn = document.getElementById('btn-synthesize-proposal');
       const origHtml = btn.innerHTML;
 
       aiIsLoading = true;
       btn.disabled = true;
-      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> 正在由 ${escapeHtml(activeAiModel)} 撰寫完整顧問級企劃書（約 15–30 秒）...`;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> 正在由 ${escapeHtml(activeAiModel)} 撰寫完整顧問級報告（約 15–30 秒）...`;
       if (window.lucide) window.lucide.createIcons();
 
-      const synthesisInstruction = `你是頂尖設計創新與品牌戰略顧問（兼具 IDEO 體驗設計與 McKinsey 商業策略水準）。\n` +
-        `你的任務是根據以下 Skill 完整規格、學員工作坊參數與先前共創對話，撰寫一份「可直接提交給企業高層、創投或大學期末評審」的**完整顧問級正式企劃書**。\n\n` +
-        `【強制品質門檻（違反即不合格）】\n` +
-        `1. 嚴禁只寫大綱、摘要或佔位文字；每個章節必須具備具體敘事、商業推演、情境細節與可執行做法。\n` +
-        `2. 全文必須使用標準 Markdown 階層（# 主標題、## 章節標題、### 子標題），並在以下關鍵分析**強制使用標準 Markdown 表格**（| 欄位1 | 欄位2 | ... |）：\n` +
-        `   - 若為 M01：完整交付「成果一：01–08 商店創作企劃＋60 秒逐字 Pitch」與「成果二：09 整合行銷企劃書（五章完整版）」，其中 **08 AI 空間視覺規劃必須完整交代「1 張門面外觀改造概念圖＋3 張室內分區圖（各附繁體中文圖說與空間設計重點）」**，並必含【五項產品服務與定價表】【商業模式與競品比較表】【顧客旅程與推廣通路表】【預算與 90 天時程表】【KPI 定義與資料來源表】【風險觸發與應對矩陣】。\n` +
-        `   - 若為 M-10：完整交付「執行摘要、既有理解與默認限制、被釋放資源盤點表、三大重組方向比較表、主推概念與端到端體驗流程、營運與收費模式、數位與 AI 治理、ESG 永續設計、低成本試辦原型、KPI 指標定義表、風險邊界與 [FACT]/[ASSUMPTION] 檢核表」。\n` +
-        `3. 所有市場數據、售價、預算與成效推估必須清楚標記 [FACT] 或 [ASSUMPTION]（或註明為創作假設），展現專業誠信。\n` +
-        `4. 直接輸出企劃書正文，不要加上「好的，這是我為您撰寫的...」等聊天開場白或結尾寒暄。\n\n` +
+      let skillSpecificMandate = '';
+      if (skill.code === 'M01') {
+        skillSpecificMandate = `完整交付「成果一：01–08 商店創作企劃＋60 秒逐字 Pitch」與「成果二：09 整合行銷企劃書（五章完整版）」，其中 08 必須完整交代「1 張門面外觀改造概念圖＋3 張室內分區圖（各附繁體中文圖說與空間設計重點）」，並必含【五項產品服務與定價表】【商業模式與競品比較表】【顧客旅程與推廣通路表】【預算與 90 天時程表】【KPI 定義與資料來源表】【風險觸發與應對矩陣】。`;
+      } else if (skill.code === 'PD01') {
+        skillSpecificMandate = `嚴格依照 PD01 v1.1.1 報告模板完整交付以下章節：\n` +
+          `1. # 主標題（含案例名稱與日期）\n` +
+          `2. ## 一頁式預測性運作決策摘要（商業問題／資料來源／五階段決策摘要／關鍵 KPI／風險／下一輪建議）\n` +
+          `3. ## 01 SENSE 訊號卡（事實、異常訊號、假設、缺口與 G1–G2 驗證表）\n` +
+          `4. ## 02 PREDICT 預測卡（預測對象、期間、方法、公開算式、基準線、誤差 MAE/MAPE 適用條件與 G3 限制）\n` +
+          `5. ## 03 SIMULATE 情境比較卡（必用 Markdown 表格比較「保守／基準／樂觀」三情境之需求、成本、資源、未滿足需求、敏感因子與 G4–G5 決策取捨）\n` +
+          `6. ## 04 ACT 行動卡（30/60/90 天計畫、負責角色、AI 授權層級、預警門檻、KPI、人工核准點與回退機制表）\n` +
+          `7. ## 05 LEARN 學習卡（標記實績或合成虛擬結果、分離預測／決策／執行三類誤差與下一輪改善）\n` +
+          `8. ## 決策品質學習評分（必用 Markdown 表格呈現五維度：問題定義、證據品質、方法合理性、決策可執行性、回饋設計，各 0–4 分乘以 5＝百分制，附學員回答證據；證據不足明確標示「暫無足夠證據」）\n` +
+          `9. ## 改善行動表與資料限制（負責人、期限、驗收 KPI、觸發條件與資料使用界線）。`;
+      } else {
+        skillSpecificMandate = `完整交付「執行摘要、既有理解與默認限制、被釋放資源盤點表、三大重組方向比較表、主推概念與端到端體驗流程、營運與收費模式、數位與 AI 治理、ESG 永續設計、低成本試辦原型、KPI 指標定義表、風險邊界與 [FACT]/[ASSUMPTION] 檢核表」。`;
+      }
+
+      const synthesisInstruction = `你是頂尖設計創新、商業策略與預測性運作顧問。\n` +
+        `請根據以下 Skill 規格、工作坊參數與共創對話，撰寫一份可直接提交給高層或課程評審的**完整正式定稿報告**。\n\n` +
+        `【強制品質門檻】\n` +
+        `1. 嚴禁只寫大綱或佔位文字；每個章節必須有具體推演、算式／表格、情境細節與可執行做法。\n` +
+        `2. 全文使用標準 Markdown（# 主標題、## 章節、### 子標題與標準 Markdown 表格），所有數據與假設明確標記 [FACT] 或 [ASSUMPTION]（PD01 另標記真實資料／合成教學資料／明示假設／未知）。\n` +
+        `3. 本次模組核心交付要求：${skillSpecificMandate}\n` +
+        `4. 直接輸出報告正文，不要加上聊天開場白或結尾寒暄。\n\n` +
         `【Skill 完整規格】\n${skill.rawMd}`;
 
       const visualContextSummary = aiGeneratedImages.length > 0
         ? aiGeneratedImages.map((img, i) => `${i + 1}. 【${img.role || '視覺'}｜${img.title || ''}】圖說：${img.caption}`).join('\n')
-        : '（尚未先生成圖片，請於 08 章節主動設計 1 張外觀概念圖與 3 張室內分區圖之繁體中文圖說）';
+        : '（尚未先生成圖片）';
 
       const userContent = `【工作坊啟動參數】\n${workshopPrompt}\n\n` +
-        `【已生成之空間視覺與繁體中文圖說】\n${visualContextSummary}\n\n` +
-        `【目前共創對話歷程】\n${chatContext || '（尚未進行多輪對話，請直接依上述工作坊參數與 Skill 規格，提出最具原創性與商業落地性的完整定稿企劃書）'}\n\n` +
+        `【已生成視覺與圖說】\n${visualContextSummary}\n\n` +
+        `【目前共創對話歷程】\n${chatContext || '（尚未進行多輪對話，請直接依上述工作坊參數與 Skill 規格，產出最完整且嚴謹的定稿報告）'}\n\n` +
         `【現有草稿板內容（如有）】\n${aiCanvasContent || '（無）'}\n\n` +
-        `請現在輸出完整、詳盡、可直接匯出為正式 Word / PDF / PPT 的顧問級企劃書全文：`;
+        `請現在輸出完整、詳盡、可直接匯出為正式 Word / PDF / PPT 的報告全文：`;
 
       try {
         const res = await callGeminiTextApi({
@@ -2157,7 +2731,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
           const fullText = res.result.candidates[0].content.parts[0].text.trim();
           syncCanvasText(fullText);
           setProposalViewMode('preview');
-          showToast(`已完成顧問級完整企劃書（由 ${res.modelUsed} 撰寫），可直接匯出 Word / PDF / PPT！`);
+          showToast(`已完成完整報告（由 ${res.modelUsed} 撰寫），可直接匯出 Word / PDF / PPT！`);
         }
       } catch (err) {
         showToast(`連線失敗：${err.message}`);
@@ -2169,7 +2743,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       }
     }
 
-    // ==================== 13. AI IMAGE GENERATION (M01 v1.5: 1 Exterior + 3 Interior Zones) ====================
+    // ==================== 14. AI VISUAL GENERATION ====================
     async function generateAiVisual() {
       if (aiIsLoading) return showToast('AI 正在處理中，請稍候...');
       const apiKey = userGeminiApiKey.trim();
@@ -2182,7 +2756,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
       const recentContext = aiChatHistory.slice(-4).map(m => m.parts?.[0]?.text || '').join('\n').slice(0, 1500);
       const canvasSnippet = aiCanvasContent.slice(0, 1200);
-      const conceptContext = canvasSnippet || recentContext || (skill.code === 'M01' ? labInputs.m01_interest : labInputs.m10_object) || skill.title;
+      const conceptContext = canvasSnippet || recentContext || skill.title;
       const gallery = document.getElementById('ai-visual-gallery');
 
       aiIsLoading = true;
@@ -2202,93 +2776,50 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
         const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent`;
         const response = await fetchWithBackoff(apiUrl, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': apiKey
-          },
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
           body: JSON.stringify({
             contents: [{ role: 'user', parts: [{ text: promptText }] }],
-            generationConfig: {
-              responseModalities: ['IMAGE'],
-              imageConfig: { aspectRatio: '16:9' }
-            }
+            generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '16:9' } }
           })
         });
         const result = await response.json().catch(() => ({}));
         const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
-        if (!response.ok || !part) {
-          return { ok: false, status: response.status, error: result?.error?.message || '生圖失敗' };
-        }
-        return {
-          ok: true,
-          url: `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`
-        };
+        if (!response.ok || !part) return { ok: false, status: response.status, error: result?.error?.message || '生圖失敗' };
+        return { ok: true, url: `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}` };
       };
 
       try {
         if (skill.code === 'M01') {
           const st = storefronts.find(p => p.id === labInputs.m01_storefrontId) || storefronts[0];
-          showToast('正在依企劃脈絡規劃「1 外觀＋3 室內分區」腳本與繁體中文圖說...');
           setGalleryProgress('🧭 步驟 1/5：正在規劃 1 張外觀概念圖＋3 張室內分區圖與繁體中文圖說...');
 
           let shotPlan = [
-            {
-              role: '外觀概念圖',
-              title: `${st.name}｜門面外觀改造概念圖`,
-              caption: `保留「${st.name}」原有台灣街景建築透視與結構，重新設計品牌招牌、暖色立面洗牆燈光與通透櫥窗陳列，展現未來商店的在地故事感與邀請氛圍（概念設計示意）。`,
-              englishPrompt: `Photorealistic architectural exterior renovation rendering of a Taiwanese storefront based on "${st.name}" (${st.desc}). Preserve authentic Taiwanese street perspective, facade structure, and proportions while transforming signage, warm golden-hour lighting, timber/terrazzo facade accents, and inviting window displays. Store concept: ${conceptContext}. No messy text overlays, architectural photography.`
-            },
-            {
-              role: '室內分區 01',
-              title: '入口迎賓與主題策展展示區',
-              caption: `踏入店內的第一視覺焦點，結合溫潤木質展示檯面、品牌故事牆與柔和重點軌道燈，讓顧客在 30 秒內理解商店核心價值並自由探索精選主打商品。`,
-              englishPrompt: `Photorealistic interior architectural photography of Zone 1 (Entrance Welcome & Flagship Curated Display Area) inside a modern Taiwanese concept store renovated from "${st.name}". Warm wood and matte stone display counters, subtle gallery spotlighting, lush indoor greenery, cohesive brand atmosphere for concept: ${conceptContext}. Wide angle interior shot, no text overlays.`
-            },
-            {
-              role: '室內分區 02',
-              title: '核心互動體驗與客製服務吧台區',
-              caption: `串聯主要服務流程的互動核心區，配置開放式體驗中島、觸感材質樣品與親切的一對一交流吧台，創造高記憶點的五感體驗與顧客共創時刻。`,
-              englishPrompt: `Photorealistic interior architectural photography of Zone 2 (Core Interactive Experience & Custom Service Counter Area) inside the same Taiwanese concept store. Open interactive island bar, warm ambient pendant lamps, tactile craft materials, inviting customer experience stations matching concept: ${conceptContext}. Warm natural and accent lighting, no text overlays.`
-            },
-            {
-              role: '室內分區 03',
-              title: '沉浸休憩與社群交流亮點區',
-              caption: `店內深處的慢節奏停留場域，以自然採光、軟質植栽與彈性座位打造深度交流與工作坊空間，延長顧客停留時間並強化社群分享記憶點。`,
-              englishPrompt: `Photorealistic interior architectural photography of Zone 3 (Immersive Lounge & Community Gathering Corner) inside the same Taiwanese concept store. Cozy seating alcoves, soft diffused daylight, warm timber ceiling accents, curated bookshelf or craft wall matching concept: ${conceptContext}. Calm editorial atmosphere, no text overlays.`
-            }
+            { role: '外觀概念圖', title: `${st.name}｜門面外觀改造概念圖`, caption: `保留「${st.name}」原有台灣街景建築透視與結構，重新設計品牌招牌、暖色立面洗牆燈光與通透櫥窗陳列（概念設計示意）。`, englishPrompt: `Photorealistic architectural exterior renovation rendering of a Taiwanese storefront based on "${st.name}" (${st.desc}). Preserve authentic Taiwanese street perspective and facade structure while transforming signage, warm golden-hour lighting, and inviting window displays. Store concept: ${conceptContext}. No text overlays.` },
+            { role: '室內分區 01', title: '入口迎賓與主題策展展示區', caption: `踏入店內的第一視覺焦點，結合溫潤木質展示檯面、品牌故事牆與柔和重點軌道燈，讓顧客快速理解商店核心價值。`, englishPrompt: `Photorealistic interior architectural photography of Zone 1 (Entrance Welcome & Flagship Curated Display Area) inside a modern Taiwanese concept store. Warm wood and stone display counters, gallery spotlighting, cohesive brand atmosphere for: ${conceptContext}. No text overlays.` },
+            { role: '室內分區 02', title: '核心互動體驗與客製服務吧台區', caption: `串聯主要服務流程的互動核心區，配置開放式體驗中島、觸感材質樣品與親切的一對一交流吧台。`, englishPrompt: `Photorealistic interior architectural photography of Zone 2 (Core Interactive Experience & Custom Service Counter Area) inside the same Taiwanese concept store. Open interactive island bar, warm ambient pendant lamps, tactile craft materials for: ${conceptContext}. No text overlays.` },
+            { role: '室內分區 03', title: '沉浸休憩與社群交流亮點區', caption: `店內深處的慢節奏停留場域，以自然採光、軟質植栽與彈性座位打造深度交流與工作坊空間。`, englishPrompt: `Photorealistic interior architectural photography of Zone 3 (Immersive Lounge & Community Gathering Corner) inside the same Taiwanese concept store. Cozy seating alcoves, diffused daylight, warm timber accents for: ${conceptContext}. No text overlays.` }
           ];
 
           const planRes = await callGeminiTextApi({
-            contents: [{
-              role: 'user',
-              parts: [{
-                text: `請依據以下未來商店企劃脈絡與台灣店面基地「${st.name}（${st.desc}）」，規劃剛好 4 張空間視覺圖：\n` +
-                  `第 1 張：外觀概念圖（保留原台灣店面建築透視）\n` +
-                  `第 2 張：室內分區 01（如入口迎賓與展示區）\n` +
-                  `第 3 張：室內分區 02（如核心互動體驗與服務區）\n` +
-                  `第 4 張：室內分區 03（如休憩交流或品牌特色亮點區）\n\n` +
-                  `請只回傳純 JSON 陣列（不要加 markdown 圍欄或額外文字），格式如下：\n` +
-                  `[{"role":"外觀概念圖","title":"繁體中文標題","caption":"45-75字具體繁體中文圖說（說明材質、燈光、動線與顧客體驗）","englishPrompt":"Detailed photorealistic architectural/interior prompt in English, consistent design language across all 4 shots, no text overlays"}]\n\n` +
-                  `【目前商店企劃脈絡】\n${conceptContext}`
-              }]
-            }]
+            contents: [{ role: 'user', parts: [{
+              text: `請依據以下未來商店企劃脈絡與台灣店面基地「${st.name}（${st.desc}）」，規劃剛好 4 張空間視覺圖（第1張外觀概念圖、第2-4張室內分區01-03）。只回傳純 JSON 陣列：[{"role":"外觀概念圖","title":"繁體中文標題","caption":"45-75字繁體中文圖說","englishPrompt":"Detailed photorealistic English prompt, no text overlays"}]\n\n【脈絡】\n${conceptContext}`
+            }] }]
           });
 
           if (planRes.ok) {
-            const planText = planRes.result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-            const jsonMatch = planText.match(/\[[\s\S]*\]/);
+            const jsonMatch = (planRes.result?.candidates?.[0]?.content?.parts?.[0]?.text || '').match(/\[[\s\S]*\]/);
             if (jsonMatch) {
               try {
                 const parsed = JSON.parse(jsonMatch[0]);
-                if (Array.isArray(parsed) && parsed.length === 4 && parsed.every(p => p.title && p.caption && p.englishPrompt)) {
+                if (Array.isArray(parsed) && parsed.length === 4) {
                   shotPlan = parsed.map((p, idx) => ({
                     role: idx === 0 ? '外觀概念圖' : `室內分區 0${idx}`,
-                    title: String(p.title).trim(),
-                    caption: String(p.caption).trim(),
-                    englishPrompt: String(p.englishPrompt).trim()
+                    title: String(p.title || '').trim(),
+                    caption: String(p.caption || '').trim(),
+                    englishPrompt: String(p.englishPrompt || '').trim()
                   }));
                 }
-              } catch (e) { console.warn('4 圖腳本 JSON 解析略過:', e); }
+              } catch (_) {}
             }
           }
 
@@ -2298,42 +2829,37 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
             setGalleryProgress(`🎨 步驟 ${i + 2}/5：正在繪製【${shot.role}】${shot.title}...`);
             const imgRes = await callImageModel(shot.englishPrompt);
             if (!imgRes.ok) {
-              showToast(`第 ${i + 1} 張（${shot.role}）生圖未成功：${imgRes.error}`);
-              if (imgRes.status === 400 || imgRes.status === 401 || imgRes.status === 403) {
-                openApiKeyModal();
-                break;
-              }
+              showToast(`第 ${i + 1} 張生圖未成功：${imgRes.error}`);
+              if ([400, 401, 403].includes(imgRes.status)) { openApiKeyModal(); break; }
             } else {
               newBatch.push({ role: shot.role, title: shot.title, caption: shot.caption, url: imgRes.url });
               aiGeneratedImages = [...newBatch];
               renderAiVisualGallery();
               renderProposalPreview();
-              if (i < shotPlan.length - 1) {
-                setGalleryProgress(`🎨 已完成 ${i + 1}/4 張，接著繪製【${shotPlan[i + 1].role}】...`);
-              }
             }
           }
-
-          if (newBatch.length > 0) {
-            showToast(`完成！已生成 ${newBatch.length} 張空間視覺圖（1 外觀＋${Math.max(0, newBatch.length - 1)} 室內分區）與繁體中文圖說`);
-          }
+          if (newBatch.length > 0) showToast(`完成！已生成 ${newBatch.length} 張空間視覺圖與繁體中文圖說`);
         } else {
-          showToast('正在呼叫 gemini-3.1-flash-image 生成概念主視覺...');
           setGalleryProgress('🎨 正在繪製 AI 概念主視覺與繁體中文圖說，請稍候約 10–15 秒...');
-          const visualPrompt = `High-resolution conceptual design illustration showing a reimagined everyday object/service in real-life usage context. Concept context: ${conceptContext}. Modern editorial product & service design visualization, clear human interaction, warm natural lighting, clean minimal aesthetics, no text overlays.`;
+          const isPd01 = skill.code === 'PD01';
+          const visualPrompt = isPd01
+            ? `Modern executive war-room and predictive operations concept illustration showing a business team collaborating around clean visual scenario planning screens in a bright contemporary office. Warm editorial photography style, navy and champagne gold accents, no legible text overlays. Context: ${conceptContext}`
+            : `High-resolution conceptual design illustration showing a reimagined everyday object/service in real-life usage context. Context: ${conceptContext}. Modern editorial product & service design visualization, warm natural lighting, no text overlays.`;
           const imgRes = await callImageModel(visualPrompt);
           if (!imgRes.ok) {
             showToast('生圖未成功，請確認已設定具生圖權限的 API Key');
-            if (imgRes.status === 400 || imgRes.status === 401 || imgRes.status === 403) openApiKeyModal();
+            if ([400, 401, 403].includes(imgRes.status)) openApiKeyModal();
           } else {
             aiGeneratedImages.unshift({
-              role: '概念主視覺',
-              title: `${skill.code} ${skill.title} 概念情境圖`,
-              caption: `呈現「${labInputs.m10_object || skill.title}」打破既有假設並重新組裝閒置資源後的真實使用情境與互動價值（概念設計提案示意）。`,
+              role: isPd01 ? '決策情境主視覺' : '概念主視覺',
+              title: `${skill.code} ${skill.title} 概念視覺圖`,
+              caption: isPd01
+                ? `呈現「SENSE → PREDICT → SIMULATE → ACT → LEARN」五階段預測性運作團隊決策情境示意（純教學概念視覺）。`
+                : `呈現「${labInputs.m10_object || skill.title}」打破既有假設並重新組裝閒置資源後的使用情境（概念提案示意）。`,
               url: imgRes.url
             });
             renderProposalPreview();
-            showToast('AI 概念主視覺與繁體中文圖說生成完成！');
+            showToast('AI 視覺概念圖生成完成！');
           }
         }
       } catch (err) {
@@ -2360,8 +2886,8 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
         gallery.innerHTML = `
           <div class="p-6 rounded-xl border border-dashed border-[#D6D0C4] bg-[#F7F5F0] text-center text-xs text-[#64748B]">
             ${skill.code === 'M01'
-              ? '尚未生成空間視覺圖。討論出構想後，點擊「生成 1 外觀＋3 室內分區圖」即可由 <code class="font-mono-code">gemini-3.1-flash-image</code> 繪製 1 張門面外觀＋3 張室內分區圖（每張附可編輯繁體中文圖說）！'
-              : '尚未生成概念圖。討論出初步構想後，點擊「生成 AI 視覺概念圖」即可由 <code class="font-mono-code">gemini-3.1-flash-image</code> 即時繪製概念主視覺！'}
+              ? '尚未生成空間視覺圖。點擊上方「依討論生成 4 張空間圖組」即可繪製 1 張門面外觀＋3 張室內分區圖（附可編輯繁體中文圖說）！'
+              : '尚未生成視覺圖。如有需要可點擊上方按鈕生成概念主視覺並自動嵌入 Word / PDF / PPT。'}
           </div>
         `;
         return;
@@ -2377,7 +2903,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
           <div class="p-3 bg-[#F7F5F0] space-y-2">
             <div class="flex items-center justify-between gap-2 text-[11px]">
               <span class="font-bold text-[#0B1120] truncate">${escapeHtml(img.title || img.role || `概念圖 ${i + 1}`)}</span>
-              <a href="${img.url}" download="${skill.code}_${i === 0 ? 'exterior' : 'interior_' + i}.png" class="font-bold text-[#B48327] hover:underline shrink-0">下載 PNG</a>
+              <a href="${img.url}" download="${skill.code}_visual_${i + 1}.png" class="font-bold text-[#B48327] hover:underline shrink-0">下載 PNG</a>
             </div>
             <div>
               <label class="block text-[10px] font-bold text-[#64748B] mb-1">繁體中文圖說（可直接微調，同步寫入 Word / PDF / PPT）：</label>
@@ -2388,55 +2914,52 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       `).join('');
     }
 
-    // ==================== 14. EXPORTS: WORD (.docx), PDF (.pdf), PPT (.pptx) ====================
+    // ==================== 15. EXPORTS: WORD, PDF, PPT ====================
     function makeDocxRichRuns(text, baseSize = 20, baseColor = '334155') {
       const { TextRun } = window.docx;
+      let cleanText = String(text || '');
+      cleanText = cleanText.replace(/\$\$([\s\S]+?)\$\$/g, (_, e) => latexToReadableUnicode(e));
+      cleanText = cleanText.replace(/(^|[^\\$])\$(?!\s)([^\n$]+?)(?<!\s)\$(?!\d)/g, (full, pre, e) => {
+        if (/^\d[\d,.]*$/.test(e.trim())) return full;
+        return pre + latexToReadableUnicode(e);
+      });
       const runs = [];
-      const regex = /(\*\*[^*]+\*\*|\[FACT\]|\[ASSUMPTION\])/g;
-      let lastIdx = 0;
-      let m;
-      while ((m = regex.exec(text)) !== null) {
-        if (m.index > lastIdx) {
-          runs.push(new TextRun({ text: text.slice(lastIdx, m.index), size: baseSize, color: baseColor, font: 'Microsoft JhengHei' }));
-        }
+      const regex = /(\*\*[^*]+\*\*|\[FACT(?:｜[^\]]+)?\]|\[ASSUMPTION(?:｜[^\]]+)?\])/g;
+      let lastIdx = 0, m;
+      while ((m = regex.exec(cleanText)) !== null) {
+        if (m.index > lastIdx) runs.push(new TextRun({ text: cleanText.slice(lastIdx, m.index), size: baseSize, color: baseColor, font: 'Microsoft JhengHei' }));
         const tok = m[0];
-        if (tok === '[FACT]') {
-          runs.push(new TextRun({ text: '[FACT]', bold: true, size: baseSize - 2, color: '047857', font: 'Consolas' }));
-        } else if (tok === '[ASSUMPTION]') {
-          runs.push(new TextRun({ text: '[ASSUMPTION]', bold: true, size: baseSize - 2, color: 'B45309', font: 'Consolas' }));
-        } else {
-          runs.push(new TextRun({ text: tok.slice(2, -2), bold: true, size: baseSize, color: '0B1120', font: 'Microsoft JhengHei' }));
-        }
+        if (tok.startsWith('[FACT')) runs.push(new TextRun({ text: tok, bold: true, size: baseSize - 2, color: '047857', font: 'Consolas' }));
+        else if (tok.startsWith('[ASSUMPTION')) runs.push(new TextRun({ text: tok, bold: true, size: baseSize - 2, color: 'B45309', font: 'Consolas' }));
+        else runs.push(new TextRun({ text: tok.slice(2, -2), bold: true, size: baseSize, color: '0B1120', font: 'Microsoft JhengHei' }));
         lastIdx = regex.lastIndex;
       }
-      if (lastIdx < text.length) {
-        runs.push(new TextRun({ text: text.slice(lastIdx), size: baseSize, color: baseColor, font: 'Microsoft JhengHei' }));
-      }
-      return runs.length ? runs : [new TextRun({ text: text || ' ', size: baseSize, color: baseColor, font: 'Microsoft JhengHei' })];
+      if (lastIdx < cleanText.length) runs.push(new TextRun({ text: cleanText.slice(lastIdx), size: baseSize, color: baseColor, font: 'Microsoft JhengHei' }));
+      return runs.length ? runs : [new TextRun({ text: cleanText || ' ', size: baseSize, color: baseColor, font: 'Microsoft JhengHei' })];
     }
 
     async function exportProposalWord() {
-      if (!aiCanvasContent.trim()) return showToast('請先產生或輸入企劃書內容再匯出 Word');
+      if (!aiCanvasContent.trim()) return showToast('請先產生或輸入報告內容再匯出 Word');
       if (!window.docx) return showToast('Word 引擎載入中，請稍候再試');
 
       try {
-        showToast('正在產生顧問級 Word (.docx) 企劃書...');
+        showToast('正在產生正式 Word (.docx) 文件...');
         const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, ImageRun, Table, TableRow, TableCell, WidthType, BorderStyle, ShadingType, Header, Footer, PageNumber } = window.docx;
 
         const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
         const today = new Date().toISOString().slice(0, 10);
+        const ymd = today.replace(/-/g, '');
         const blocks = parseMarkdownBlocks(aiCanvasContent);
         const h1Block = blocks.find(b => b.type === 'h1');
-        const mainTitle = h1Block ? stripInlineMd(h1Block.text) : `${skill.code} ${skill.title} 完整提案企劃書`;
+        const mainTitle = h1Block ? stripInlineMd(h1Block.text) : `${skill.code} ${skill.title} 成果報告`;
         const bodyBlocks = blocks.filter((b, idx) => !(idx === 0 && b.type === 'h1'));
         const latestImg = aiGeneratedImages[0];
 
         const children = [
-          // Cover Header
           new Paragraph({
             alignment: AlignmentType.CENTER,
             spacing: { before: 400, after: 120 },
-            children: [new TextRun({ text: 'TONY STUDIO｜AI 設計創新顧問企劃書', bold: true, color: 'B48327', size: 22, font: 'Microsoft JhengHei' })]
+            children: [new TextRun({ text: 'TONY STUDIO｜Human Insight, AI Amplified.', bold: true, color: 'B48327', size: 22, font: 'Microsoft JhengHei' })]
           }),
           new Paragraph({
             alignment: AlignmentType.CENTER,
@@ -2450,72 +2973,39 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
           })
         ];
 
-        // Cover Image (Exterior)
         if (latestImg && latestImg.url.startsWith('data:image/')) {
           try {
             const imgBytes = dataUrlToUint8Array(latestImg.url);
             const isJpg = latestImg.url.startsWith('data:image/jpeg') || latestImg.url.startsWith('data:image/jpg');
             children.push(
-              new Paragraph({
-                alignment: AlignmentType.CENTER,
-                spacing: { before: 120, after: 80 },
-                children: [new ImageRun({ data: imgBytes, type: isJpg ? 'jpg' : 'png', transformation: { width: 540, height: 304 } })]
-              }),
-              new Paragraph({
-                alignment: AlignmentType.CENTER,
-                spacing: { after: 60 },
-                children: [new TextRun({ text: `【${latestImg.role || '外觀概念圖'}】${latestImg.title || ''}`, bold: true, color: '0B1120', size: 20, font: 'Microsoft JhengHei' })]
-              }),
-              new Paragraph({
-                alignment: AlignmentType.CENTER,
-                spacing: { after: 200 },
-                children: [new TextRun({ text: `圖說：${latestImg.caption}`, italics: true, color: '475569', size: 18, font: 'Microsoft JhengHei' })]
-              })
+              new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 120, after: 80 }, children: [new ImageRun({ data: imgBytes, type: isJpg ? 'jpg' : 'png', transformation: { width: 540, height: 304 } })] }),
+              new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [new TextRun({ text: `【${latestImg.role || '概念主視覺'}】${latestImg.title || ''}`, bold: true, color: '0B1120', size: 20, font: 'Microsoft JhengHei' })] }),
+              new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 }, children: [new TextRun({ text: `圖說：${latestImg.caption}`, italics: true, color: '475569', size: 18, font: 'Microsoft JhengHei' })] })
             );
-          } catch (e) { console.warn('Word cover image skipped:', e); }
+          } catch (_) {}
         }
 
-        // Additional Interior Zone Visuals Gallery
         if (aiGeneratedImages.length > 1) {
-          children.push(
-            new Paragraph({
-              heading: HeadingLevel.HEADING_1,
-              pageBreakBefore: true,
-              spacing: { before: 120, after: 160 },
-              border: { left: { style: BorderStyle.SINGLE, size: 18, color: 'C89B3C' }, bottom: { style: BorderStyle.SINGLE, size: 6, color: 'E5E1D8' } },
-              indent: { left: 100 },
-              children: [new TextRun({ text: ' AI 室內分區空間視覺圖集與繁體中文圖說', bold: true, color: '0B1120', size: 30, font: 'Microsoft JhengHei' })]
-            })
-          );
-
+          children.push(new Paragraph({
+            heading: HeadingLevel.HEADING_1, pageBreakBefore: true, spacing: { before: 120, after: 160 },
+            border: { left: { style: BorderStyle.SINGLE, size: 18, color: 'C89B3C' }, bottom: { style: BorderStyle.SINGLE, size: 6, color: 'E5E1D8' } },
+            indent: { left: 100 },
+            children: [new TextRun({ text: ' AI 室內分區空間視覺圖集與繁體中文圖說', bold: true, color: '0B1120', size: 30, font: 'Microsoft JhengHei' })]
+          }));
           aiGeneratedImages.slice(1).forEach(subImg => {
             if (!subImg.url.startsWith('data:image/')) return;
             try {
               const subBytes = dataUrlToUint8Array(subImg.url);
               const isJpg = subImg.url.startsWith('data:image/jpeg') || subImg.url.startsWith('data:image/jpg');
               children.push(
-                new Paragraph({
-                  spacing: { before: 160, after: 80 },
-                  children: [new TextRun({ text: `■ ${subImg.role || '室內分區'}｜${subImg.title || ''}`, bold: true, color: 'B48327', size: 22, font: 'Microsoft JhengHei' })]
-                }),
-                new Paragraph({
-                  alignment: AlignmentType.CENTER,
-                  spacing: { after: 80 },
-                  children: [new ImageRun({ data: subBytes, type: isJpg ? 'jpg' : 'png', transformation: { width: 520, height: 292 } })]
-                }),
-                new Paragraph({
-                  spacing: { after: 200, line: 300 },
-                  shading: { fill: 'F7F5F0', type: ShadingType.CLEAR, color: 'auto' },
-                  border: { left: { style: BorderStyle.SINGLE, size: 12, color: 'C89B3C' } },
-                  indent: { left: 140 },
-                  children: [new TextRun({ text: `  圖說：${subImg.caption}`, color: '334155', size: 19, font: 'Microsoft JhengHei' })]
-                })
+                new Paragraph({ spacing: { before: 160, after: 80 }, children: [new TextRun({ text: `■ ${subImg.role || '室內分區'}｜${subImg.title || ''}`, bold: true, color: 'B48327', size: 22, font: 'Microsoft JhengHei' })] }),
+                new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [new ImageRun({ data: subBytes, type: isJpg ? 'jpg' : 'png', transformation: { width: 520, height: 292 } })] }),
+                new Paragraph({ spacing: { after: 200, line: 300 }, shading: { fill: 'F7F5F0', type: ShadingType.CLEAR, color: 'auto' }, border: { left: { style: BorderStyle.SINGLE, size: 12, color: 'C89B3C' } }, indent: { left: 140 }, children: [new TextRun({ text: `  圖說：${subImg.caption}`, color: '334155', size: 19, font: 'Microsoft JhengHei' })] })
               );
-            } catch (e) { console.warn('Word interior image skipped:', e); }
+            } catch (_) {}
           });
         }
 
-        // Body Blocks (start on new page after cover/gallery)
         let firstBody = true;
         bodyBlocks.forEach(b => {
           const breakPage = firstBody;
@@ -2523,39 +3013,35 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
 
           if (b.type === 'h1' || b.type === 'h2') {
             children.push(new Paragraph({
-              heading: HeadingLevel.HEADING_1,
-              pageBreakBefore: breakPage,
-              spacing: { before: 240, after: 120 },
+              heading: HeadingLevel.HEADING_1, pageBreakBefore: breakPage, spacing: { before: 240, after: 120 },
               border: { left: { style: BorderStyle.SINGLE, size: 18, color: 'C89B3C' }, bottom: { style: BorderStyle.SINGLE, size: 6, color: 'E5E1D8' } },
               indent: { left: 100 },
               children: [new TextRun({ text: ' ' + stripInlineMd(b.text), bold: true, color: '0B1120', size: 28, font: 'Microsoft JhengHei' })]
             }));
           } else if (b.type === 'h3') {
+            children.push(new Paragraph({ heading: HeadingLevel.HEADING_2, pageBreakBefore: breakPage, spacing: { before: 180, after: 80 }, children: [new TextRun({ text: stripInlineMd(b.text), bold: true, color: '1E293B', size: 23, font: 'Microsoft JhengHei' })] }));
+          } else if (b.type === 'math') {
             children.push(new Paragraph({
-              heading: HeadingLevel.HEADING_2,
-              pageBreakBefore: breakPage,
-              spacing: { before: 180, after: 80 },
-              children: [new TextRun({ text: stripInlineMd(b.text), bold: true, color: '1E293B', size: 23, font: 'Microsoft JhengHei' })]
+              pageBreakBefore: breakPage, alignment: AlignmentType.CENTER, spacing: { before: 100, after: 120, line: 300 },
+              shading: { fill: 'FCFBF8', type: ShadingType.CLEAR, color: 'auto' },
+              border: { left: { style: BorderStyle.SINGLE, size: 14, color: 'C89B3C' } },
+              children: [new TextRun({ text: latexToReadableUnicode(b.expr), bold: true, color: '0B1120', size: 21, font: 'Cambria Math' })]
+            }));
+          } else if (b.type === 'mermaid') {
+            children.push(new Paragraph({
+              pageBreakBefore: breakPage, spacing: { before: 100, after: 120, line: 280 },
+              shading: { fill: 'F7F5F0', type: ShadingType.CLEAR, color: 'auto' },
+              border: { left: { style: BorderStyle.SINGLE, size: 12, color: '2563EB' } },
+              indent: { left: 140 },
+              children: [new TextRun({ text: `【流程架構圖（Mermaid）】\n${b.code}`, color: '334155', size: 18, font: 'Consolas' })]
             }));
           } else if (b.type === 'quote') {
-            children.push(new Paragraph({
-              pageBreakBefore: breakPage,
-              spacing: { before: 100, after: 120, line: 300 },
-              shading: { fill: 'FBF5E6', type: ShadingType.CLEAR, color: 'auto' },
-              border: { left: { style: BorderStyle.SINGLE, size: 14, color: 'C89B3C' } },
-              indent: { left: 160 },
-              children: makeDocxRichRuns(b.text, 20, '6B4C11')
-            }));
+            children.push(new Paragraph({ pageBreakBefore: breakPage, spacing: { before: 100, after: 120, line: 300 }, shading: { fill: 'FBF5E6', type: ShadingType.CLEAR, color: 'auto' }, border: { left: { style: BorderStyle.SINGLE, size: 14, color: 'C89B3C' } }, indent: { left: 160 }, children: makeDocxRichRuns(b.text, 20, '6B4C11') }));
           } else if (b.type === 'list') {
             b.items.forEach((it, idx) => {
               children.push(new Paragraph({
-                pageBreakBefore: breakPage && idx === 0,
-                spacing: { after: 70, line: 290 },
-                indent: { left: 320, hanging: 160 },
-                children: [
-                  new TextRun({ text: '▪ ', bold: true, color: 'C89B3C', size: 20, font: 'Microsoft JhengHei' }),
-                  ...makeDocxRichRuns(it, 20, '334155')
-                ]
+                pageBreakBefore: breakPage && idx === 0, spacing: { after: 70, line: 290 }, indent: { left: 320, hanging: 160 },
+                children: [new TextRun({ text: '▪ ', bold: true, color: 'C89B3C', size: 20, font: 'Microsoft JhengHei' }), ...makeDocxRichRuns(it, 20, '334155')]
               }));
             });
           } else if (b.type === 'table') {
@@ -2582,11 +3068,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
             children.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: tRows }));
             children.push(new Paragraph({ spacing: { after: 120 } }));
           } else {
-            children.push(new Paragraph({
-              pageBreakBefore: breakPage,
-              spacing: { after: 120, line: 300 },
-              children: makeDocxRichRuns(b.text, 20, '334155')
-            }));
+            children.push(new Paragraph({ pageBreakBefore: breakPage, spacing: { after: 120, line: 300 }, children: makeDocxRichRuns(b.text, 20, '334155') }));
           }
         });
 
@@ -2594,10 +3076,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
           sections: [{
             headers: {
               default: new Header({
-                children: [new Paragraph({
-                  alignment: AlignmentType.RIGHT,
-                  children: [new TextRun({ text: `TONY STUDIO｜${mainTitle}`, color: '94A3B8', size: 16, font: 'Microsoft JhengHei' })]
-                })]
+                children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: `TONY Studio｜${mainTitle}`, color: '94A3B8', size: 16, font: 'Microsoft JhengHei' })] })]
               })
             },
             footers: {
@@ -2605,7 +3084,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
                 children: [new Paragraph({
                   alignment: AlignmentType.CENTER,
                   children: [
-                    new TextRun({ text: '第 ', color: '94A3B8', size: 16, font: 'Microsoft JhengHei' }),
+                    new TextRun({ text: 'TONY Studio｜Human Insight, AI Amplified.    第 ', color: '94A3B8', size: 16, font: 'Microsoft JhengHei' }),
                     new TextRun({ children: [PageNumber.CURRENT], color: '94A3B8', size: 16 }),
                     new TextRun({ text: ' 頁', color: '94A3B8', size: 16, font: 'Microsoft JhengHei' })
                   ]
@@ -2620,12 +3099,15 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${skill.code}_${mainTitle.slice(0, 24).replace(/[\\/:*?"<>|]/g, '')}_企劃書.docx`;
+        const safeName = mainTitle.slice(0, 20).replace(/[\\/:*?"<>|]/g, '');
+        a.download = skill.code === 'PD01'
+          ? `PD01_${safeName}_預測性運作成果報告_${ymd}.docx`
+          : `${skill.code}_${safeName}_企劃書.docx`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('已匯出正式 Word (.docx) 企劃書！');
+        showToast('已匯出正式 Word (.docx) 文件！');
       } catch (err) {
         console.error(err);
         showToast(`Word 匯出錯誤：${err.message}`);
@@ -2633,38 +3115,29 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
     }
 
     async function exportProposalPdf() {
-      if (!aiCanvasContent.trim()) return showToast('請先產生或輸入企劃書內容再匯出 PDF');
+      if (!aiCanvasContent.trim()) return showToast('請先產生或輸入報告內容再匯出 PDF');
       if (!window.html2pdf) return showToast('PDF 引擎載入中，請稍候再試');
 
       try {
-        showToast('正在排版並匯出 A4 PDF 企劃書...');
+        showToast('正在排版並匯出 A4 PDF 文件...');
         const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
         const today = new Date().toISOString().slice(0, 10);
+        const ymd = today.replace(/-/g, '');
         const blocks = parseMarkdownBlocks(aiCanvasContent);
         const h1Block = blocks.find(b => b.type === 'h1');
-        const mainTitle = h1Block ? stripInlineMd(h1Block.text) : `${skill.code} ${skill.title} 完整提案企劃書`;
+        const mainTitle = h1Block ? stripInlineMd(h1Block.text) : `${skill.code} ${skill.title} 成果報告`;
         const bodyBlocks = blocks.filter((b, idx) => !(idx === 0 && b.type === 'h1'));
 
         const bodyHtml = bodyBlocks.map(block => {
-          if (block.type === 'h1' || block.type === 'h2') {
-            return `<h2 style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:900;color:#0B1120;border-left:4px solid #C89B3C;border-bottom:1px solid #E5E1D8;padding:2px 0 4px 10px;margin:20px 0 10px;page-break-after:avoid;">${inlineMd(block.text)}</h2>`;
-          }
-          if (block.type === 'h3') {
-            return `<h3 style="font-size:13.5px;font-weight:700;color:#1E293B;margin:14px 0 6px;page-break-after:avoid;">${inlineMd(block.text)}</h3>`;
-          }
-          if (block.type === 'quote') {
-            return `<blockquote style="border-left:3px solid #C89B3C;background:#FBF5E6;padding:8px 12px;border-radius:0 6px 6px 0;color:#6B4C11;font-style:italic;margin:10px 0;">${inlineMd(block.text)}</blockquote>`;
-          }
-          if (block.type === 'list') {
-            return `<ul style="margin:6px 0 10px;padding-left:20px;">${block.items.map(it => `<li style="margin:4px 0;color:#334155;font-size:12px;line-height:1.65;">${inlineMd(it)}</li>`).join('')}</ul>`;
-          }
+          if (block.type === 'h1' || block.type === 'h2') return `<h2 style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:900;color:#0B1120;border-left:4px solid #C89B3C;border-bottom:1px solid #E5E1D8;padding:2px 0 4px 10px;margin:20px 0 10px;page-break-after:avoid;">${inlineMd(block.text)}</h2>`;
+          if (block.type === 'h3') return `<h3 style="font-size:13.5px;font-weight:700;color:#1E293B;margin:14px 0 6px;page-break-after:avoid;">${inlineMd(block.text)}</h3>`;
+          if (block.type === 'math') return `<div style="background:#FCFBF8;border:1px solid #EFE0B8;border-left:3px solid #C89B3C;border-radius:8px;padding:10px 14px;margin:10px 0;text-align:center;page-break-inside:avoid;">${renderLatexSafe(block.expr, true)}</div>`;
+          if (block.type === 'mermaid') return `<div class="mermaid-box" style="page-break-inside:avoid;" data-mermaid-code="${encodeURIComponent(block.code)}"></div>`;
+          if (block.type === 'quote') return `<blockquote style="border-left:3px solid #C89B3C;background:#FBF5E6;padding:8px 12px;border-radius:0 6px 6px 0;color:#6B4C11;font-style:italic;margin:10px 0;">${inlineMd(block.text)}</blockquote>`;
+          if (block.type === 'list') return `<ul style="margin:6px 0 10px;padding-left:20px;">${block.items.map(it => `<li style="margin:4px 0;color:#334155;font-size:12px;line-height:1.65;">${inlineMd(it)}</li>`).join('')}</ul>`;
           if (block.type === 'table') {
             const headHtml = block.headers.map(h => `<th style="padding:6px 8px;text-align:left;font-weight:700;background:#0B1120;color:#E5C068;border:1px solid #334155;font-size:11px;">${inlineMd(h)}</th>`).join('');
-            const rowsHtml = block.rows.map((row, rIdx) => `
-              <tr style="background:${rIdx % 2 === 1 ? '#F7F5F0' : '#FFFFFF'};page-break-inside:avoid;">
-                ${row.map(c => `<td style="padding:6px 8px;border:1px solid #DFD9CC;color:#1E293B;font-size:11px;vertical-align:top;line-height:1.5;">${inlineMd(c)}</td>`).join('')}
-              </tr>
-            `).join('');
+            const rowsHtml = block.rows.map((row, rIdx) => `<tr style="background:${rIdx % 2 === 1 ? '#F7F5F0' : '#FFFFFF'};page-break-inside:avoid;">${row.map(c => `<td style="padding:6px 8px;border:1px solid #DFD9CC;color:#1E293B;font-size:11px;vertical-align:top;line-height:1.5;">${inlineMd(c)}</td>`).join('')}</tr>`).join('');
             return `<table style="width:100%;border-collapse:collapse;margin:10px 0 14px;"><thead><tr>${headHtml}</tr></thead><tbody>${rowsHtml}</tbody></table>`;
           }
           return `<p style="margin:6px 0 10px;color:#334155;font-size:12px;line-height:1.75;text-align:justify;">${inlineMd(block.text)}</p>`;
@@ -2691,26 +3164,30 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
         container.style.cssText = "width:740px;padding:12px;font-family:'Noto Sans TC',sans-serif;color:#111827;background:#FFFFFF;";
         container.innerHTML = `
           <div style="background:#0B1120;color:#FFFFFF;padding:24px 28px;border-radius:12px;border-bottom:4px solid #C89B3C;margin-bottom:22px;">
-            <div style="font-size:11px;color:#E5C068;font-weight:700;letter-spacing:1px;margin-bottom:6px;">TONY STUDIO｜AI 設計創新顧問企劃書</div>
+            <div style="font-size:11px;color:#E5C068;font-weight:700;letter-spacing:1px;margin-bottom:6px;">TONY STUDIO｜Human Insight, AI Amplified.</div>
             <div style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:900;line-height:1.3;">${escapeHtml(mainTitle)}</div>
             <div style="font-size:11px;color:#CBD5E1;margin-top:8px;">模組：${escapeHtml(skill.code)} v${escapeHtml(skill.version)} ｜ 引擎：${escapeHtml(activeAiModel)} ｜ 產出日期：${today}</div>
           </div>
           ${pdfVisualsHtml}
           ${bodyHtml}
           <div style="margin-top:26px;padding-top:12px;border-top:1px solid #E5E1D8;font-size:10px;color:#64748B;text-align:center;">
-            © TONY STUDIO 設計創新 Skill 互動課程平台｜本文件由 ${escapeHtml(activeAiModel)} 協助共創產出
+            TONY Studio｜Human Insight, AI Amplified.
           </div>
         `;
 
+        // Render Mermaid SVG diagrams inside the PDF container before capture
+        await renderMermaidContainers(container);
+
+        const safeName = mainTitle.slice(0, 20).replace(/[\\/:*?"<>|]/g, '');
         await window.html2pdf().set({
           margin: [10, 10, 12, 10],
-          filename: `${skill.code}_${mainTitle.slice(0, 24).replace(/[\\/:*?"<>|]/g, '')}_企劃書.pdf`,
+          filename: skill.code === 'PD01' ? `PD01_${safeName}_預測性運作成果報告_${ymd}.pdf` : `${skill.code}_${safeName}_企劃書.pdf`,
           image: { type: 'jpeg', quality: 0.95 },
           html2canvas: { scale: 2, useCORS: true },
           jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
         }).from(container).save();
 
-        showToast('已匯出正式 PDF 企劃書！');
+        showToast('已匯出正式 PDF 文件！');
       } catch (err) {
         console.error(err);
         showToast(`PDF 匯出錯誤：${err.message}`);
@@ -2718,11 +3195,11 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
     }
 
     async function exportPresentationPptx() {
-      if (!aiCanvasContent.trim()) return showToast('請先產生或輸入企劃書內容再匯出簡報');
+      if (!aiCanvasContent.trim()) return showToast('請先產生或輸入報告內容再匯出簡報');
       if (!window.PptxGenJS) return showToast('PPT 引擎載入中，請稍候再試');
 
       try {
-        showToast('正在將整份企劃書轉換為 16:9 顧問級簡報 (.pptx)...');
+        showToast('正在將整份報告轉換為 16:9 顧問級簡報 (.pptx)...');
         const pptx = new window.PptxGenJS();
         pptx.layout = 'LAYOUT_16x9';
 
@@ -2730,24 +3207,29 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
         const today = new Date().toISOString().slice(0, 10);
         const blocks = parseMarkdownBlocks(aiCanvasContent);
         const h1Block = blocks.find(b => b.type === 'h1');
-        const mainTitle = h1Block ? stripInlineMd(h1Block.text) : `${skill.code} ${skill.title} 提案簡報`;
+        const mainTitle = h1Block ? stripInlineMd(h1Block.text) : `${skill.code} ${skill.title} 簡報`;
         const bodyBlocks = blocks.filter((b, idx) => !(idx === 0 && b.type === 'h1'));
 
-        // Helper: Rich text runs for PptxGenJS
         const toPptRuns = (text, fontSize = 11.5, color = '1E293B') => {
+          let clean = String(text || '');
+          clean = clean.replace(/\$\$([\s\S]+?)\$\$/g, (_, e) => latexToReadableUnicode(e));
+          clean = clean.replace(/(^|[^\\$])\$(?!\s)([^\n$]+?)(?<!\s)\$(?!\d)/g, (full, pre, e) => {
+            if (/^\d[\d,.]*$/.test(e.trim())) return full;
+            return pre + latexToReadableUnicode(e);
+          });
           const runs = [];
-          const regex = /(\*\*[^*]+\*\*|\[FACT\]|\[ASSUMPTION\])/g;
+          const regex = /(\*\*[^*]+\*\*|\[FACT(?:｜[^\]]+)?\]|\[ASSUMPTION(?:｜[^\]]+)?\])/g;
           let last = 0, m;
-          while ((m = regex.exec(text)) !== null) {
-            if (m.index > last) runs.push({ text: text.slice(last, m.index), options: { fontSize, color, fontFace: 'Microsoft JhengHei' } });
+          while ((m = regex.exec(clean)) !== null) {
+            if (m.index > last) runs.push({ text: clean.slice(last, m.index), options: { fontSize, color, fontFace: 'Microsoft JhengHei' } });
             const tok = m[0];
-            if (tok === '[FACT]') runs.push({ text: '[FACT]', options: { fontSize: fontSize - 1, color: '047857', bold: true, fontFace: 'Consolas' } });
-            else if (tok === '[ASSUMPTION]') runs.push({ text: '[ASSUMPTION]', options: { fontSize: fontSize - 1, color: 'B45309', bold: true, fontFace: 'Consolas' } });
+            if (tok.startsWith('[FACT')) runs.push({ text: tok, options: { fontSize: fontSize - 1, color: '047857', bold: true, fontFace: 'Consolas' } });
+            else if (tok.startsWith('[ASSUMPTION')) runs.push({ text: tok, options: { fontSize: fontSize - 1, color: 'B45309', bold: true, fontFace: 'Consolas' } });
             else runs.push({ text: tok.slice(2, -2), options: { fontSize, color: '0B1120', bold: true, fontFace: 'Microsoft JhengHei' } });
             last = regex.lastIndex;
           }
-          if (last < text.length) runs.push({ text: text.slice(last), options: { fontSize, color, fontFace: 'Microsoft JhengHei' } });
-          return runs.length ? runs : [{ text: text || ' ', options: { fontSize, color, fontFace: 'Microsoft JhengHei' } }];
+          if (last < clean.length) runs.push({ text: clean.slice(last), options: { fontSize, color, fontFace: 'Microsoft JhengHei' } });
+          return runs.length ? runs : [{ text: clean || ' ', options: { fontSize, color, fontFace: 'Microsoft JhengHei' } }];
         };
 
         const estimateLines = (text, charsPerLine = 46) => {
@@ -2768,15 +3250,13 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
           return s;
         };
 
-        // 1. COVER SLIDE
         const cover = pptx.addSlide();
         cover.background = { color: '0B1120' };
         cover.addShape(pptx.ShapeType.rect, { x: 0, y: 5.38, w: 10, h: 0.24, fill: { color: 'C89B3C' } });
-        cover.addText('TONY STUDIO｜AI 設計創新完整提案簡報', { x: 0.7, y: 1.15, w: 8.6, h: 0.4, fontSize: 13, bold: true, color: 'E5C068', fontFace: 'Microsoft JhengHei' });
+        cover.addText('TONY STUDIO｜Human Insight, AI Amplified.', { x: 0.7, y: 1.15, w: 8.6, h: 0.4, fontSize: 13, bold: true, color: 'E5C068', fontFace: 'Microsoft JhengHei' });
         cover.addText(mainTitle, { x: 0.7, y: 1.75, w: 8.6, h: 1.8, fontSize: 30, bold: true, color: 'FFFFFF', fontFace: 'Microsoft JhengHei', valign: 'top' });
         cover.addText(`模組：${skill.code} v${skill.version}   ｜   AI 引擎：${activeAiModel}   ｜   日期：${today}`, { x: 0.7, y: 4.35, w: 8.6, h: 0.4, fontSize: 12, color: 'CBD5E1', fontFace: 'Microsoft JhengHei' });
 
-        // 2. AGENDA SLIDE
         const sections = [];
         let currSec = { title: '執行摘要與核心提案', blocks: [] };
         bodyBlocks.forEach(b => {
@@ -2790,7 +3270,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
         if (currSec.blocks.length > 0) sections.push(currSec);
 
         if (sections.length > 0) {
-          const agSlide = createContentSlide('企劃書架構總覽｜Agenda', '總覽');
+          const agSlide = createContentSlide('報告架構總覽｜Agenda', '總覽');
           const half = Math.ceil(sections.length / 2);
           sections.forEach((sec, idx) => {
             const col = idx < half ? 0 : 1;
@@ -2804,29 +3284,16 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
           });
         }
 
-        // 3. VISUAL SLIDES (1 Exterior + 3 Interior Zones with Traditional Chinese Captions)
         aiGeneratedImages.forEach((visImg, vIdx) => {
           if (!visImg.url || !visImg.url.startsWith('data:image/')) return;
-          const badge = vIdx === 0 ? '外觀圖' : `分區 0${vIdx}`;
-          const slideHeading = `${visImg.role || '概念主視覺'}｜${visImg.title || 'AI 空間視覺提案'}`;
-          const imgSlide = createContentSlide(slideHeading, badge);
-          imgSlide.addImage({
-            data: visImg.url,
-            x: 0.72, y: 0.98, w: 8.56, h: 3.36,
-            sizing: { type: 'contain', w: 8.56, h: 3.36 }
-          });
-          imgSlide.addShape(pptx.ShapeType.rect, {
-            x: 0.56, y: 4.42, w: 8.88, h: 0.68,
-            fill: { color: 'FFFFFF' }, line: { color: 'EFE0B8', pt: 1 }
-          });
+          const badge = vIdx === 0 ? '主視覺' : `分區 0${vIdx}`;
+          const imgSlide = createContentSlide(`${visImg.role || '概念主視覺'}｜${visImg.title || ''}`, badge);
+          imgSlide.addImage({ data: visImg.url, x: 0.72, y: 0.98, w: 8.56, h: 3.36, sizing: { type: 'contain', w: 8.56, h: 3.36 } });
+          imgSlide.addShape(pptx.ShapeType.rect, { x: 0.56, y: 4.42, w: 8.88, h: 0.68, fill: { color: 'FFFFFF' }, line: { color: 'EFE0B8', pt: 1 } });
           imgSlide.addShape(pptx.ShapeType.rect, { x: 0.56, y: 4.42, w: 0.08, h: 0.68, fill: { color: 'C89B3C' } });
-          imgSlide.addText(`【繁體中文圖說】${visImg.caption || ''}`, {
-            x: 0.74, y: 4.45, w: 8.58, h: 0.62,
-            fontSize: 10.5, color: '1E293B', valign: 'middle', fontFace: 'Microsoft JhengHei', lineSpacingMultiple: 1.2
-          });
+          imgSlide.addText(`【繁體中文圖說】${visImg.caption || ''}`, { x: 0.74, y: 4.45, w: 8.58, h: 0.62, fontSize: 10.5, color: '1E293B', valign: 'middle', fontFace: 'Microsoft JhengHei', lineSpacingMultiple: 1.2 });
         });
 
-        // 4. ALL SECTION SLIDES (Zero-truncation dynamic pagination)
         const MAX_Y = 5.05;
         sections.forEach((sec, sIdx) => {
           let pageNum = 1;
@@ -2845,6 +3312,19 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
               slide.addShape(pptx.ShapeType.rect, { x: 0.52, y: cursorY, w: 0.08, h: 0.28, fill: { color: 'C89B3C' } });
               slide.addText(stripInlineMd(b.text), { x: 0.68, y: cursorY - 0.02, w: 8.8, h: 0.32, fontSize: 13, bold: true, color: '0B1120', fontFace: 'Microsoft JhengHei' });
               cursorY += 0.38;
+            } else if (b.type === 'math') {
+              const eqText = latexToReadableUnicode(b.expr);
+              const h = Math.min(1.4, estimateLines(eqText, 44) * 0.26 + 0.28);
+              if (cursorY + h > MAX_Y) nextSlide();
+              slide.addShape(pptx.ShapeType.rect, { x: 0.52, y: cursorY, w: 8.96, h, fill: { color: 'FCFBF8' }, line: { color: 'C89B3C', pt: 1.2 } });
+              slide.addText(eqText, { x: 0.68, y: cursorY + 0.05, w: 8.65, h: h - 0.1, fontSize: 12, bold: true, color: '0B1120', align: 'center', valign: 'middle', fontFace: 'Cambria Math' });
+              cursorY += h + 0.12;
+            } else if (b.type === 'mermaid') {
+              const h = Math.min(1.8, estimateLines(b.code, 52) * 0.2 + 0.38);
+              if (cursorY + h > MAX_Y) nextSlide();
+              slide.addShape(pptx.ShapeType.rect, { x: 0.52, y: cursorY, w: 8.96, h, fill: { color: 'F1EFE9' }, line: { color: '94A3B8', pt: 0.8 } });
+              slide.addText(`【流程架構圖】\n${b.code}`, { x: 0.68, y: cursorY + 0.06, w: 8.65, h: h - 0.12, fontSize: 9.5, color: '334155', valign: 'top', fontFace: 'Consolas' });
+              cursorY += h + 0.12;
             } else if (b.type === 'quote') {
               const h = Math.min(1.6, estimateLines(b.text, 44) * 0.24 + 0.24);
               if (cursorY + h > MAX_Y) nextSlide();
@@ -2855,46 +3335,29 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
               b.items.forEach(it => {
                 const h = estimateLines(it, 44) * 0.23 + 0.08;
                 if (cursorY + h > MAX_Y) nextSlide();
-                slide.addText([{ text: '▪ ', options: { fontSize: 11.5, color: 'C89B3C', bold: true } }, ...toPptRuns(it, 11.5, '1E293B')], {
-                  x: 0.6, y: cursorY, w: 8.85, h, valign: 'top', lineSpacingMultiple: 1.18
-                });
+                slide.addText([{ text: '▪ ', options: { fontSize: 11.5, color: 'C89B3C', bold: true } }, ...toPptRuns(it, 11.5, '1E293B')], { x: 0.6, y: cursorY, w: 8.85, h, valign: 'top', lineSpacingMultiple: 1.18 });
                 cursorY += h + 0.05;
               });
             } else if (b.type === 'table') {
               const colCount = Math.max(1, b.headers.length);
               const colW = 8.96 / colCount;
               const fontSize = colCount >= 6 ? 8.5 : colCount >= 4 ? 9.5 : 10.5;
-              const headerRow = b.headers.map(h => ({
-                text: stripInlineMd(h),
-                options: { bold: true, color: 'E5C068', fill: { color: '0B1120' }, fontSize, fontFace: 'Microsoft JhengHei', border: { pt: 0.5, color: '334155' } }
-              }));
-
+              const headerRow = b.headers.map(h => ({ text: stripInlineMd(h), options: { bold: true, color: 'E5C068', fill: { color: '0B1120' }, fontSize, fontFace: 'Microsoft JhengHei', border: { pt: 0.5, color: '334155' } } }));
               let chunkRows = [];
               let chunkHeight = 0.36;
-
               const flushTable = () => {
                 if (chunkRows.length === 0) return;
                 if (cursorY + chunkHeight > MAX_Y && cursorY > 1.2) nextSlide();
-                slide.addTable([headerRow, ...chunkRows], {
-                  x: 0.52, y: cursorY, w: 8.96, colW: Array(colCount).fill(colW),
-                  valign: 'top', margin: 4
-                });
+                slide.addTable([headerRow, ...chunkRows], { x: 0.52, y: cursorY, w: 8.96, colW: Array(colCount).fill(colW), valign: 'top', margin: 4 });
                 cursorY += chunkHeight + 0.16;
                 chunkRows = [];
                 chunkHeight = 0.36;
               };
-
               b.rows.forEach((row, rIdx) => {
                 const maxLines = Math.max(...row.map(c => estimateLines(c, Math.max(8, Math.floor(42 / colCount)))));
                 const rowH = maxLines * 0.2 + 0.14;
-                if (cursorY + chunkHeight + rowH > MAX_Y && chunkRows.length > 0) {
-                  flushTable();
-                  nextSlide();
-                }
-                chunkRows.push(row.map(c => ({
-                  text: stripInlineMd(c),
-                  options: { color: '1E293B', fill: { color: rIdx % 2 === 1 ? 'F7F5F0' : 'FFFFFF' }, fontSize, fontFace: 'Microsoft JhengHei', border: { pt: 0.5, color: 'DFD9CC' } }
-                })));
+                if (cursorY + chunkHeight + rowH > MAX_Y && chunkRows.length > 0) { flushTable(); nextSlide(); }
+                chunkRows.push(row.map(c => ({ text: stripInlineMd(c), options: { color: '1E293B', fill: { color: rIdx % 2 === 1 ? 'F7F5F0' : 'FFFFFF' }, fontSize, fontFace: 'Microsoft JhengHei', border: { pt: 0.5, color: 'DFD9CC' } } })));
                 chunkHeight += rowH;
               });
               flushTable();
@@ -2907,21 +3370,19 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
           });
         });
 
-        // 5. CLOSING SLIDE
         const endSlide = pptx.addSlide();
         endSlide.background = { color: '0B1120' };
         endSlide.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 10, h: 0.14, fill: { color: 'C89B3C' } });
         endSlide.addText('THANK YOU｜感謝聆聽與指教', { x: 0.7, y: 2.0, w: 8.6, h: 0.7, fontSize: 28, bold: true, color: 'E5C068', align: 'center', fontFace: 'Microsoft JhengHei' });
-        endSlide.addText(`TONY STUDIO 設計創新 Skill 互動課程平台｜${skill.code} ${skill.title} v${skill.version}`, { x: 0.7, y: 2.9, w: 8.6, h: 0.4, fontSize: 13, color: 'CBD5E1', align: 'center', fontFace: 'Microsoft JhengHei' });
+        endSlide.addText(`TONY Studio｜Human Insight, AI Amplified. ｜ ${skill.code} v${skill.version}`, { x: 0.7, y: 2.9, w: 8.6, h: 0.4, fontSize: 13, color: 'CBD5E1', align: 'center', fontFace: 'Microsoft JhengHei' });
 
-        // Add Page Numbers to all content slides
         const totalPages = contentSlides.length + 2;
         contentSlides.forEach((s, i) => {
-          s.addText(`TONY STUDIO｜${mainTitle}`, { x: 0.52, y: 5.25, w: 6.5, h: 0.26, fontSize: 8.5, color: '94A3B8', fontFace: 'Microsoft JhengHei' });
+          s.addText(`TONY Studio｜${mainTitle}`, { x: 0.52, y: 5.25, w: 6.5, h: 0.26, fontSize: 8.5, color: '94A3B8', fontFace: 'Microsoft JhengHei' });
           s.addText(`${String(i + 2).padStart(2, '0')} / ${String(totalPages).padStart(2, '0')}`, { x: 8.2, y: 5.25, w: 1.3, h: 0.26, fontSize: 8.5, bold: true, color: '64748B', align: 'right', fontFace: 'Consolas' });
         });
 
-        await pptx.writeFile({ fileName: `${skill.code}_${mainTitle.slice(0, 24).replace(/[\\/:*?"<>|]/g, '')}_簡報.pptx` });
+        await pptx.writeFile({ fileName: `${skill.code}_${mainTitle.slice(0, 20).replace(/[\\/:*?"<>|]/g, '')}_簡報.pptx` });
         showToast(`已匯出完整 ${totalPages} 頁顧問簡報 (.pptx)！`);
       } catch (err) {
         console.error(err);
@@ -2929,7 +3390,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       }
     }
 
-    // ==================== 15. ADMIN CMS ====================
+    // ==================== 16. ADMIN CMS ====================
     function renderAdmin() {
       const listEl = document.getElementById('admin-skill-list');
       if (listEl) {
@@ -2964,10 +3425,7 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       if (window.lucide) window.lucide.createIcons();
     }
 
-    function selectAdminSkill(code) {
-      editingSkillCode = code;
-      renderAdmin();
-    }
+    function selectAdminSkill(code) { editingSkillCode = code; renderAdmin(); }
 
     function loadAdminSkillForm() {
       const s = skills.find(x => x.code === editingSkillCode) || skills[0];
@@ -3009,26 +3467,19 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
 
     function handleZipUpload(ev) {
       const file = ev.target.files?.[0];
-      if (!file || !storage) return showToast('請確認 Firebase Storage 已連線');
+      if (!file || !storage || !fbStorageRef || !fbUploadBytesResumable || !fbGetDownloadURL) return showToast('請確認 Firebase Storage 已連線');
       const idx = skills.findIndex(x => x.code === editingSkillCode);
       if (idx === -1) return;
 
       const statusEl = document.getElementById('ed-zip-status');
-      const sRef = storageRef(storage, `skills/${editingSkillCode}/${file.name}`);
-      const task = uploadBytesResumable(sRef, file);
+      const sRef = fbStorageRef(storage, `skills/${editingSkillCode}/${file.name}`);
+      const task = fbUploadBytesResumable(sRef, file);
 
       task.on('state_changed',
-        (snap) => {
-          const pct = Math.round((snap.bytesTransferred / snap.totalBytes) * 100);
-          if (statusEl) statusEl.textContent = `上傳中 ${pct}%：${file.name}...`;
-        },
-        (err) => {
-          console.error(err);
-          showToast('上傳失敗：請檢查 Firebase Storage 權限規則');
-          if (statusEl) statusEl.textContent = '上傳失敗（請點右上角查看雲端規則設定）';
-        },
+        (snap) => { if (statusEl) statusEl.textContent = `上傳中 ${Math.round((snap.bytesTransferred / snap.totalBytes) * 100)}%：${file.name}...`; },
+        () => { showToast('上傳失敗：請檢查 Firebase Storage 權限規則'); if (statusEl) statusEl.textContent = '上傳失敗（請點右上角查看雲端規則設定）'; },
         async () => {
-          const url = await getDownloadURL(task.snapshot.ref);
+          const url = await fbGetDownloadURL(task.snapshot.ref);
           skills[idx].zipUrl = url;
           skills[idx].zipName = file.name;
           await persistSkillToCloud(skills[idx]);
@@ -3069,23 +3520,18 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
 
     function handleStorefrontImageUpload(stId, ev) {
       const file = ev.target.files?.[0];
-      if (!file || !storage || !db) return showToast('Firebase 尚未連線');
-
+      if (!file || !storage || !db || !fbStorageRef || !fbUploadBytesResumable || !fbGetDownloadURL) return showToast('Firebase 尚未連線');
       showToast(`正在上傳店面 ${stId} 實景圖...`);
-      const sRef = storageRef(storage, `storefronts/${stId}_${Date.now()}_${file.name}`);
-      const task = uploadBytesResumable(sRef, file);
-
+      const sRef = fbStorageRef(storage, `storefronts/${stId}_${Date.now()}_${file.name}`);
+      const task = fbUploadBytesResumable(sRef, file);
       task.on('state_changed', null,
-        (err) => {
-          console.error(err);
-          showToast('圖片上傳受限，請檢查 Firebase Storage 權限規則');
-        },
+        () => showToast('圖片上傳受限，請檢查 Firebase Storage 權限規則'),
         async () => {
-          const url = await getDownloadURL(task.snapshot.ref);
+          const url = await fbGetDownloadURL(task.snapshot.ref);
           const idx = storefronts.findIndex(s => s.id === stId);
           if (idx !== -1) {
             storefronts[idx].imageUrl = url;
-            await setDoc(doc(db, 'tony_storefronts', stId), storefronts[idx]).catch(() => {});
+            await fbSetDoc(fbDoc(db, 'tony_storefronts', stId), storefronts[idx]).catch(() => {});
             renderAdminStorefronts();
             renderLabCanvas();
             showToast(`店面 ${stId} 實景圖已上架至雲端！`);
@@ -3100,24 +3546,10 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
       copyTextToClipboard(yaml, '已複製標準 Manifest YAML！');
     }
 
-    function openImportSkillModal() {
-      document.getElementById('import-skill-modal').classList.remove('hidden');
-    }
-    function closeImportSkillModal() {
-      document.getElementById('import-skill-modal').classList.add('hidden');
-    }
+    function openImportSkillModal() { document.getElementById('import-skill-modal').classList.remove('hidden'); }
+    function closeImportSkillModal() { document.getElementById('import-skill-modal').classList.add('hidden'); }
     function fillSampleImportSkill() {
-      document.getElementById('import-skill-textarea').value = `---
-skill_code: "M02"
-name: "service-journey-redesign"
-title: "服務旅程重塑師"
-version: "1.0"
-description: 拆解顧客端到端服務接觸點，找出峰終體驗與高摩擦環節，設計可驗證的新服務藍圖。
----
-# 服務旅程重塑師 v1.0
-
-## 任務目標
-協助學員從真實服務斷點出發，重塑高記憶點的峰終體驗與後台營運藍圖。`;
+      document.getElementById('import-skill-textarea').value = `---\nskill_code: "M02"\nname: "service-journey-redesign"\ntitle: "服務旅程重塑師"\nversion: "1.0"\ndescription: 拆解顧客端到端服務接觸點，找出峰終體驗與高摩擦環節，設計可驗證的新服務藍圖。\n---\n# 服務旅程重塑師 v1.0`;
     }
 
     async function processImportSkill() {
@@ -3141,15 +3573,8 @@ description: 拆解顧客端到端服務接觸點，找出峰終體驗與高摩�
             standard: 'TONY-Skill-Standard-v2.1', stage: '概念發想', accentBar: 'from-emerald-600 to-teal-600',
             icon: 'sparkles', status: 'published', estimatedTime: '60 分鐘', zipUrl: '', zipName: '',
             teacherNotes: '由後台匯入建立，可於編輯器補充教師引導備忘。',
-            modes: [
-              { code: 'A', label: 'A｜引導探索', desc: '逐步互動問答' },
-              { code: 'B', label: 'B｜快速產出', desc: '一次生成完整提案' }
-            ],
-            steps: [
-              { title: '1. 定義情境', detail: '釐清目標對象與核心問題' },
-              { title: '2. 創意發想', detail: '產出多組差異化解決方案' },
-              { title: '3. 落地交付', detail: '轉化為完整企劃書與簡報' }
-            ],
+            modes: [{ code: 'A', label: 'A｜引導探索', desc: '逐步互動問答' }, { code: 'B', label: 'B｜快速產出', desc: '一次生成完整提案' }],
+            steps: [{ title: '1. 定義情境', detail: '釐清目標對象與核心問題' }, { title: '2. 創意發想', detail: '產出多組差異化解決方案' }, { title: '3. 落地交付', detail: '轉化為完整企劃書與簡報' }],
             deliverables: ['完整企劃書 Word (.docx) 與 PDF (.pdf)', '口頭簡報 (.pptx)'],
             rawMd: raw
           };
@@ -3171,14 +3596,12 @@ description: 拆解顧客端到端服務接觸點，找出峰終體驗與高摩�
       editingSkillCode = 'M01';
       for (const s of skills) await persistSkillToCloud(s);
       renderAll();
-      showToast('已重設並同步為 v1.5 最新預設教材資料！');
+      showToast('已重設並同步為 v1.6 最新三模組預設資料！');
     }
 
     function openRulesModal() { document.getElementById('rules-modal').classList.remove('hidden'); }
     function closeRulesModal() { document.getElementById('rules-modal').classList.add('hidden'); }
-    function copyRulesText() {
-      copyTextToClipboard(document.getElementById('rules-code-block').textContent, '已複製 Firebase 規則！');
-    }
+    function copyRulesText() { copyTextToClipboard(document.getElementById('rules-code-block').textContent, '已複製 Firebase 規則！'); }
 
     function renderAll() {
       renderHub();
@@ -3187,10 +3610,11 @@ description: 拆解顧客端到端服務接觸點，找出峰終體驗與高摩�
       renderAdmin();
     }
 
-    // ==================== 16. EXPOSE HANDLERS TO WINDOW ====================
+    // ==================== 17. EXPOSE HANDLERS TO WINDOW ====================
     Object.assign(window, {
       switchTab, openSkillInLab, toggleTeacherMode,
-      selectMode, selectStep, selectStorefront, handleCustomPhotoUpload, clearCustomPhoto,
+      selectMode, selectStep, selectStorefront, selectPd01Case, pickRandomPd01Shock,
+      handleCustomPhotoUpload, clearCustomPhoto,
       pickRandomM10Topic, toggleM10Resource, updateLabInput, copyGeneratedPrompt, downloadSkillPackage,
       openApiKeyModal, closeApiKeyModal, saveUserApiKey, clearUserApiKey, setActiveAiModel,
       launchAiLabFromWorkshop, handleAiInputKeydown, sendAiMessage, clearAiChat, appendToCanvas,
@@ -3202,9 +3626,14 @@ description: 拆解顧客端到端服務接觸點，找出峰終體驗與高摩�
       resetDefaultData, openRulesModal, closeRulesModal, copyRulesText
     });
 
-    // ==================== 17. BOOTSTRAP ====================
+    // ==================== 18. BOOTSTRAP ====================
+    try {
+      initMermaidOnce();
+      renderAll();
+    } catch (e) {
+      console.error('Initial render error:', e);
+    }
     initFirebase();
-    renderAll();
   </script>
 </body>
 </html>
