@@ -1,0 +1,3210 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TONY STUDIO｜設計創新 Skill 互動課程平台 v1.5</title>
+
+  <!-- Google Fonts: 思源宋體 + 思源黑體 + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Pure Frontend Packaging & Document Export Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+
+  <style>
+    :root {
+      --tony-ink-950: #0B1120;
+      --tony-ink-900: #111827;
+      --tony-ink-700: #334155;
+      --tony-ink-500: #64748B;
+
+      --tony-gold-600: #B48327;
+      --tony-gold-500: #C89B3C;
+      --tony-gold-300: #E5C068;
+      --tony-gold-200: #EFE0B8;
+      --tony-gold-100: #FBF5E6;
+
+      --tony-accent-600: #2563EB;
+      --tony-accent-50:  #EFF6FF;
+
+      --tony-bg-paper:   #F7F5F0;
+      --tony-bg-card:    #FFFFFF;
+      --tony-bg-subtle:  #F1EFE9;
+      --tony-border:     #E5E1D8;
+
+      --tony-success:    #059669;
+      --tony-warning:    #D97706;
+      --tony-danger:     #DC2626;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--tony-bg-paper);
+      color: var(--tony-ink-900);
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-display {
+      font-family: 'Noto Serif TC', Georgia, serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .tony-header {
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--tony-border);
+    }
+
+    .tony-card {
+      background: var(--tony-bg-card);
+      border: 1px solid var(--tony-border);
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tony-card-hover:hover {
+      border-color: var(--tony-gold-500);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(11, 17, 32, 0.08);
+    }
+
+    .tony-btn-primary {
+      background: var(--tony-ink-950);
+      color: #FFFFFF;
+      border: 1px solid var(--tony-ink-950);
+      transition: all 0.18s ease;
+    }
+    .tony-btn-primary:hover {
+      background: #1E293B;
+      border-color: var(--tony-gold-500);
+    }
+
+    .tony-btn-gold {
+      background: linear-gradient(135deg, #C89B3C 0%, #B48327 100%);
+      color: #0B1120;
+      transition: all 0.18s ease;
+    }
+    .tony-btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .tony-input {
+      background: #FFFFFF;
+      border: 1px solid var(--tony-border);
+      border-radius: 10px;
+      color: var(--tony-ink-900);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tony-input:focus {
+      outline: none;
+      border-color: var(--tony-gold-500);
+      box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.18);
+    }
+
+    .nav-pill-active {
+      background: var(--tony-ink-950);
+      color: #E5C068;
+      box-shadow: 0 2px 6px rgba(11, 17, 32, 0.18);
+    }
+
+    .nav-pill-idle {
+      color: var(--tony-ink-700);
+    }
+    .nav-pill-idle:hover {
+      background: rgba(11, 17, 32, 0.05);
+      color: var(--tony-ink-950);
+    }
+
+    /* Custom scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #D6D0C4; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B8B0A0; }
+
+    .badge-fact {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #ECFDF5;
+      color: #047857;
+      border: 1px solid #A7F3D0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-assumption {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #FFFBEB;
+      color: #B45309;
+      border: 1px solid #FDE68A;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hidden-tab { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== TOP NAVIGATION ==================== -->
+  <header class="tony-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button type="button" onclick="switchTab('hub')" class="flex items-center gap-3 text-left shrink-0 group">
+        <div class="w-10 h-10 rounded-xl bg-[#0B1120] border border-[#C89B3C]/60 flex items-center justify-center shadow-sm group-hover:border-[#E5C068] transition">
+          <span class="font-serif-display font-black text-[#E5C068] text-lg tracking-tight">T</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-serif-display font-black text-[#0B1120] text-base leading-none">TONY STUDIO</span>
+            <span class="font-mono-code text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FBF5E6] text-[#B48327] border border-[#EFE0B8]">v1.5</span>
+          </div>
+          <div class="text-[11px] text-[#64748B] font-medium mt-0.5 hidden sm:block">設計創新 Skill 互動課程平台</div>
+        </div>
+      </button>
+
+      <!-- Desktop Tabs -->
+      <nav class="hidden md:flex items-center gap-1 p-1 rounded-xl bg-[#F1EFE9] border border-[#E5E1D8]">
+        <button type="button" id="nav-hub" onclick="switchTab('hub')" class="px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition nav-pill-active">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+          課程技能庫
+        </button>
+        <button type="button" id="nav-lab" onclick="switchTab('lab')" class="px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition nav-pill-idle">
+          <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+          互動實作工作坊
+        </button>
+        <button type="button" id="nav-ai" onclick="switchTab('ai')" class="px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition nav-pill-idle">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          AI 互動實驗室
+        </button>
+        <button type="button" id="nav-admin" onclick="switchTab('admin')" class="px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition nav-pill-idle">
+          <i data-lucide="database" class="w-3.5 h-3.5"></i>
+          後台管理中心
+        </button>
+      </nav>
+
+      <!-- Right Controls: Cloud Status + API Key + Teacher Mode -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="fb-status-btn" onclick="openRulesModal()" title="查看 Firebase 雲端連線與規則" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-[#E5E1D8] text-[11px] font-bold text-[#334155] hover:border-[#C89B3C] transition">
+          <span id="fb-status-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span id="fb-status-text">連線中...</span>
+        </button>
+
+        <button type="button" id="header-apikey-btn" onclick="openApiKeyModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-[#E5E1D8] hover:border-[#C89B3C] text-[11px] font-bold text-[#334155] transition">
+          <i data-lucide="key-round" class="w-3.5 h-3.5 text-[#C89B3C]"></i>
+          <span id="header-apikey-text" class="hidden lg:inline">設定自帶 API Key</span>
+        </button>
+
+        <button type="button" id="teacher-toggle-btn" onclick="toggleTeacherMode()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-[#E5E1D8] hover:border-[#C89B3C] text-[11px] font-bold text-[#334155] transition">
+          <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#B48327]"></i>
+          <span class="hidden sm:inline">教師模式</span>
+          <span id="teacher-badge" class="w-2 h-2 rounded-full bg-slate-300"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Tabs -->
+    <div class="md:hidden border-t border-[#E5E1D8] bg-[#F7F5F0] px-3 py-2 flex items-center justify-between gap-1 overflow-x-auto">
+      <button type="button" id="mnav-hub" onclick="switchTab('hub')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold text-center whitespace-nowrap nav-pill-active">技能庫</button>
+      <button type="button" id="mnav-lab" onclick="switchTab('lab')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold text-center whitespace-nowrap nav-pill-idle">工作坊</button>
+      <button type="button" id="mnav-ai" onclick="switchTab('ai')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold text-center whitespace-nowrap nav-pill-idle">AI 實驗室</button>
+      <button type="button" id="mnav-admin" onclick="switchTab('admin')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold text-center whitespace-nowrap nav-pill-idle">後台管理</button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: HUB (課程技能庫) ==================== -->
+    <section id="tab-hub" class="space-y-8">
+      <!-- Editorial Academy Hero -->
+      <div class="rounded-2xl bg-[#0B1120] text-white p-6 sm:p-10 relative overflow-hidden border border-[#C89B3C]/30 shadow-xl">
+        <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[#C89B3C]/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-blue-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#C89B3C]/40 text-[#E5C068] text-xs font-bold tracking-wide">
+            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+            TONY STUDIO｜AI 品牌全媒體學院 設計創新教材系統
+          </div>
+          <h1 class="font-serif-display text-2xl sm:text-4xl font-black leading-tight tracking-tight">
+            從思維破框到未來商店落地，<br class="hidden sm:inline" />打造可下載、可互動的 AI 創新 Skill 課堂
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            採用「<strong>外帶完整 .zip 技能包</strong>（ChatGPT / Gemini 零成本執行）」與「<strong>內建 AI 互動實驗室</strong>（自帶 API Key 全程共創＋生成 4 張空間圖＋匯出 Word / PDF / PPT）」雙軌教學架構。
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" onclick="openSkillInLab('M01')" class="tony-btn-gold px-5 py-3 rounded-xl text-sm font-bold flex items-center gap-2 shadow-lg">
+              <i data-lucide="store" class="w-4 h-4"></i>
+              實作 M01 未來商店創造師 v1.5
+            </button>
+            <button type="button" onclick="openSkillInLab('M-10')" class="px-5 py-3 rounded-xl text-sm font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition flex items-center gap-2">
+              <i data-lucide="compass" class="w-4 h-4 text-[#E5C068]"></i>
+              實作 M-10 已知事物再理解
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recommended Learning Path -->
+      <div class="tony-card p-5 sm:p-6 bg-[#FCFBF8]">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#B48327]">推薦課堂串聯路徑｜Innovation Pathway</div>
+            <h2 class="font-serif-display text-lg font-black text-[#0B1120]">兩階段完成從「重新定義價值」到「商業空間具象化」</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200">Step 1：M-10 已知事物再理解（破框洞察）</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-[#C89B3C]"></i>
+            <span class="px-3 py-1.5 rounded-lg bg-[#FBF5E6] text-[#8A6116] border border-[#EFE0B8]">Step 2：M01 未來商店創造師 v1.5（空間＋行銷落地）</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skill Cards Grid -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif-display text-xl font-black text-[#0B1120] flex items-center gap-2">
+            <i data-lucide="book-open" class="w-5 h-5 text-[#C89B3C]"></i>
+            已發布課程 Skill 技能庫
+          </h2>
+          <span id="hub-skill-count" class="font-mono-code text-xs font-bold text-[#64748B]">共 2 個模組</span>
+        </div>
+        <div id="hub-skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: WORKSHOP (互動實作工作坊) ==================== -->
+    <section id="tab-lab" class="hidden-tab space-y-6">
+      <!-- Skill Switcher + Header -->
+      <div class="tony-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E1D8] pb-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="lab-code" class="font-mono-code text-xs font-bold px-2 py-0.5 rounded bg-[#0B1120] text-[#E5C068]">M01</span>
+              <h1 id="lab-title" class="font-serif-display text-2xl font-black text-[#0B1120]">未來商店創造師</h1>
+              <span id="lab-version" class="font-mono-code text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">v1.5</span>
+              <span id="lab-stage" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#FBF5E6] text-[#B48327] border border-[#EFE0B8]">概念落地</span>
+            </div>
+            <p id="lab-subtitle" class="text-sm text-[#475569]"></p>
+          </div>
+          <div id="lab-skill-switcher" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Teacher Mode Banner (hidden unless Teacher Mode is ON) -->
+        <div id="lab-teacher-banner" class="hidden rounded-xl bg-[#FBF5E6] border border-[#EFE0B8] border-l-4 border-l-[#C89B3C] p-4 text-xs text-[#6B4C11] leading-relaxed">
+          <div class="font-bold text-[#0B1120] mb-1 flex items-center gap-1.5">
+            <i data-lucide="graduation-cap" class="w-4 h-4 text-[#B48327]"></i>
+            教師課堂引導與評量備忘（僅教師模式可見）
+          </div>
+          <p id="lab-teacher-notes"></p>
+        </div>
+
+        <!-- Mode Pills -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-[#334155]">選擇教學／實作模式：</div>
+          <div id="lab-modes-container" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- 12-Col Grid: Left 7 (Stepper + Parameter Canvas), Right 5 (Prompt Terminal + Deliverables) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left 7 -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Workflow Stepper -->
+          <div class="tony-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold text-[#0B1120] flex items-center gap-2">
+                <i data-lucide="list-ordered" class="w-4 h-4 text-[#C89B3C]"></i>
+                引導式實作流程（點擊查看步驟要點）
+              </h2>
+              <span id="lab-standard-badge" class="font-mono-code text-[11px] text-[#64748B]">TONY-5E</span>
+            </div>
+            <div id="lab-steps-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Interactive Parameter Canvas -->
+          <div class="tony-card p-5 space-y-4">
+            <h2 class="text-sm font-bold text-[#0B1120] flex items-center gap-2 border-b border-[#E5E1D8] pb-3">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#C89B3C]"></i>
+              互動參數設定畫布（即時組裝 AI 啟動指令）
+            </h2>
+            <div id="lab-canvas-container" class="space-y-5 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Right 5 (Sticky) -->
+        <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
+          <!-- AI Prompt Terminal -->
+          <div class="rounded-2xl bg-[#0B1120] text-white p-5 border border-[#C89B3C]/40 shadow-lg space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="font-mono-code text-xs font-bold text-[#E5C068]">AI 啟動指令終端機</span>
+              </div>
+              <button type="button" onclick="copyGeneratedPrompt()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white flex items-center gap-1.5 transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5 text-[#E5C068]"></i>
+                一鍵複製指令
+              </button>
+            </div>
+
+            <pre id="lab-prompt-preview" class="font-mono-code text-[11.5px] leading-relaxed text-slate-200 bg-[#111827] border border-slate-700 rounded-xl p-3.5 whitespace-pre-wrap max-h-72 overflow-y-auto"></pre>
+
+            <div class="space-y-2.5 pt-1">
+              <button type="button" onclick="launchAiLabFromWorkshop()" class="tony-btn-gold w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-2 shadow-md">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                帶入參數，進入內建 AI 互動實驗室直接共創
+              </button>
+              <button type="button" onclick="downloadSkillPackage(activeSkillCode)" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white flex items-center justify-center gap-2 transition">
+                <i data-lucide="package-open" class="w-4 h-4 text-[#E5C068]"></i>
+                <span id="lab-download-zip-label">下載完整技能包 (.zip)（外帶至 ChatGPT / Gemini）</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Deliverables Checklist -->
+          <div class="tony-card p-5 space-y-3">
+            <h2 class="text-sm font-bold text-[#0B1120] flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+              成果交付與品質檢核表
+            </h2>
+            <ul id="lab-deliverables-list" class="space-y-2 text-xs text-[#334155]"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: AI INTERACTIVE LAB (AI 互動實驗室 BYOK) ==================== -->
+    <section id="tab-ai" class="hidden-tab space-y-5">
+      <!-- Lab Top Control Bar -->
+      <div class="tony-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#0B1120] text-[#E5C068] flex items-center justify-center">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="font-serif-display text-lg font-black text-[#0B1120]">AI 互動實驗室（BYOK 共創空間）</h1>
+              <span id="ai-lab-skill-badge" class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded bg-[#FBF5E6] text-[#B48327] border border-[#EFE0B8]">M01 未來商店創造師 v1.5</span>
+            </div>
+            <p class="text-[11px] text-[#64748B]">全程可視、可點選推進、可生成 4 張空間圖說並直接匯出顧問級 Word / PDF / PPT</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Model Selector -->
+          <div class="flex items-center gap-1.5 bg-[#F1EFE9] border border-[#E5E1D8] rounded-xl px-2.5 py-1.5">
+            <span class="text-[11px] font-bold text-[#64748B]">模型</span>
+            <select id="ai-model-select" onchange="setActiveAiModel(this.value)" class="bg-transparent text-xs font-mono-code font-bold text-[#0B1120] focus:outline-none">
+              <option value="gemini-4-hydrogen" selected>gemini-4-hydrogen (正式預設)</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash (正式穩定版)</option>
+              <option value="gemini-4-carbon">gemini-4-carbon</option>
+              <option value="gemini-4-neon">gemini-4-neon</option>
+            </select>
+          </div>
+
+          <button type="button" onclick="launchAiLabFromWorkshop()" class="px-3 py-2 rounded-xl bg-[#F1EFE9] hover:bg-[#E5E1D8] text-xs font-bold text-[#0B1120] flex items-center gap-1.5 transition">
+            <i data-lucide="play" class="w-3.5 h-3.5 text-[#B48327]"></i>
+            載入工作坊參數啟動
+          </button>
+
+          <button type="button" onclick="clearAiChat()" class="px-3 py-2 rounded-xl bg-white border border-[#E5E1D8] hover:border-red-300 hover:text-red-600 text-xs font-bold text-[#64748B] flex items-center gap-1 transition">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            清空對話
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Split Workspace: Left 6 (Chat) + Right 6 (Proposal Editor + Visual Gallery) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left 6: Interactive Chat -->
+        <div class="lg:col-span-6 tony-card flex flex-col overflow-hidden h-[620px] lg:h-[760px]">
+          <div class="px-4 py-3 border-b border-[#E5E1D8] bg-[#FCFBF8] flex items-center justify-between">
+            <div class="flex items-center gap-2 text-xs font-bold text-[#0B1120]">
+              <i data-lucide="messages-square" class="w-4 h-4 text-[#C89B3C]"></i>
+              AI 創新導師共創對話
+            </div>
+            <span id="ai-key-inline-status" class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">尚未設定自帶 API Key</span>
+          </div>
+
+          <!-- Messages Stream -->
+          <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#FCFBF8]">
+            <div class="p-4 rounded-xl bg-white border border-[#E5E1D8] text-xs text-[#334155] leading-relaxed space-y-2">
+              <div class="font-bold text-[#0B1120] flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-[#C89B3C]"></i>
+                歡迎進入 TONY STUDIO AI 互動實驗室！
+              </div>
+              <p>請先點擊右上角<strong>「設定自帶 API Key」</strong>貼上您的 Google AI Studio API Key（僅存於本機瀏覽器，絕不上傳雲端），再點擊上方<strong>「載入工作坊參數啟動」</strong>或在下方直接輸入想法開始共創。</p>
+              <p class="text-[11px] text-[#64748B]">💡 提示：討論過程中隨時可以點擊<strong>「生成 1 外觀＋3 室內分區圖」</strong>，或點擊右側<strong>「一鍵彙整顧問級完整企劃書」</strong>直接匯出正式 Word / PDF / PPT！</p>
+            </div>
+          </div>
+
+          <!-- Quick Interactive Action Pills -->
+          <div class="px-4 py-2.5 border-t border-[#E5E1D8] bg-[#F7F5F0] flex flex-wrap gap-1.5">
+            <button type="button" onclick="sendAiMessage('我選擇方案 1，請幫我進入下一階段深化細節。')" class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E1D8] hover:border-[#C89B3C] text-[11px] font-bold text-[#334155] transition">✓ 選擇方案 1</button>
+            <button type="button" onclick="sendAiMessage('我喜歡方案 2 和方案 3 的亮點，請幫我混搭成一個更獨特的新概念。')" class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E1D8] hover:border-[#C89B3C] text-[11px] font-bold text-[#334155] transition">✦ 混搭優化</button>
+            <button type="button" onclick="sendAiMessage('這個方向很棒，請進入下一個步驟，並明確標示 [FACT] 與 [ASSUMPTION]。')" class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E1D8] hover:border-[#C89B3C] text-[11px] font-bold text-[#334155] transition">→ 進入下一階段</button>
+            <button type="button" id="ai-gen-visual-btn" onclick="generateAiVisual()" class="px-2.5 py-1 rounded-lg bg-[#0B1120] hover:bg-[#1E293B] text-[#E5C068] text-[11px] font-bold flex items-center gap-1 transition">
+              <i data-lucide="image-plus" class="w-3 h-3"></i>
+              <span id="ai-gen-visual-btn-label">生成 1 外觀＋3 室內分區圖</span>
+            </button>
+          </div>
+
+          <!-- Chat Input -->
+          <div class="p-3 border-t border-[#E5E1D8] bg-white flex items-end gap-2">
+            <textarea id="ai-chat-input" rows="2" onkeydown="handleAiInputKeydown(event)" placeholder="輸入你的創意想法、選擇或修改需求... (Enter 送出，Shift+Enter 換行)" class="tony-input flex-1 px-3 py-2 text-xs resize-none"></textarea>
+            <button type="button" id="ai-send-btn" onclick="sendAiMessage()" class="tony-btn-primary px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shrink-0 h-[54px]">
+              <i data-lucide="send" class="w-3.5 h-3.5 text-[#E5C068]"></i>
+              送出
+            </button>
+          </div>
+        </div>
+
+        <!-- Right 6: Proposal Editor + Visual Gallery -->
+        <div class="lg:col-span-6 space-y-5">
+          <!-- Proposal Editorial Workspace -->
+          <div class="tony-card p-5 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E1D8] pb-3">
+              <div>
+                <h2 class="text-sm font-bold text-[#0B1120] flex items-center gap-2">
+                  <i data-lucide="file-text" class="w-4 h-4 text-[#C89B3C]"></i>
+                  顧問級企劃書編輯與三件套匯出
+                </h2>
+                <div id="proposal-stats" class="font-mono-code text-[10.5px] text-[#64748B] mt-0.5">0 字 · 0 章節 · 0 表格</div>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <div class="flex items-center p-0.5 rounded-lg bg-[#F1EFE9] border border-[#E5E1D8] text-[11px] font-bold">
+                  <button type="button" id="mode-preview-btn" onclick="setProposalViewMode('preview')" class="px-2.5 py-1 rounded-md bg-[#0B1120] text-[#E5C068]">專業排版</button>
+                  <button type="button" id="mode-source-btn" onclick="setProposalViewMode('source')" class="px-2.5 py-1 rounded-md text-[#64748B]">原始碼</button>
+                </div>
+                <button type="button" onclick="openFullscreenEditor()" class="px-2.5 py-1.5 rounded-lg bg-white border border-[#E5E1D8] hover:border-[#C89B3C] text-[11px] font-bold text-[#334155] flex items-center gap-1">
+                  <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                  全螢幕
+                </button>
+              </div>
+            </div>
+
+            <!-- One-click Professional Proposal Synthesis CTA -->
+            <button type="button" id="btn-synthesize-proposal" onclick="generateProfessionalProposal()" class="tony-btn-gold w-full py-2.5 px-4 rounded-xl text-xs font-black flex items-center justify-center gap-2 shadow-sm">
+              <i data-lucide="wand-sparkles" class="w-4 h-4"></i>
+              一鍵彙整顧問級完整企劃書（含專業表格與 4 張空間圖說）
+            </button>
+
+            <!-- Preview Container -->
+            <div id="proposal-preview-pane" class="rounded-xl border border-[#E5E1D8] bg-white p-4 max-h-[380px] overflow-y-auto text-xs leading-relaxed"></div>
+
+            <!-- Source Editor Container -->
+            <textarea id="ai-canvas-textarea" oninput="syncCanvasText(this.value)" rows="14" placeholder="# 企劃書標題&#10;&#10;可直接在此編修 Markdown 企劃書，或點擊上方按鈕由 AI 自動彙整顧問級完整企劃書..." class="hidden tony-input w-full p-3.5 text-xs font-mono-code leading-relaxed resize-y"></textarea>
+
+            <!-- Export Buttons Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+              <button type="button" onclick="exportProposalWord()" class="py-2.5 px-3 rounded-xl bg-[#0B1120] hover:bg-[#1E293B] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="file-text" class="w-3.5 h-3.5 text-blue-400"></i>
+                Word (.docx)
+              </button>
+              <button type="button" onclick="exportProposalPdf()" class="py-2.5 px-3 rounded-xl bg-[#0B1120] hover:bg-[#1E293B] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="file-down" class="w-3.5 h-3.5 text-rose-400"></i>
+                PDF (.pdf)
+              </button>
+              <button type="button" onclick="exportPresentationPptx()" class="py-2.5 px-3 rounded-xl bg-[#0B1120] hover:bg-[#1E293B] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="presentation" class="w-3.5 h-3.5 text-[#E5C068]"></i>
+                簡報 (.pptx)
+              </button>
+              <button type="button" onclick="copyCanvasContent()" class="py-2.5 px-3 rounded-xl bg-[#F1EFE9] hover:bg-[#E5E1D8] text-[#334155] text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                複製全文
+              </button>
+            </div>
+          </div>
+
+          <!-- Generated Visual Concept Gallery -->
+          <div class="tony-card p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-[#E5E1D8] pb-2.5">
+              <h2 class="text-sm font-bold text-[#0B1120] flex items-center gap-2">
+                <i data-lucide="palette" class="w-4 h-4 text-[#C89B3C]"></i>
+                AI 空間視覺與分區圖庫
+              </h2>
+              <button type="button" onclick="generateAiVisual()" class="text-[11px] font-bold text-[#B48327] hover:underline flex items-center gap-1">
+                <i data-lucide="sparkles" class="w-3 h-3"></i>
+                <span id="ai-gallery-gen-label">生成 4 張空間圖組</span>
+              </button>
+            </div>
+            <div id="ai-visual-gallery" class="grid grid-cols-1 gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ADMIN CMS (後台管理中心) ==================== -->
+    <section id="tab-admin" class="hidden-tab space-y-6">
+      <!-- Top Admin Header -->
+      <div class="tony-card p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="font-serif-display text-xl font-black text-[#0B1120] flex items-center gap-2">
+            <i data-lucide="database" class="w-5 h-5 text-[#C89B3C]"></i>
+            後台 Skill 與雲端素材管理中心（Firebase Firestore + Storage）
+          </h1>
+          <p class="text-xs text-[#64748B] mt-0.5">直接線上編輯 Skill、上傳新版 `.zip` 套件與 6 款台灣空店面高清實景圖，所有變更即時同步至學員前台。</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="openRulesModal()" class="px-3 py-2 rounded-xl bg-[#FBF5E6] border border-[#EFE0B8] text-xs font-bold text-[#8A6116] flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            雲端規則設定
+          </button>
+          <button type="button" onclick="openImportSkillModal()" class="tony-btn-gold px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>
+            匯入 / 新增 Skill
+          </button>
+          <button type="button" onclick="resetDefaultData()" class="px-3 py-2 rounded-xl bg-white border border-[#E5E1D8] hover:border-red-300 hover:text-red-600 text-xs font-bold text-[#64748B] flex items-center gap-1.5">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            重設為 v1.5 預設資料
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Split: Skill List + Skill Editor -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Skill List (4 cols) -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="tony-card p-4 space-y-3">
+            <div class="text-xs font-bold text-[#0B1120]">已納管 Skill 清單</div>
+            <div id="admin-skill-list" class="space-y-2"></div>
+          </div>
+
+          <div class="tony-card p-4 space-y-3">
+            <div class="text-xs font-bold text-[#0B1120] flex items-center gap-1.5">
+              <i data-lucide="history" class="w-3.5 h-3.5 text-[#C89B3C]"></i>
+              版本更新紀錄（Changelog）
+            </div>
+            <div id="admin-changelog" class="space-y-2 text-[11px] max-h-60 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <!-- Skill Editor (8 cols) -->
+        <div class="lg:col-span-8 tony-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E1D8] pb-3">
+            <h2 class="text-sm font-bold text-[#0B1120]">編輯 Skill 設定與官方 `.zip` 技能包</h2>
+            <div class="flex gap-2">
+              <button type="button" onclick="exportManifestYaml()" class="px-3 py-1.5 rounded-lg bg-[#F1EFE9] hover:bg-[#E5E1D8] text-xs font-bold text-[#334155]">匯出 YAML</button>
+              <button type="button" onclick="saveAdminSkill()" class="tony-btn-primary px-4 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="save" class="w-3.5 h-3.5 text-[#E5C068]"></i>
+                儲存並發布至雲端
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div>
+              <label class="block font-bold text-[#334155] mb-1">Skill 代碼</label>
+              <input id="ed-code" type="text" readonly class="tony-input w-full px-3 py-2 bg-[#F7F5F0] font-mono-code font-bold text-[#64748B]" />
+            </div>
+            <div>
+              <label class="block font-bold text-[#334155] mb-1">名稱</label>
+              <input id="ed-title" type="text" class="tony-input w-full px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold text-[#334155] mb-1">版本號</label>
+              <input id="ed-version" type="text" class="tony-input w-full px-3 py-2 font-mono-code" />
+            </div>
+            <div>
+              <label class="block font-bold text-[#334155] mb-1">創新階段</label>
+              <input id="ed-stage" type="text" class="tony-input w-full px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold text-[#334155] mb-1">預估時間</label>
+              <input id="ed-time" type="text" class="tony-input w-full px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-bold text-[#334155] mb-1">發布狀態</label>
+              <select id="ed-status" class="tony-input w-full px-3 py-2">
+                <option value="published">已發布 (Published)</option>
+                <option value="draft">草稿 (Draft)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="text-xs">
+            <label class="block font-bold text-[#334155] mb-1">課程簡介</label>
+            <input id="ed-subtitle" type="text" class="tony-input w-full px-3 py-2" />
+          </div>
+
+          <!-- Official ZIP Upload Box -->
+          <div class="rounded-xl bg-[#F7F5F0] border border-[#E5E1D8] p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div>
+              <div class="font-bold text-[#0B1120] flex items-center gap-1.5">
+                <i data-lucide="archive" class="w-4 h-4 text-[#C89B3C]"></i>
+                官方完整 `.zip` 技能包（Firebase Storage）
+              </div>
+              <div id="ed-zip-status" class="text-[11px] text-[#64748B] mt-0.5">尚未上傳官方 .zip（前台將自動即時打包）</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="tony-btn-primary px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer flex items-center gap-1.5">
+                <i data-lucide="upload-cloud" class="w-3.5 h-3.5 text-[#E5C068]"></i>
+                上傳 .zip 檔案
+                <input type="file" accept=".zip" onchange="handleZipUpload(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="text-xs">
+            <label class="block font-bold text-[#334155] mb-1">教師模式引導備忘</label>
+            <textarea id="ed-teacher" rows="2" class="tony-input w-full px-3 py-2"></textarea>
+          </div>
+
+          <div class="text-xs">
+            <label class="block font-bold text-[#334155] mb-1">完整 SKILL.md 規格原文（作為 AI 系統角色指令與打包內容）</label>
+            <textarea id="ed-rawmd" rows="10" class="tony-input w-full px-3 py-2 font-mono-code text-[11px] leading-relaxed"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- M01 Taiwanese Storefront Real Image Gallery Manager (Firebase Storage) -->
+      <div class="tony-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E1D8] pb-3">
+          <div>
+            <h2 class="text-sm font-bold text-[#0B1120] flex items-center gap-2">
+              <i data-lucide="image" class="w-4 h-4 text-[#C89B3C]"></i>
+              M01 台灣空店面實景圖庫管理（Firebase Storage）
+            </h2>
+            <p class="text-[11px] text-[#64748B]">為 6 款台灣在地空店面分別上傳高清 PNG / JPG 實景圖，上傳後學員工作坊會立刻從示意圖升級為實景照片。</p>
+          </div>
+        </div>
+        <div id="admin-storefront-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- API Key Modal (BYOK) -->
+  <div id="apikey-modal" class="hidden fixed inset-0 z-50 bg-[#0B1120]/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="tony-card max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-display text-lg font-black text-[#0B1120] flex items-center gap-2">
+          <i data-lucide="key-round" class="w-5 h-5 text-[#C89B3C]"></i>
+          設定自帶 Gemini API Key（BYOK）
+        </h3>
+        <button type="button" onclick="closeApiKeyModal()" class="text-[#64748B] hover:text-[#0B1120]"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-[#475569] leading-relaxed">
+        請貼上您於 <strong>Google AI Studio</strong> 取得的 Gemini API Key。金鑰只會保存在您目前的瀏覽器本機空間（<code class="font-mono-code">localStorage</code>），<strong>絕不會上傳至 Firebase 或任何伺服器</strong>。
+      </p>
+      <input id="apikey-input" type="password" placeholder="AIzaSy..." class="tony-input w-full px-3.5 py-2.5 text-xs font-mono-code" />
+      <div class="flex items-center justify-between gap-2 pt-2">
+        <button type="button" onclick="clearUserApiKey()" class="px-3 py-2 rounded-lg text-xs font-bold text-red-600 hover:bg-red-50">清除金鑰</button>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeApiKeyModal()" class="px-4 py-2 rounded-lg bg-[#F1EFE9] text-xs font-bold text-[#334155]">取消</button>
+          <button type="button" onclick="saveUserApiKey()" class="tony-btn-primary px-4 py-2 rounded-lg text-xs font-bold">套用金鑰</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Dual-Pane Proposal Editor Modal -->
+  <div id="fullscreen-editor-modal" class="hidden fixed inset-0 z-50 bg-[#0B1120]/80 backdrop-blur-sm p-4 sm:p-6 flex flex-col">
+    <div class="tony-card flex-1 flex flex-col overflow-hidden max-w-7xl w-full mx-auto">
+      <div class="px-5 py-3.5 border-b border-[#E5E1D8] bg-[#FCFBF8] flex flex-wrap items-center justify-between gap-2">
+        <div class="font-serif-display font-black text-[#0B1120] flex items-center gap-2">
+          <i data-lucide="file-edit" class="w-4 h-4 text-[#C89B3C]"></i>
+          全螢幕雙欄企劃書編修與即時預覽
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="exportProposalWord()" class="px-3 py-1.5 rounded-lg bg-[#0B1120] text-white text-xs font-bold">匯出 Word</button>
+          <button type="button" onclick="exportProposalPdf()" class="px-3 py-1.5 rounded-lg bg-[#0B1120] text-white text-xs font-bold">匯出 PDF</button>
+          <button type="button" onclick="exportPresentationPptx()" class="px-3 py-1.5 rounded-lg bg-[#0B1120] text-[#E5C068] text-xs font-bold">匯出 PPT</button>
+          <button type="button" onclick="closeFullscreenEditor()" class="px-3 py-1.5 rounded-lg bg-[#F1EFE9] text-xs font-bold text-[#334155]">關閉全螢幕</button>
+        </div>
+      </div>
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#E5E1D8] overflow-hidden">
+        <textarea id="fs-editor-textarea" oninput="syncCanvasText(this.value, true)" class="w-full h-full p-5 font-mono-code text-xs leading-relaxed resize-none focus:outline-none bg-[#FCFBF8]"></textarea>
+        <div id="fs-editor-preview" class="w-full h-full p-6 overflow-y-auto bg-white text-xs leading-relaxed"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import / Add New Skill Modal -->
+  <div id="import-skill-modal" class="hidden fixed inset-0 z-50 bg-[#0B1120]/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="tony-card max-w-xl w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-display text-lg font-black text-[#0B1120]">匯入或新增 Skill（自動解析 SKILL.md）</h3>
+        <button type="button" onclick="closeImportSkillModal()" class="text-[#64748B] hover:text-[#0B1120]"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-[#475569]">貼上新版 <code class="font-mono-code">SKILL.md</code>（含 YAML Frontmatter），系統會自動辨識代碼與版本號：若代碼已存在則升級版本，若為新代碼則直接上架至技能庫。</p>
+      <div class="flex justify-end">
+        <button type="button" onclick="fillSampleImportSkill()" class="text-xs font-bold text-[#B48327] hover:underline">填入範例（M02 服務旅程重塑師）</button>
+      </div>
+      <textarea id="import-skill-textarea" rows="10" placeholder="---&#10;skill_code: &quot;M02&quot;&#10;title: &quot;服務旅程重塑師&quot;&#10;version: &quot;1.0&quot;&#10;---" class="tony-input w-full p-3 font-mono-code text-xs"></textarea>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeImportSkillModal()" class="px-4 py-2 rounded-lg bg-[#F1EFE9] text-xs font-bold text-[#334155]">取消</button>
+        <button type="button" onclick="processImportSkill()" class="tony-btn-gold px-4 py-2 rounded-lg text-xs font-bold">解析並上架至雲端</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Rules Helper Modal -->
+  <div id="rules-modal" class="hidden fixed inset-0 z-50 bg-[#0B1120]/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="tony-card max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-display text-lg font-black text-[#0B1120]">Firebase 雲端規則建議（Firestore / Storage）</h3>
+        <button type="button" onclick="closeRulesModal()" class="text-[#64748B] hover:text-[#0B1120]"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-[#475569]">已串接專案 <code class="font-mono-code font-bold text-[#0B1120]">k46-tonystudio-design-creation</code>。若上傳圖片或儲存時遇到權限受限，請在 Firebase Console 貼上以下教學測試規則：</p>
+      <pre id="rules-code-block" class="font-mono-code text-[11px] bg-[#0B1120] text-slate-200 p-3.5 rounded-xl overflow-x-auto leading-relaxed">// Firestore Rules &amp; Storage Rules (教學開發測試用)
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} { allow read, write: if true; }
+  }
+}</pre>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="copyRulesText()" class="px-4 py-2 rounded-lg bg-[#FBF5E6] border border-[#EFE0B8] text-xs font-bold text-[#8A6116]">複製規則</button>
+        <button type="button" onclick="closeRulesModal()" class="tony-btn-primary px-4 py-2 rounded-lg text-xs font-bold">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-xl bg-[#0B1120] text-white border border-[#C89B3C]/60 shadow-2xl text-xs font-bold flex items-center gap-2">
+    <i data-lucide="info" class="w-4 h-4 text-[#E5C068] shrink-0"></i>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT (ES MODULE + FIREBASE v11) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, doc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
+
+    // ==================== 1. FIREBASE CONFIG ====================
+    const firebaseConfig = {
+      apiKey: "AIzaSyA82-hSLw0Hek8WQFRBzyZHl-Lwes4pd2Y",
+      authDomain: "k46-tonystudio-design-creation.firebaseapp.com",
+      projectId: "k46-tonystudio-design-creation",
+      storageBucket: "k46-tonystudio-design-creation.firebasestorage.app",
+      messagingSenderId: "706518604246",
+      appId: "1:706518604246:web:baea69b739bf1dddfd6c77",
+      measurementId: "G-P5N40810G9"
+    };
+
+    let db = null;
+    let storage = null;
+    let firebaseReady = false;
+
+    // ==================== 2. DEFAULT DATA (M01 v1.5 + M-10 v1.2.5 + 6 Taiwanese Storefronts) ====================
+    const DEFAULT_STOREFRONTS = [
+      { id: "01", name: "社區騎樓店面", file: "assets/01-residential-arcade.png", desc: "台灣都會常見磁磚騎樓、鐵捲門與玻璃落地門，適合鄰里生活與日常服務品牌", imageUrl: "" },
+      { id: "02", name: "寬面商業轉角店", file: "assets/02-wide-commercial.png", desc: "大面寬純白招牌與黑框通透櫥窗，適合旗艦體驗店與都會選品品牌", imageUrl: "" },
+      { id: "03", name: "雙面採光街角店", file: "assets/03-corner-glazing.png", desc: "L 型雙面大櫥窗三角窗格局，高能見度與自然採光，適合咖啡輕食與策展空間", imageUrl: "" },
+      { id: "04", name: "農村紅磚閒置穀倉", file: "assets/04-rural-granary.png", desc: "紅磚牆與浪板挑高木桁架結構，背靠稻田山景，適合地方創生與風土體驗基地", imageUrl: "" },
+      { id: "05", name: "眷村老宅前院店", file: "assets/05-military-village-house.png", desc: "紅瓦屋頂、灰藍木框門窗與獨立矮牆前院，適合故事選物、慢食與文化沙龍", imageUrl: "" },
+      { id: "06", name: "台灣老街紅磚拱廊", file: "assets/06-historic-brick-arcade.png", desc: "經典紅磚圓拱亭仔腳與格紋拉門，極具歷史工藝底蘊，適合工藝與新舊融合品牌", imageUrl: "" }
+    ];
+
+    const DEFAULT_SKILLS = [
+      {
+        code: "M01",
+        name: "future-store-creator",
+        title: "未來商店創造師",
+        subtitle: "從 6 款台灣在地空店面（或自備照片）出發，產出 1 張外觀改造圖＋3 張室內分區圖（附繁體中文圖說）、品牌故事與整合行銷企劃書。",
+        version: "1.5",
+        standard: "TONY-5E × 台灣空間庫",
+        stage: "概念落地",
+        accentBar: "from-[#C89B3C] to-[#D97706]",
+        icon: "store",
+        status: "published",
+        estimatedTime: "90 分鐘",
+        zipUrl: "",
+        zipName: "",
+        teacherNotes: "【5E 教學重點】1. 提醒學生不必侷限於 AI 科技店，鼓勵結合在地空間特色與個人生活痛點。2. v1.5 新增「1 張外觀改造概念圖＋3 張室內分區圖（附繁體中文圖說）」，引導學生從門面延伸到室內動線體驗。3. 發表時檢核 01–08 創作企劃、4 張空間圖說與 09 整合行銷企劃書皆完整保留。",
+        modes: [
+          { code: "A", label: "A｜逐步引導（預設）", desc: "每回合問一個核心問題，逐步確認推進。" },
+          { code: "B", label: "B｜快速創作", desc: "提出 3–5 個概念，選定後一次產出完整企劃與 Word/PDF。" },
+          { code: "C", label: "C｜優化模式", desc: "診斷既有提案的故事、差異化、商業合理性與視覺一致性。" }
+        ],
+        steps: [
+          { title: "1. Engage 引導", detail: "選擇 6 款台灣在地空店面（或上傳照片），連結個人興趣、生活痛點與夢想，決定創意強度與創辦人角色。" },
+          { title: "2. Explain 講解", detail: "釐清目標客群、價值主張、品牌定位、品牌故事與體驗設計的差異，建立共創語彙。" },
+          { title: "3. Explore 互動", detail: "AI 提出 5 個風格迥異的商店概念（至少含非科技概念），附店名、賣什麼、驚喜亮點與可行性提醒。" },
+          { title: "4. Elaborate 說明", detail: "深化 01–07 模組：創辦人故事、品牌長短版故事、五項產品服務與定價、商業模式與三大室內分區動線。" },
+          { title: "5. Execute 實作", detail: "產出 08 空間視覺組（1 張外觀改造圖＋3 張室內分區圖，皆附繁體中文圖說）與 60 秒 Pitch，接續完成 09 整合行銷企劃書與 Word/PDF/PPT。" }
+        ],
+        deliverables: [
+          "01–04 店名基本資料、世界觀、創辦人與品牌長短版故事",
+          "05–07 至少五項產品服務、商業模式與空間動線規劃",
+          "08 AI 空間視覺組：1 張外觀改造概念圖＋3 張室內分區圖（皆附繁體中文圖說）",
+          "60 秒課堂口頭提案 (Pitch)",
+          "09 整合行銷企劃書（五章完整版，含 KPI 與風險驗證）",
+          "正式成果檔案交付：Word (.docx)、PDF (.pdf) 與簡報 (.pptx)"
+        ],
+        rawMd: `---
+name: future-store-creator
+skill_code: "M01"
+title: "未來商店創造師"
+version: "1.5"
+description: 引導學生利用 6 款台灣在地空店面照片或自備照片，設計虛構或可實踐的未來商店；產出 01-08 創作模組、1 張外觀概念圖＋3 張室內分區圖（附繁體中文圖說）、60 秒提案，另交付 09 整合行銷企劃書與 Word/PDF/PPT。
+---
+# 未來商店創造師｜Future Store Creator V1.5
+
+## 雙成果原則（嚴禁精簡或只給大綱）
+完成時必須保留故事性、想像力與商業嚴謹度，交付兩大部分：
+- **成果一｜商店創作企劃（01–08 模組＋60 秒課堂 Pitch）**
+  - 01 商店基本資料：中英文店名、品類、標語、一句話定位、核心理念。
+  - 02 商店創意故事：世界觀、誕生契機、想改變的現狀、令人記住的設定。
+  - 03 創辦人故事：角色（明確標註真實或創作設定）、背景、關鍵轉折、創業動機與使命。
+  - 04 品牌故事：起源、信念、價值觀、個性、承諾、品牌符號與色彩、30–120 字短版故事及 250–450 字長版故事。
+  - 05 產品與服務（必用 Markdown 表格呈現）：至少五項，每項含名稱、內容、使用情境、目標客群、獨特價值、示意售價（標註創作假設）、交付方式。
+  - 06 商業模式（必用 Markdown 表格呈現）：目標客群、痛點、價值主張、競品與替代選擇、差異化、收入來源、成本結構、獲客管道、風險與最小可行驗證（MVP）。
+  - 07 空間設計：招牌、門面、主色、材料、燈光、動線、三大室內機能分區規劃、無障礙與安全注意事項（保留原台灣店面透視結構）。
+  - 08 AI 空間視覺成果與繁體中文圖說（v1.5 強制 4 張視覺規劃）：
+    1. **外觀改造概念圖**：保留所選台灣空店面建築透視與街道尺度，詳述門面招牌、燈光與材質改造重點及繁體中文圖說。
+    2. **室內分區圖 1（入口迎賓與主題展示區）**：空間氛圍、陳列動線與繁體中文圖說。
+    3. **室內分區圖 2（核心體驗與互動服務區）**：顧客互動流程、設備材料與繁體中文圖說。
+    4. **室內分區圖 3（沉浸休憩／社群交流亮點區）**：停留體驗、燈光層次與繁體中文圖說。
+  - 60 秒課堂發表 Pitch 講稿（約 220–260 字口語逐字稿）。
+- **成果二｜09 整合行銷企劃書（五章完整顧問版，嚴禁只寫條列目錄）**
+  - 第一章 戰略摘要與核心目標
+  - 第二章 現況、目標客群（Persona）與競品／替代選項診斷（含 Markdown 比較表）
+  - 第三章 品牌定位、核心主張與策略取捨
+  - 第四章 顧客旅程（Awareness→Consideration→Conversion→Retention→Advocacy）與線上線下整合推廣計畫（含 Markdown 表格）
+  - 第五章 預算與人力配置（含稅費與人力口徑假設）、90 天推進時程、KPI 定義與資料來源表、風險觸發條件與應對矩陣（皆必用 Markdown 表格呈現）。
+
+## 內建 6 款台灣在地空店面素材（assets/）
+- 01-residential-arcade.png（社區騎樓店面）
+- 02-wide-commercial.png（寬面商業轉角店）
+- 03-corner-glazing.png（雙面採光街角店）
+- 04-rural-granary.png（農村紅磚閒置穀倉）
+- 05-military-village-house.png（眷村老宅前院店）
+- 06-historic-brick-arcade.png（台灣老街紅磚拱廊）`
+      },
+      {
+        code: "M-10",
+        name: "tony-reinterpret-known-things",
+        title: "已知事物再理解",
+        subtitle: "由既有理解與默認假設出發，找出自動化或變化所釋放的資源，透過功能延伸、類別轉換與商業重組創造新價值單位。",
+        version: "1.2.5",
+        standard: "TONY-Skill-Standard-v2.0",
+        stage: "洞察破框",
+        accentBar: "from-indigo-600 to-violet-600",
+        icon: "compass",
+        status: "published",
+        estimatedTime: "60 分鐘",
+        zipUrl: "",
+        zipName: "",
+        teacherNotes: "【G1–G6 教學護欄】1. 引導學生不要停在原功能效率優化，務必檢查是否做到「資源釋放」與「類別轉換」。2. 強制區分已知事實 [FACT] 與推論假設 [ASSUMPTION]。3. C 模式需確保概念情境圖、Word 企劃書與 PPT 簡報三件套敘事完全一致。",
+        modes: [
+          { code: "A", label: "A｜引導探索", desc: "一次提出一個聚焦問題，從原有理解走到新詮釋。" },
+          { code: "B", label: "B｜快速洞察", desc: "提出 3–5 個有差異的詮釋，指出最值得發展的方向。" },
+          { code: "C", label: "C｜應用轉化", desc: "交付概念情境圖、細化 Word 企劃書與 PPT 簡報三件套。" }
+        ],
+        steps: [
+          { title: "1. 錨定熟悉事物", detail: "確認對象、典型用途與既有核心價值，用一句話定義多數人的默認理解。" },
+          { title: "2. 找出變化與預設限制", detail: "辨認自動化、習慣或技術變化，列出「必須有人操作」「只能在固定地點」等待檢驗假設。" },
+          { title: "3. 盤點被釋放的資源", detail: "檢查空出來的時間注意力、閒置空間設備、人力技能、可移動性與資料協作能力。" },
+          { title: "4. 三方向重組價值單位", detail: "從「功能延伸」「類別轉換」「商業重組」各發展至少一個實質差異概念。" },
+          { title: "5. 拉開差異並收斂", detail: "以重新定義程度、使用者價值、資源運用與可驗證性四維度比較並推薦主概念。" },
+          { title: "6. 轉成提案與低成本實驗", detail: "設計體驗流程、價值交換方式、成立條件與一個低成本 MVP 測試指標。" },
+          { title: "7. 製作三件套概念成果", detail: "依「概念定義 → 概念圖 → Word → PPT」產出跨檔一致的正式交付物。" }
+        ],
+        deliverables: [
+          "既有理解、默認限制與被釋放資源盤點",
+          "功能延伸 / 類別轉換 / 商業重組三方向概念比較",
+          "概念情境主視覺圖（非流程圖取代）",
+          "細化 Word 企劃書（含 AI 治理、ESG、試辦原型與 KPI 定義）",
+          "10–15 頁口頭簡報 PPT（嵌入同一張概念情境圖）",
+          "事實 [FACT] 與推論假設 [ASSUMPTION] 誠信檢核"
+        ],
+        rawMd: `---
+skill_code: "M-10"
+name: "tony-reinterpret-known-things"
+title: "已知事物再理解｜TONY 原創 Skill 共同工作契約"
+version: "1.2.5"
+standard: "TONY-Skill-Standard-v2.0"
+modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
+---
+# 已知事物再理解（M-10 v1.2.5）
+
+## 任務目標
+陪使用者重新理解熟悉的人、物、觀念、產業、流程或情境。由既有理解與默認假設出發，辨認變化或自動化釋放的時間、注意力、空間、人力、閒置資產、能力或連結，再將這些資源重新組合成不同用途、體驗、服務或商業模式。
+
+## 七步驟工作流
+1. 錨定熟悉事物與原有價值
+2. 找出變化與預設限制
+3. 盤點被釋放的資源（時間注意力／空間設備／人力技能／可移動性與時段／資料協作）
+4. 重組用途與價值單位（功能延伸、類別轉換、商業重組）
+5. 拉開創意差異並收斂（3–5 個實質差異概念，至少一項跨產業類別）
+6. 轉成提案與低成本驗證實驗
+7. 製作三件套概念成果（概念情境圖、細化 Word 企劃書、PPT 簡報，含數位 AI 治理、ESG 設計與 KPI 定義）
+
+## G1–G6 品質護欄
+- 區分已知事實 [FACT] 與推論假設 [ASSUMPTION]
+- 不可只換名稱未改變價值；不可杜撰成效數據。`
+      }
+    ];
+
+    const DEFAULT_CHANGELOG = [
+      { time: "2026-11-29", code: "M01", version: "1.5", note: "新增「1 張外觀概念圖＋3 張室內分區圖（皆附繁體中文圖說）」完整生成與三件套嵌入" },
+      { time: "2026-11-29", code: "SYS", version: "2.1", note: "升級 TONY STUDIO 學院風格設計系統並串接 Firebase 雲端圖庫與套件管理" },
+      { time: "2026-11-29", code: "M01", version: "1.4", note: "導入 6 款台灣在地特色空店面素材選擇器" },
+      { time: "2026-11-28", code: "M-10", version: "1.2.5", note: "導入 TONY-Skill-Standard-v2.0 與 G1–G6 護欄" }
+    ];
+
+    const M10_RANDOM_TOPICS = [
+      { obj: "夜間打烊後的傳統菜市場", change: "冷鏈物流普及與白天人潮集中，晚上 6 點後大片屋頂與攤位完全閒置" },
+      { obj: "自動駕駛普及後的市區公車", change: "駕駛座與行車專注力被釋放，通勤族擁有 40 分鐘不被打擾的移動時光" },
+      { obj: "社區大樓的地下停車場", change: "電動車充電停留時間拉長，且白天上班時段有 70% 車位空置" },
+      { obj: "少子化後的國小閒置教室", change: "社區高齡化加劇，校園擁有無障礙設施、操場與安全門禁" },
+      { obj: "自助洗衣店等待烘衣的 45 分鐘", change: "高度自動化無人看守，顧客被迫留在現場滑手機等待" },
+      { obj: "便利商店凌晨 2 點的座位區", change: "24 小時空調、照明與物流補貨已存在，但夜間內用座位使用率極低" }
+    ];
+
+    // ==================== 3. STATE ====================
+    let skills = structuredClone(DEFAULT_SKILLS);
+    let storefronts = structuredClone(DEFAULT_STOREFRONTS);
+    let changelog = structuredClone(DEFAULT_CHANGELOG);
+
+    let activeTab = 'hub';
+    let activeSkillCode = 'M01';
+    let activeModeCode = 'A';
+    let activeStepIdx = 0;
+    let teacherMode = false;
+    let editingSkillCode = 'M01';
+
+    let labInputs = {
+      m01_storefrontId: '01',
+      m01_hasPhoto: false,
+      m01_photoName: '',
+      m01_photoPreviewUrl: '',
+      m01_intensity: 'B 未來創新（預設）',
+      m01_founder: '本人（真實自述）',
+      m01_interest: '',
+      m10_object: '自動駕駛普及後的市區公車',
+      m10_change: '駕駛專注力與車內空間被釋放，通勤族有 40 分鐘零碎時間',
+      m10_resources: ['時間與注意力', '身體空間與閒置容量'],
+      m10_direction: '三方向皆探索（功能延伸 + 類別轉換 + 商業重組）',
+      generic_topic: ''
+    };
+
+    // AI Lab State
+    let userGeminiApiKey = '';
+    try { userGeminiApiKey = localStorage.getItem('tony_gemini_api_key') || ''; } catch (_) {}
+    let activeAiModel = 'gemini-4-hydrogen';
+    let aiChatHistory = [];
+    let aiCanvasContent = '';
+    let aiGeneratedImages = []; // [{ role, title, caption, url }]
+    let aiIsLoading = false;
+    let proposalViewMode = 'preview'; // 'preview' | 'source'
+
+    // ==================== 4. UTILITIES ====================
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      const txt = document.getElementById('toast-message');
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3600);
+    }
+
+    function copyTextToClipboard(text, successMsg = '已複製到剪貼簿！') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, 999999);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast(successMsg);
+          return true;
+        }
+      } catch (e) {
+        console.warn('execCommand copy failed:', e);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => showToast('複製受限，請手動選取複製'));
+      } else {
+        showToast('請手動選取文字複製');
+      }
+      return false;
+    }
+
+    function storefrontFallbackSvg(st) {
+      const palettes = {
+        '01': { bg: '#ECEAE4', wall: '#D6D1C4', accent: '#64748B', door: '#94A3B8' },
+        '02': { bg: '#E8EEF5', wall: '#F8FAFC', accent: '#1E293B', door: '#334155' },
+        '03': { bg: '#EDF2F0', wall: '#E2E8F0', accent: '#475569', door: '#64748B' },
+        '04': { bg: '#F4EAE2', wall: '#B4533C', accent: '#78716C', door: '#44403C' },
+        '05': { bg: '#EFECE6', wall: '#D6D3CD', accent: '#5B7C99', door: '#4A6B82' },
+        '06': { bg: '#F3E8E2', wall: '#A64632', accent: '#6B3424', door: '#5C3A21' }
+      };
+      const c = palettes[st.id] || palettes['01'];
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+        <rect width="320" height="180" fill="${c.bg}"/>
+        <rect x="28" y="34" width="264" height="120" rx="4" fill="${c.wall}" stroke="${c.accent}" stroke-width="2"/>
+        <rect x="44" y="48" width="232" height="24" rx="2" fill="#FFFFFF" stroke="${c.accent}" stroke-width="1.5"/>
+        <rect x="52" y="84" width="64" height="68" fill="#FFFFFF" opacity="0.7" stroke="${c.door}" stroke-width="1.5"/>
+        <rect x="128" y="84" width="64" height="68" fill="${c.door}" opacity="0.35" stroke="${c.door}" stroke-width="2"/>
+        <rect x="204" y="84" width="64" height="68" fill="#FFFFFF" opacity="0.7" stroke="${c.door}" stroke-width="1.5"/>
+        <line x1="12" y1="154" x2="308" y2="154" stroke="${c.accent}" stroke-width="3"/>
+        <text x="160" y="64" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="bold" fill="${c.accent}">${st.id} ${st.name}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function dataUrlToUint8Array(dataUrl) {
+      const base64 = dataUrl.split(',')[1] || '';
+      const bin = atob(base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    // ==================== 5. FIREBASE INIT & SYNC ====================
+    function setFirebaseStatus(state, label) {
+      const dot = document.getElementById('fb-status-dot');
+      const txt = document.getElementById('fb-status-text');
+      if (!dot || !txt) return;
+      dot.className = 'w-2 h-2 rounded-full ' + (
+        state === 'ok' ? 'bg-emerald-500' :
+        state === 'warn' ? 'bg-amber-500' : 'bg-red-500'
+      );
+      txt.textContent = label;
+    }
+
+    function initFirebase() {
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        storage = getStorage(app);
+
+        onSnapshot(collection(db, 'tony_skills'), (snap) => {
+          firebaseReady = true;
+          setFirebaseStatus('ok', 'Firebase 已連線');
+          if (!snap.empty) {
+            const loaded = [];
+            snap.forEach(d => loaded.push(d.data()));
+            if (loaded.length > 0) {
+              loaded.sort((a, b) => (a.code || '').localeCompare(b.code || ''));
+              skills = loaded;
+              // Ensure M01 has v1.5 fallback if still old
+              renderAll();
+            }
+          } else {
+            // Seed default skills once
+            DEFAULT_SKILLS.forEach(s => setDoc(doc(db, 'tony_skills', s.code), s).catch(() => {}));
+          }
+        }, (err) => {
+          console.warn('Firestore skills listener error:', err);
+          setFirebaseStatus('warn', '雲端權限待設定');
+        });
+
+        onSnapshot(collection(db, 'tony_storefronts'), (snap) => {
+          if (!snap.empty) {
+            const map = {};
+            snap.forEach(d => { map[d.id] = d.data(); });
+            storefronts = DEFAULT_STOREFRONTS.map(st => map[st.id] ? { ...st, ...map[st.id] } : st);
+            renderLabCanvas();
+            renderAdminStorefronts();
+          }
+        }, () => {});
+      } catch (err) {
+        console.warn('Firebase init error:', err);
+        setFirebaseStatus('err', '本機離線模式');
+      }
+    }
+
+    async function persistSkillToCloud(skillObj) {
+      if (!db) return;
+      try {
+        await setDoc(doc(db, 'tony_skills', skillObj.code), skillObj);
+      } catch (e) {
+        console.warn('Firestore write warning:', e);
+        setFirebaseStatus('warn', '雲端寫入受限');
+        showToast('已套用於本頁（若需寫入雲端請點右上角「雲端規則設定」）');
+      }
+    }
+
+    // ==================== 6. TAB NAVIGATION & TEACHER MODE ====================
+    function switchTab(tab) {
+      activeTab = tab;
+      ['hub', 'lab', 'ai', 'admin'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const dBtn = document.getElementById(`nav-${t}`);
+        const mBtn = document.getElementById(`mnav-${t}`);
+        if (sec) sec.classList.toggle('hidden-tab', t !== tab);
+        if (dBtn) {
+          dBtn.classList.toggle('nav-pill-active', t === tab);
+          dBtn.classList.toggle('nav-pill-idle', t !== tab);
+        }
+        if (mBtn) {
+          mBtn.classList.toggle('nav-pill-active', t === tab);
+          mBtn.classList.toggle('nav-pill-idle', t !== tab);
+        }
+      });
+      if (tab === 'hub') renderHub();
+      if (tab === 'lab') renderLab();
+      if (tab === 'ai') renderAiLab();
+      if (tab === 'admin') renderAdmin();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function openSkillInLab(code) {
+      activeSkillCode = code;
+      const sk = skills.find(s => s.code === code) || skills[0];
+      activeModeCode = sk.modes?.[0]?.code || 'A';
+      activeStepIdx = 0;
+      switchTab('lab');
+    }
+
+    function toggleTeacherMode() {
+      teacherMode = !teacherMode;
+      const dot = document.getElementById('teacher-badge');
+      const btn = document.getElementById('teacher-toggle-btn');
+      if (dot) dot.className = 'w-2 h-2 rounded-full ' + (teacherMode ? 'bg-[#C89B3C]' : 'bg-slate-300');
+      if (btn) btn.classList.toggle('bg-[#FBF5E6]', teacherMode);
+      renderLab();
+      showToast(teacherMode ? '已開啟「教師模式」：顯示課堂引導與評量備忘' : '已切換回「學員模式」');
+    }
+
+    // ==================== 7. HUB RENDER ====================
+    function renderHub() {
+      const grid = document.getElementById('hub-skills-grid');
+      const countEl = document.getElementById('hub-skill-count');
+      if (!grid) return;
+
+      const visible = skills.filter(s => s.status !== 'draft' || teacherMode);
+      if (countEl) countEl.textContent = `共 ${visible.length} 個模組`;
+
+      grid.innerHTML = visible.map(s => `
+        <article class="tony-card tony-card-hover overflow-hidden flex flex-col">
+          <div class="h-1.5 bg-gradient-to-r ${s.accentBar || 'from-[#C89B3C] to-[#D97706]'}"></div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono-code text-xs font-bold px-2 py-0.5 rounded bg-[#0B1120] text-[#E5C068]">${escapeHtml(s.code)}</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FBF5E6] text-[#B48327] border border-[#EFE0B8]">${escapeHtml(s.stage || '創新')}</span>
+                  <span class="font-mono-code text-[11px] font-bold text-emerald-700">v${escapeHtml(s.version)}</span>
+                </div>
+              </div>
+              <h3 class="font-serif-display text-lg font-black text-[#0B1120]">${escapeHtml(s.title)}</h3>
+              <p class="text-xs text-[#475569] leading-relaxed">${escapeHtml(s.subtitle)}</p>
+              <div class="flex flex-wrap items-center gap-3 text-[11px] text-[#64748B] pt-1">
+                <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-[#C89B3C]"></i>${escapeHtml(s.estimatedTime || '60 分鐘')}</span>
+                <span class="flex items-center gap-1"><i data-lucide="layers" class="w-3.5 h-3.5 text-[#C89B3C]"></i>${(s.steps || []).length} 步驟</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-3 border-t border-[#E5E1D8]">
+              <button type="button" onclick="openSkillInLab('${escapeHtml(s.code)}')" class="tony-btn-primary py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                <i data-lucide="wand-2" class="w-3.5 h-3.5 text-[#E5C068]"></i>
+                實作工作坊
+              </button>
+              <button type="button" onclick="downloadSkillPackage('${escapeHtml(s.code)}')" class="py-2 px-3 rounded-xl bg-[#F1EFE9] hover:bg-[#E5E1D8] text-[#0B1120] text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-[#B48327]"></i>
+                下載 (.zip)
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // ==================== 8. WORKSHOP RENDER ====================
+    function renderLab() {
+      const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+      if (!skill) return;
+
+      document.getElementById('lab-code').textContent = skill.code;
+      document.getElementById('lab-title').textContent = skill.title;
+      document.getElementById('lab-version').textContent = `v${skill.version}`;
+      document.getElementById('lab-stage').textContent = skill.stage || '創新實作';
+      document.getElementById('lab-subtitle').textContent = skill.subtitle;
+      document.getElementById('lab-standard-badge').textContent = skill.standard || 'TONY-Skill';
+
+      // Skill switcher pills
+      document.getElementById('lab-skill-switcher').innerHTML = skills.map(s => `
+        <button type="button" onclick="openSkillInLab('${escapeHtml(s.code)}')" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+          s.code === skill.code
+            ? 'bg-[#0B1120] text-[#E5C068] border-[#0B1120]'
+            : 'bg-white text-[#475569] border-[#E5E1D8] hover:border-[#C89B3C]'
+        }">${escapeHtml(s.code)} ${escapeHtml(s.title)}</button>
+      `).join('');
+
+      // Teacher notes
+      const tBanner = document.getElementById('lab-teacher-banner');
+      if (tBanner) {
+        tBanner.classList.toggle('hidden', !teacherMode);
+        document.getElementById('lab-teacher-notes').textContent = skill.teacherNotes || '（尚未設定教師備忘）';
+      }
+
+      // Modes
+      const modes = skill.modes || [{ code: 'A', label: 'A｜引導模式', desc: '逐步互動共創' }];
+      if (!modes.some(m => m.code === activeModeCode)) activeModeCode = modes[0].code;
+      document.getElementById('lab-modes-container').innerHTML = modes.map(m => `
+        <button type="button" onclick="selectMode('${escapeHtml(m.code)}')" class="p-3 rounded-xl border text-left transition ${
+          m.code === activeModeCode
+            ? 'bg-[#0B1120] text-white border-[#0B1120] shadow-sm'
+            : 'bg-[#FCFBF8] text-[#334155] border-[#E5E1D8] hover:border-[#C89B3C]'
+        }">
+          <div class="text-xs font-bold ${m.code === activeModeCode ? 'text-[#E5C068]' : 'text-[#0B1120]'}">${escapeHtml(m.label)}</div>
+          <div class="text-[11px] mt-0.5 ${m.code === activeModeCode ? 'text-slate-300' : 'text-[#64748B]'}">${escapeHtml(m.desc)}</div>
+        </button>
+      `).join('');
+
+      // Steps
+      const steps = skill.steps || [];
+      document.getElementById('lab-steps-list').innerHTML = steps.map((st, idx) => `
+        <button type="button" onclick="selectStep(${idx})" class="w-full text-left p-3 rounded-xl border transition ${
+          idx === activeStepIdx
+            ? 'bg-[#FBF5E6] border-[#C89B3C]'
+            : 'bg-white border-[#E5E1D8] hover:border-[#C89B3C]/60'
+        }">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-[#0B1120]">${escapeHtml(st.title)}</span>
+            <span class="text-[10px] font-mono-code font-bold ${idx === activeStepIdx ? 'text-[#B48327]' : 'text-[#94A3B8]'}">STEP ${idx + 1}</span>
+          </div>
+          ${idx === activeStepIdx ? `<p class="text-xs text-[#475569] mt-1.5 leading-relaxed">${escapeHtml(st.detail)}</p>` : ''}
+        </button>
+      `).join('');
+
+      // Deliverables
+      document.getElementById('lab-deliverables-list').innerHTML = (skill.deliverables || []).map(d => `
+        <li class="flex items-start gap-2">
+          <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5"></i>
+          <span>${escapeHtml(d)}</span>
+        </li>
+      `).join('');
+
+      // Download button text
+      const zipLbl = document.getElementById('lab-download-zip-label');
+      if (zipLbl) {
+        zipLbl.textContent = skill.zipUrl
+          ? `下載官方完整技能包 (${skill.zipName || skill.code + '.zip'})`
+          : `打包下載技能包 (${skill.code}_v${skill.version}.zip)`;
+      }
+
+      renderLabCanvas();
+      updateGeneratedPrompt();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function selectMode(code) {
+      activeModeCode = code;
+      renderLab();
+    }
+
+    function selectStep(idx) {
+      activeStepIdx = idx;
+      renderLab();
+    }
+
+    function renderLabCanvas() {
+      const container = document.getElementById('lab-canvas-container');
+      if (!container) return;
+      const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+
+      if (skill.code === 'M01') {
+        container.innerHTML = `
+          <!-- 1. Storefront Selector -->
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="font-bold text-[#0B1120] flex items-center gap-1.5">
+                <i data-lucide="building-2" class="w-4 h-4 text-[#C89B3C]"></i>
+                1. 選擇空店面基地（v1.5 內建 6 款台灣在地空間）
+              </label>
+              <label class="px-2.5 py-1 rounded-lg bg-[#F1EFE9] hover:bg-[#E5E1D8] text-[11px] font-bold text-[#0B1120] cursor-pointer flex items-center gap-1">
+                <i data-lucide="upload" class="w-3 h-3 text-[#B48327]"></i>
+                改傳自己的店面照片
+                <input type="file" accept="image/*" onchange="handleCustomPhotoUpload(event)" class="hidden" />
+              </label>
+            </div>
+
+            ${labInputs.m01_hasPhoto ? `
+              <div class="p-3 rounded-xl bg-[#FBF5E6] border border-[#C89B3C] flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  ${labInputs.m01_photoPreviewUrl ? `<img src="${labInputs.m01_photoPreviewUrl}" class="w-16 h-11 rounded-lg object-cover border border-[#EFE0B8]" />` : ''}
+                  <div>
+                    <div class="font-bold text-[#0B1120]">已選用自備照片：${escapeHtml(labInputs.m01_photoName)}</div>
+                    <div class="text-[11px] text-[#6B4C11]">AI 將以此照片作為改造基地</div>
+                  </div>
+                </div>
+                <button type="button" onclick="clearCustomPhoto()" class="text-[11px] font-bold text-red-600 hover:underline">改回內建 6 款</button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                ${storefronts.map(st => {
+                  const selected = labInputs.m01_storefrontId === st.id;
+                  const imgSrc = st.imageUrl || storefrontFallbackSvg(st);
+                  return `
+                    <button type="button" onclick="selectStorefront('${st.id}')" class="rounded-xl overflow-hidden border text-left transition ${
+                      selected ? 'border-[#C89B3C] ring-2 ring-[#C89B3C]/40 bg-[#FBF5E6]' : 'border-[#E5E1D8] bg-white hover:border-[#C89B3C]/60'
+                    }">
+                      <div class="relative aspect-video bg-[#F1EFE9] overflow-hidden">
+                        <img src="${imgSrc}" alt="${escapeHtml(st.name)}" class="w-full h-full object-cover" />
+                        <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded text-[9.5px] font-mono-code font-bold ${selected ? 'bg-[#0B1120] text-[#E5C068]' : 'bg-black/60 text-white'}">${st.id}</span>
+                        ${st.imageUrl ? '<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-600 text-white">實景</span>' : ''}
+                      </div>
+                      <div class="p-2">
+                        <div class="font-bold text-[11.5px] text-[#0B1120] truncate">${escapeHtml(st.name)}</div>
+                        <div class="text-[10px] text-[#64748B] line-clamp-2 mt-0.5">${escapeHtml(st.desc)}</div>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+
+          <!-- 2. Intensity & Founder -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-[#0B1120] mb-1">2. 創意強度設定</label>
+              <select onchange="updateLabInput('m01_intensity', this.value)" class="tony-input w-full px-3 py-2 text-xs">
+                ${['A 務實創業（強調 MVP 與成本回收）', 'B 未來創新（預設）', 'C 瘋狂想像（超現實世界觀＋可驗證原型）'].map(v => `<option value="${v}" ${labInputs.m01_intensity === v ? 'selected' : ''}>${v}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-[#0B1120] mb-1">3. 創辦人角色設定</label>
+              <select onchange="updateLabInput('m01_founder', this.value)" class="tony-input w-full px-3 py-2 text-xs">
+                ${['本人（真實自述）', '團隊共創', '虛構人物（標註創作設定）'].map(v => `<option value="${v}" ${labInputs.m01_founder === v ? 'selected' : ''}>${v}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <!-- 3. Interest & Pain Point -->
+          <div>
+            <label class="block font-bold text-[#0B1120] mb-1">4. 個人興趣、專長或想解決的生活痛點（選填）</label>
+            <textarea rows="2" oninput="updateLabInput('m01_interest', this.value)" placeholder="例如：我喜歡台灣茶與黑膠唱片，想幫都市上班族打造下班後 30 分鐘的感官放空基地..." class="tony-input w-full px-3 py-2 text-xs">${escapeHtml(labInputs.m01_interest)}</textarea>
+          </div>
+        `;
+      } else if (skill.code === 'M-10') {
+        const resOptions = ['時間與注意力', '身體空間與閒置容量', '人力、技能與接觸點', '可移動性與冷門時段', '資料、內容與協作能力'];
+        container.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <label class="font-bold text-[#0B1120]">1. 要重新理解的熟悉事物 / 產業 / 情境</label>
+            <button type="button" onclick="pickRandomM10Topic()" class="px-2.5 py-1 rounded-lg bg-[#FBF5E6] border border-[#EFE0B8] text-[11px] font-bold text-[#8A6116] hover:border-[#C89B3C] flex items-center gap-1">
+              <i data-lucide="shuffle" class="w-3 h-3"></i>
+              隨機抽題激發靈感
+            </button>
+          </div>
+          <input type="text" value="${escapeHtml(labInputs.m10_object)}" oninput="updateLabInput('m10_object', this.value)" class="tony-input w-full px-3 py-2 text-xs" />
+
+          <div>
+            <label class="block font-bold text-[#0B1120] mb-1">2. 正在發生的變化或人們默認的限制</label>
+            <textarea rows="2" oninput="updateLabInput('m10_change', this.value)" class="tony-input w-full px-3 py-2 text-xs">${escapeHtml(labInputs.m10_change)}</textarea>
+          </div>
+
+          <div>
+            <label class="block font-bold text-[#0B1120] mb-1.5">3. 點選可能被釋放的資源（可複選）</label>
+            <div class="flex flex-wrap gap-1.5">
+              ${resOptions.map(r => {
+                const active = labInputs.m10_resources.includes(r);
+                return `<button type="button" onclick="toggleM10Resource('${r}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition ${
+                  active ? 'bg-[#0B1120] text-[#E5C068] border-[#0B1120]' : 'bg-white text-[#475569] border-[#E5E1D8] hover:border-[#C89B3C]'
+                }">${active ? '✓ ' : '+ '}${r}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-[#0B1120] mb-1">4. 優先探索的重組方向</label>
+            <select onchange="updateLabInput('m10_direction', this.value)" class="tony-input w-full px-3 py-2 text-xs">
+              ${['三方向皆探索（功能延伸 + 類別轉換 + 商業重組）', '聚焦「類別轉換」（變成另一種空間、媒介或平台）', '聚焦「商業重組」（改變誰付費、為何付費與計價方式）'].map(v => `<option value="${v}" ${labInputs.m10_direction === v ? 'selected' : ''}>${v}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div>
+            <label class="block font-bold text-[#0B1120] mb-1">輸入本次實作主題與期待成果</label>
+            <textarea rows="3" oninput="updateLabInput('generic_topic', this.value)" placeholder="請描述您想套用 ${escapeHtml(skill.title)} 的專案主題或問題情境..." class="tony-input w-full px-3 py-2 text-xs">${escapeHtml(labInputs.generic_topic)}</textarea>
+          </div>
+        `;
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function selectStorefront(id) {
+      labInputs.m01_storefrontId = id;
+      labInputs.m01_hasPhoto = false;
+      renderLabCanvas();
+      updateGeneratedPrompt();
+    }
+
+    function handleCustomPhotoUpload(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      labInputs.m01_hasPhoto = true;
+      labInputs.m01_photoName = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        labInputs.m01_photoPreviewUrl = reader.result;
+        renderLabCanvas();
+        updateGeneratedPrompt();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCustomPhoto() {
+      labInputs.m01_hasPhoto = false;
+      labInputs.m01_photoName = '';
+      labInputs.m01_photoPreviewUrl = '';
+      renderLabCanvas();
+      updateGeneratedPrompt();
+    }
+
+    function pickRandomM10Topic() {
+      const pick = M10_RANDOM_TOPICS[Math.floor(Math.random() * M10_RANDOM_TOPICS.length)];
+      labInputs.m10_object = pick.obj;
+      labInputs.m10_change = pick.change;
+      renderLabCanvas();
+      updateGeneratedPrompt();
+      showToast(`已隨機抽題：${pick.obj}`);
+    }
+
+    function toggleM10Resource(res) {
+      if (labInputs.m10_resources.includes(res)) {
+        labInputs.m10_resources = labInputs.m10_resources.filter(r => r !== res);
+      } else {
+        labInputs.m10_resources.push(res);
+      }
+      renderLabCanvas();
+      updateGeneratedPrompt();
+    }
+
+    function updateLabInput(key, val) {
+      labInputs[key] = val;
+      updateGeneratedPrompt();
+    }
+
+    function buildWorkshopPrompt() {
+      const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+      const modeObj = (skill.modes || []).find(m => m.code === activeModeCode) || { label: 'A｜引導模式' };
+      let prompt = '';
+
+      if (skill.code === 'M01') {
+        const selectedStore = storefronts.find(p => p.id === labInputs.m01_storefrontId) || storefronts[0];
+        const storeLine = labInputs.m01_hasPhoto
+          ? `我將上傳自己的店面照片（${labInputs.m01_photoName}）`
+          : `請使用技能包內建的【${selectedStore.name}】（檔案：${selectedStore.file}｜特色：${selectedStore.desc}）`;
+        prompt = `請啟動【${skill.title} V${skill.version}】Skill，使用「${modeObj.label}」。\n\n` +
+          `【我的啟動設定】\n` +
+          `- 店面基地照片：${storeLine}\n` +
+          `- 創意強度：${labInputs.m01_intensity}\n` +
+          `- 創辦人設定：${labInputs.m01_founder}\n` +
+          `- 個人興趣與痛點：${labInputs.m01_interest || '暫無特定限制，請引導我發想'}\n\n` +
+          `請依 TONY 5E 教學流程開始第一步，保留原店面透視結構，於視覺階段規劃並產出「1 張外觀概念圖＋3 張室內分區圖（每張皆附繁體中文圖說）」，並依雙成果原則交付 01–08 創作企劃與 09 整合行銷企劃書（Word + PDF + PPT）。`;
+      } else if (skill.code === 'M-10') {
+        prompt = `請啟動【${skill.title} v${skill.version}】Skill，選擇「${modeObj.label}」。\n\n` +
+          `【要重新理解的對象】\n` +
+          `- 熟悉事物/情境：${labInputs.m10_object || '請引導我選擇'}\n` +
+          `- 觀察到的變化與預設限制：${labInputs.m10_change || '請協助盤點'}\n` +
+          `- 關注被釋放的資源：${labInputs.m10_resources.join('、') || '全盤探索'}\n` +
+          `- 探索方向：${labInputs.m10_direction}\n\n` +
+          `請依 7 步驟工作流與 G1–G6 護欄開始，明確區分 [FACT] 與 [ASSUMPTION]，最後收斂出可低成本驗證之主推概念與三件套成果（概念圖＋Word＋PPT）。`;
+      } else {
+        prompt = `請啟動【${skill.title} v${skill.version}】Skill（${modeObj.label}）。\n\n主題與需求：${labInputs.generic_topic || '請從第一步開始引導我完成實作。'}`;
+      }
+      return prompt;
+    }
+
+    function updateGeneratedPrompt() {
+      const el = document.getElementById('lab-prompt-preview');
+      if (el) el.textContent = buildWorkshopPrompt();
+    }
+
+    function copyGeneratedPrompt() {
+      copyTextToClipboard(buildWorkshopPrompt(), '已複製 AI 啟動指令！可直接貼到 ChatGPT 或 Gemini 執行');
+    }
+
+    // ==================== 9. ZIP PACKAGE DOWNLOAD ====================
+    async function downloadSkillPackage(code) {
+      const skill = skills.find(s => s.code === code) || skills[0];
+      if (!skill) return;
+
+      if (skill.zipUrl) {
+        const a = document.createElement('a');
+        a.href = skill.zipUrl;
+        a.download = skill.zipName || `${skill.code}_${skill.name}_v${skill.version}.zip`;
+        a.target = '_blank';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast(`正在下載官方技能包：${skill.zipName || skill.code + '.zip'}`);
+        return;
+      }
+
+      if (!window.JSZip) {
+        return showToast('JSZip 載入中，請稍候再試');
+      }
+
+      try {
+        showToast('正在即時打包完整 .zip 技能包...');
+        const zip = new window.JSZip();
+        const folder = zip.folder(skill.name || skill.code);
+        folder.file('SKILL.md', skill.rawMd || `# ${skill.title}`);
+        folder.file('README.txt', `TONY STUDIO 設計創新 Skill 技能包\n代碼：${skill.code}\n名稱：${skill.title}\n版本：v${skill.version}\n\n使用方式：將本壓縮檔或 SKILL.md 上傳至 ChatGPT / Gemini，並貼上網頁產出的啟動指令即可開始實作。`);
+
+        if (skill.code === 'M01') {
+          const assetsFolder = folder.folder('assets');
+          for (const st of storefronts) {
+            const fname = st.file.split('/').pop();
+            if (st.imageUrl) {
+              try {
+                const resp = await fetch(st.imageUrl);
+                if (resp.ok) {
+                  assetsFolder.file(fname, await resp.blob());
+                  continue;
+                }
+              } catch (_) {}
+            }
+            assetsFolder.file(fname.replace('.png', '.svg'), decodeURIComponent(storefrontFallbackSvg(st).split(',')[1]));
+          }
+        }
+
+        const blob = await zip.generateAsync({ type: 'blob' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${skill.code}_${skill.name || 'skill'}_v${skill.version}.zip`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`已打包下載 ${skill.code} v${skill.version} 技能包 (.zip)`);
+      } catch (err) {
+        console.error(err);
+        showToast('打包 .zip 發生錯誤，請稍後再試');
+      }
+    }
+
+    // ==================== 10. AI INTERACTIVE LAB (BYOK + GEMINI-4-HYDROGEN) ====================
+    function openApiKeyModal() {
+      document.getElementById('apikey-input').value = userGeminiApiKey;
+      document.getElementById('apikey-modal').classList.remove('hidden');
+    }
+
+    function closeApiKeyModal() {
+      document.getElementById('apikey-modal').classList.add('hidden');
+    }
+
+    function saveUserApiKey() {
+      const val = document.getElementById('apikey-input').value.trim();
+      userGeminiApiKey = val;
+      try { localStorage.setItem('tony_gemini_api_key', val); } catch (_) {}
+      updateApiKeyBadge();
+      closeApiKeyModal();
+      showToast(val ? '已套用您的 Gemini API Key（僅存於本機瀏覽器）' : '已清除 API Key');
+    }
+
+    function clearUserApiKey() {
+      userGeminiApiKey = '';
+      document.getElementById('apikey-input').value = '';
+      try { localStorage.removeItem('tony_gemini_api_key'); } catch (_) {}
+      updateApiKeyBadge();
+      closeApiKeyModal();
+      showToast('已清除本機 API Key');
+    }
+
+    function updateApiKeyBadge() {
+      const btn = document.getElementById('header-apikey-btn');
+      const txt = document.getElementById('header-apikey-text');
+      const inline = document.getElementById('ai-key-inline-status');
+      const hasKey = Boolean(userGeminiApiKey.trim());
+
+      if (btn && txt) {
+        btn.className = hasKey
+          ? 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-300 text-[11px] font-bold text-emerald-800 transition'
+          : 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-[#E5E1D8] hover:border-[#C89B3C] text-[11px] font-bold text-[#334155] transition';
+        txt.textContent = hasKey ? '已套用自訂 API Key' : '設定自帶 API Key';
+      }
+      if (inline) {
+        inline.className = hasKey
+          ? 'text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full'
+          : 'text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full';
+        inline.textContent = hasKey ? `✓ API Key 就緒（${activeAiModel}）` : '尚未設定自帶 API Key';
+      }
+    }
+
+    function setActiveAiModel(modelName) {
+      activeAiModel = modelName;
+      updateApiKeyBadge();
+      showToast(`已切換文字模型為 ${modelName}`);
+    }
+
+    function renderAiLab() {
+      const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+      document.getElementById('ai-lab-skill-badge').textContent = `${skill.code} ${skill.title} v${skill.version}`;
+      const visualBtnLbl = document.getElementById('ai-gen-visual-btn-label');
+      const galleryBtnLbl = document.getElementById('ai-gallery-gen-label');
+      if (visualBtnLbl) {
+        visualBtnLbl.textContent = skill.code === 'M01' ? '生成 1 外觀＋3 室內分區圖' : '生成 AI 視覺概念圖';
+      }
+      if (galleryBtnLbl) {
+        galleryBtnLbl.textContent = skill.code === 'M01' ? '依討論生成 4 張空間圖組' : '依目前討論生圖';
+      }
+      updateApiKeyBadge();
+      renderProposalPreview();
+      renderAiVisualGallery();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function launchAiLabFromWorkshop() {
+      switchTab('ai');
+      const prompt = buildWorkshopPrompt();
+      if (!userGeminiApiKey.trim()) {
+        document.getElementById('ai-chat-input').value = prompt;
+        showToast('已帶入工作坊指令！請先填入您的 Google AI Studio API Key 後按送出');
+        openApiKeyModal();
+        return;
+      }
+      sendAiMessage(prompt);
+    }
+
+    function handleAiInputKeydown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendAiMessage();
+      }
+    }
+
+    async function fetchWithBackoff(url, options, retries = 2) {
+      let lastErr;
+      for (let i = 0; i <= retries; i++) {
+        try {
+          const res = await fetch(url, options);
+          if (res.status !== 429 && res.status < 500) return res;
+          if (i === retries) return res;
+        } catch (err) {
+          lastErr = err;
+          if (i === retries) throw err;
+        }
+        await new Promise(r => setTimeout(r, 800 * Math.pow(2, i)));
+      }
+      throw lastErr;
+    }
+
+    async function callGeminiTextApi(payload) {
+      const apiKey = userGeminiApiKey.trim();
+      if (!apiKey) {
+        return { ok: false, status: 401, error: '尚未設定自訂 API Key，請點擊右上角「設定自帶 API Key」填入後重試。' };
+      }
+
+      const candidateModels = activeAiModel === 'gemini-3.8-flash'
+        ? ['gemini-3.8-flash']
+        : [activeAiModel, 'gemini-3.8-flash'];
+
+      let lastResult = null;
+      for (const model of candidateModels) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const resp = await fetchWithBackoff(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.ok && data?.candidates?.[0]?.content?.parts?.[0]?.text) {
+          return { ok: true, modelUsed: model, result: data };
+        }
+        lastResult = { ok: false, status: resp.status, modelUsed: model, error: data?.error?.message || `HTTP ${resp.status}` };
+        // If permission/not-found on primary model, fallback automatically to next stable model
+        if (resp.status !== 403 && resp.status !== 404) break;
+      }
+      return lastResult;
+    }
+
+    async function sendAiMessage(customText = null) {
+      if (aiIsLoading) return showToast('AI 正在思考回覆中，請稍候...');
+      const inputEl = document.getElementById('ai-chat-input');
+      const text = (customText !== null ? customText : inputEl.value).trim();
+      if (!text) return;
+
+      if (!userGeminiApiKey.trim()) {
+        showToast('請先設定您的 Google AI Studio API Key');
+        openApiKeyModal();
+        return;
+      }
+
+      if (customText === null) inputEl.value = '';
+      aiChatHistory.push({ role: 'user', parts: [{ text }] });
+      renderChatMessages(true);
+
+      const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+      const sysPrompt = `你是 TONY STUDIO 資深設計創新導師，請嚴格遵守以下 Skill 規範，全程使用繁體中文引導與共創：\n\n${skill.rawMd}`;
+
+      aiIsLoading = true;
+      try {
+        const res = await callGeminiTextApi({
+          systemInstruction: { parts: [{ text: sysPrompt }] },
+          contents: aiChatHistory
+        });
+
+        if (!res.ok) {
+          aiChatHistory.push({
+            role: 'model',
+            parts: [{ text: `⚠️ 無法連線至 Gemini API（${res.modelUsed || activeAiModel}）：${res.error}\n\n請確認右上角「已套用自訂 API Key」為有效之 Google AI Studio 金鑰。` }]
+          });
+        } else {
+          const reply = res.result.candidates[0].content.parts[0].text;
+          aiChatHistory.push({ role: 'model', parts: [{ text: reply }] });
+        }
+      } catch (err) {
+        aiChatHistory.push({ role: 'model', parts: [{ text: `⚠️ 網路連線錯誤：${err.message}` }] });
+      } finally {
+        aiIsLoading = false;
+        renderChatMessages(false);
+      }
+    }
+
+    function renderChatMessages(loading = false) {
+      const box = document.getElementById('ai-chat-messages');
+      if (!box) return;
+
+      const html = aiChatHistory.map((m, idx) => {
+        const txt = m.parts?.[0]?.text || '';
+        const isUser = m.role === 'user';
+        return `
+          <div class="flex flex-col ${isUser ? 'items-end' : 'items-start'}">
+            <div class="max-w-[92%] rounded-2xl px-4 py-3 text-xs leading-relaxed ${
+              isUser
+                ? 'bg-[#0B1120] text-white rounded-br-sm'
+                : 'bg-white border border-[#E5E1D8] text-[#1E293B] rounded-bl-sm shadow-sm'
+            }">
+              ${!isUser ? `
+                <div class="flex items-center justify-between gap-3 mb-1.5 pb-1.5 border-b border-[#F1EFE9]">
+                  <span class="font-bold text-[#B48327] text-[11px] flex items-center gap-1"><i data-lucide="sparkles" class="w-3 h-3"></i>TONY AI 導師</span>
+                  <button type="button" onclick="appendToCanvas(${idx})" class="text-[10.5px] font-bold text-[#0B1120] bg-[#FBF5E6] hover:bg-[#EFE0B8] px-2 py-0.5 rounded-md border border-[#EFE0B8] transition">＋ 收入右側草稿</button>
+                </div>
+              ` : ''}
+              <div class="space-y-1.5 whitespace-pre-wrap">${isUser ? escapeHtml(txt) : formatChatMarkdown(txt)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const loadingHtml = loading ? `
+        <div class="flex items-start">
+          <div class="rounded-2xl px-4 py-3 bg-[#FBF5E6] border border-[#EFE0B8] text-xs font-bold text-[#8A6116] animate-pulse">
+            ✦ ${escapeHtml(activeAiModel)} 正在思考回覆中...
+          </div>
+        </div>
+      ` : '';
+
+      box.innerHTML = html + loadingHtml;
+      box.scrollTop = box.scrollHeight;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function formatChatMarkdown(text) {
+      return escapeHtml(text)
+        .replace(/\[FACT\]/g, '<span class="badge-fact">[FACT]</span>')
+        .replace(/\[ASSUMPTION\]/g, '<span class="badge-assumption">[ASSUMPTION]</span>')
+        .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-[#0B1120]">$1</strong>')
+        .replace(/^### (.+)$/gm, '<div class="font-bold text-[#0B1120] text-[13px] pt-1">$1</div>')
+        .replace(/^## (.+)$/gm, '<div class="font-serif-display font-black text-[#0B1120] text-sm border-b border-[#E5E1D8] pb-0.5 pt-2">$1</div>');
+    }
+
+    function clearAiChat() {
+      aiChatHistory = [];
+      document.getElementById('ai-chat-messages').innerHTML = `
+        <div class="p-4 rounded-xl bg-white border border-[#E5E1D8] text-xs text-[#64748B]">已清空對話紀錄。您可以點擊上方「載入工作坊參數啟動」重新開始。</div>
+      `;
+      showToast('已清空 AI 對話紀錄');
+    }
+
+    function appendToCanvas(msgIdx) {
+      const msg = aiChatHistory[msgIdx];
+      if (!msg) return;
+      const text = msg.parts?.[0]?.text || '';
+      aiCanvasContent = aiCanvasContent ? `${aiCanvasContent}\n\n---\n\n${text}` : text;
+      syncCanvasText(aiCanvasContent);
+      showToast('已收入右側顧問企劃書編輯區！');
+    }
+
+    // ==================== 11. MARKDOWN PARSER & EDITORIAL PREVIEW ====================
+    function stripInlineMd(str) {
+      return String(str || '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/`(.+?)`/g, '$1').trim();
+    }
+
+    function inlineMd(str) {
+      return escapeHtml(str)
+        .replace(/\[FACT\]/g, '<span class="badge-fact">[FACT]</span>')
+        .replace(/\[ASSUMPTION\]/g, '<span class="badge-assumption">[ASSUMPTION]</span>')
+        .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-[#0B1120]">$1</strong>')
+        .replace(/`(.+?)`/g, '<code class="font-mono-code text-[11px] bg-[#F1EFE9] px-1 rounded">$1</code>');
+    }
+
+    function parseMarkdownBlocks(md) {
+      const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+      const blocks = [];
+      let i = 0;
+
+      while (i < lines.length) {
+        const line = lines[i].trim();
+        if (!line || line === '---' || line === '***') { i++; continue; }
+
+        if (line.startsWith('# ')) {
+          blocks.push({ type: 'h1', text: line.slice(2).trim() }); i++; continue;
+        }
+        if (line.startsWith('## ')) {
+          blocks.push({ type: 'h2', text: line.slice(3).trim() }); i++; continue;
+        }
+        if (line.startsWith('### ')) {
+          blocks.push({ type: 'h3', text: line.slice(4).trim() }); i++; continue;
+        }
+        if (line.startsWith('> ')) {
+          const qLines = [];
+          while (i < lines.length && lines[i].trim().startsWith('> ')) {
+            qLines.push(lines[i].trim().slice(2).trim());
+            i++;
+          }
+          blocks.push({ type: 'quote', text: qLines.join(' ') });
+          continue;
+        }
+        // Table detection
+        if (line.startsWith('|') && i + 1 < lines.length && /^\|[\s:|-]+\|?$/.test(lines[i + 1].trim())) {
+          const parseRow = (r) => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+          const headers = parseRow(line);
+          i += 2;
+          const rows = [];
+          while (i < lines.length && lines[i].trim().startsWith('|')) {
+            const cols = parseRow(lines[i]);
+            while (cols.length < headers.length) cols.push('');
+            rows.push(cols.slice(0, headers.length));
+            i++;
+          }
+          blocks.push({ type: 'table', headers, rows });
+          continue;
+        }
+        // List detection
+        if (/^[-*+]\s+/.test(line) || /^\d+\.\s+/.test(line)) {
+          const items = [];
+          while (i < lines.length && (/^[-*+]\s+/.test(lines[i].trim()) || /^\d+\.\s+/.test(lines[i].trim()))) {
+            items.push(lines[i].trim().replace(/^([-*+]|\d+\.)\s+/, ''));
+            i++;
+          }
+          blocks.push({ type: 'list', items });
+          continue;
+        }
+        // Paragraph
+        const pLines = [];
+        while (i < lines.length) {
+          const t = lines[i].trim();
+          if (!t || t.startsWith('#') || t.startsWith('>') || t.startsWith('|') || /^[-*+]\s+/.test(t) || /^\d+\.\s+/.test(t) || t === '---') break;
+          pLines.push(t);
+          i++;
+        }
+        if (pLines.length) blocks.push({ type: 'p', text: pLines.join(' ') });
+      }
+      return blocks;
+    }
+
+    function buildEditorialDocumentHtml(rawText, compact = false) {
+      const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+      const today = new Date().toISOString().slice(0, 10);
+
+      if (!rawText.trim()) {
+        return `
+          <div class="py-10 px-4 text-center space-y-2.5 text-[#64748B]">
+            <div class="w-10 h-10 rounded-xl bg-[#FBF5E6] border border-[#EFE0B8] text-[#B48327] flex items-center justify-center mx-auto">
+              <i data-lucide="file-text" class="w-5 h-5"></i>
+            </div>
+            <div class="font-bold text-[#0B1120] text-xs">尚未建立正式企劃書內容</div>
+            <p class="text-[11px] leading-relaxed max-w-xs mx-auto">
+              與左側 AI 導師討論後，點擊上方「一鍵彙整顧問級完整企劃書」或將對話收入草稿，這裡將即時呈現專業 A4 顧問排版並支援一鍵匯出 Word / PDF / PPT。
+            </p>
+          </div>
+        `;
+      }
+
+      const blocks = parseMarkdownBlocks(rawText);
+      const h1Block = blocks.find(b => b.type === 'h1');
+      const mainTitle = h1Block ? stripInlineMd(h1Block.text) : `${skill.code} ${skill.title} 完整提案企劃書`;
+      const bodyBlocks = blocks.filter((b, idx) => !(idx === 0 && b.type === 'h1'));
+
+      const bodyHtml = bodyBlocks.map(block => {
+        if (block.type === 'h1' || block.type === 'h2') {
+          return `<h2 class="font-serif-display font-black text-[#0B1120] ${compact ? 'text-[13.5px]' : 'text-[16px]'} border-l-4 border-[#C89B3C] border-b border-[#E5E1D8] pl-2.5 pb-1 mt-4 mb-2">${inlineMd(block.text)}</h2>`;
+        }
+        if (block.type === 'h3') {
+          return `<h3 class="font-bold text-[#1E293B] ${compact ? 'text-xs' : 'text-[13.5px]'} mt-3 mb-1">${inlineMd(block.text)}</h3>`;
+        }
+        if (block.type === 'quote') {
+          return `<blockquote class="border-l-4 border-[#C89B3C] bg-[#FBF5E6] px-3 py-2 rounded-r-lg text-[#6B4C11] italic my-2">${inlineMd(block.text)}</blockquote>`;
+        }
+        if (block.type === 'list') {
+          return `<ul class="space-y-1 my-1.5 pl-4 list-disc marker:text-[#C89B3C]">${block.items.map(it => `<li class="text-[#334155]">${inlineMd(it)}</li>`).join('')}</ul>`;
+        }
+        if (block.type === 'table') {
+          const headHtml = block.headers.map(h => `<th class="px-2.5 py-1.5 text-left font-bold bg-[#0B1120] text-[#E5C068] border border-slate-700">${inlineMd(h)}</th>`).join('');
+          const rowsHtml = block.rows.map((row, rIdx) => `
+            <tr class="${rIdx % 2 === 1 ? 'bg-[#F7F5F0]' : 'bg-white'}">
+              ${row.map(c => `<td class="px-2.5 py-1.5 border border-[#DFD9CC] align-top text-[#1E293B]">${inlineMd(c)}</td>`).join('')}
+            </tr>
+          `).join('');
+          return `<div class="overflow-x-auto my-2.5 rounded-lg border border-[#DFD9CC]"><table class="w-full border-collapse text-[11px]"><thead><tr>${headHtml}</tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+        }
+        return `<p class="my-1.5 text-[#334155] text-justify">${inlineMd(block.text)}</p>`;
+      }).join('');
+
+      let visualsHtml = '';
+      if (aiGeneratedImages.length > 0) {
+        const heroImg = aiGeneratedImages[0];
+        const subImgs = aiGeneratedImages.slice(1);
+        visualsHtml = `
+          <div class="mb-4 space-y-2.5">
+            <div class="rounded-lg border border-[#E5E1D8] overflow-hidden bg-[#FCFBF8]">
+              <img src="${heroImg.url}" alt="${escapeHtml(heroImg.title || heroImg.caption)}" class="w-full ${compact ? 'max-h-44' : 'max-h-72'} object-cover">
+              <div class="px-3 py-2 bg-[#F7F5F0] border-t border-[#E5E1D8]">
+                <div class="flex items-center gap-1.5 text-[10px] font-bold text-[#0B1120]">
+                  <span class="px-1.5 py-0.5 rounded bg-[#0B1120] text-[#E5C068]">${escapeHtml(heroImg.role || '概念主視覺')}</span>
+                  <span>${escapeHtml(heroImg.title || '門面外觀概念圖')}</span>
+                </div>
+                <div class="text-[10.5px] text-[#475569] mt-1 leading-relaxed">${escapeHtml(heroImg.caption)}</div>
+              </div>
+            </div>
+            ${subImgs.length > 0 ? `
+              <div class="grid grid-cols-1 ${compact ? '' : 'sm:grid-cols-3'} gap-2">
+                ${subImgs.map(img => `
+                  <div class="rounded-lg border border-[#E5E1D8] overflow-hidden bg-[#FCFBF8]">
+                    <img src="${img.url}" alt="${escapeHtml(img.title || img.caption)}" class="w-full ${compact ? 'max-h-32' : 'h-32'} object-cover">
+                    <div class="p-2 bg-[#F7F5F0] border-t border-[#E5E1D8]">
+                      <div class="flex items-center gap-1 text-[9.5px] font-bold text-[#0B1120]">
+                        <span class="px-1.5 py-0.5 rounded bg-[#C89B3C] text-[#0B1120] shrink-0">${escapeHtml(img.role || '室內分區')}</span>
+                        <span class="truncate">${escapeHtml(img.title || '')}</span>
+                      </div>
+                      <div class="text-[10px] text-[#475569] mt-1 leading-snug">${escapeHtml(img.caption)}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="rounded-xl bg-[#0B1120] text-white ${compact ? 'p-4' : 'p-6'} border-b-4 border-[#C89B3C] mb-4">
+          <div class="text-[10px] font-bold tracking-widest text-[#E5C068] uppercase">TONY STUDIO｜AI 設計創新顧問企劃書</div>
+          <div class="font-serif-display font-black ${compact ? 'text-base' : 'text-2xl'} mt-1 leading-snug">${escapeHtml(mainTitle)}</div>
+          <div class="text-[10px] text-slate-300 mt-2 font-mono-code">${escapeHtml(skill.code)} v${escapeHtml(skill.version)} · ${today}</div>
+        </div>
+        ${visualsHtml}
+        <div class="space-y-1">${bodyHtml}</div>
+      `;
+    }
+
+    function renderProposalPreview() {
+      const pane = document.getElementById('proposal-preview-pane');
+      const fsPane = document.getElementById('fs-editor-preview');
+      const statsEl = document.getElementById('proposal-stats');
+      const blocks = parseMarkdownBlocks(aiCanvasContent);
+      const secCount = blocks.filter(b => b.type === 'h2').length;
+      const tblCount = blocks.filter(b => b.type === 'table').length;
+      const charCount = aiCanvasContent.replace(/\s+/g, '').length;
+
+      if (statsEl) statsEl.textContent = `${charCount} 字 · ${secCount} 章節 · ${tblCount} 表格 · ${aiGeneratedImages.length} 空間圖`;
+      if (pane) pane.innerHTML = buildEditorialDocumentHtml(aiCanvasContent, true);
+      if (fsPane && !document.getElementById('fullscreen-editor-modal').classList.contains('hidden')) {
+        fsPane.innerHTML = buildEditorialDocumentHtml(aiCanvasContent, false);
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function setProposalViewMode(mode) {
+      proposalViewMode = mode;
+      const pane = document.getElementById('proposal-preview-pane');
+      const ta = document.getElementById('ai-canvas-textarea');
+      const pBtn = document.getElementById('mode-preview-btn');
+      const sBtn = document.getElementById('mode-source-btn');
+
+      if (mode === 'preview') {
+        pane.classList.remove('hidden');
+        ta.classList.add('hidden');
+        pBtn.className = 'px-2.5 py-1 rounded-md bg-[#0B1120] text-[#E5C068]';
+        sBtn.className = 'px-2.5 py-1 rounded-md text-[#64748B]';
+        renderProposalPreview();
+      } else {
+        pane.classList.add('hidden');
+        ta.classList.remove('hidden');
+        ta.value = aiCanvasContent;
+        sBtn.className = 'px-2.5 py-1 rounded-md bg-[#0B1120] text-[#E5C068]';
+        pBtn.className = 'px-2.5 py-1 rounded-md text-[#64748B]';
+      }
+    }
+
+    function syncCanvasText(val, fromFullscreen = false) {
+      aiCanvasContent = val;
+      const ta = document.getElementById('ai-canvas-textarea');
+      const fsTa = document.getElementById('fs-editor-textarea');
+      if (ta && !fromFullscreen) ta.value = val;
+      if (fsTa && !fromFullscreen) fsTa.value = val;
+      if (ta && fromFullscreen) ta.value = val;
+      renderProposalPreview();
+    }
+
+    function openFullscreenEditor() {
+      document.getElementById('fs-editor-textarea').value = aiCanvasContent;
+      document.getElementById('fullscreen-editor-modal').classList.remove('hidden');
+      renderProposalPreview();
+    }
+
+    function closeFullscreenEditor() {
+      document.getElementById('fullscreen-editor-modal').classList.add('hidden');
+      renderProposalPreview();
+    }
+
+    function copyCanvasContent() {
+      if (!aiCanvasContent.trim()) return showToast('企劃書目前為空');
+      copyTextToClipboard(aiCanvasContent, '已複製完整企劃書 Markdown 全文！');
+    }
+
+    // ==================== 12. ONE-CLICK CONSULTANT PROPOSAL SYNTHESIS ====================
+    async function generateProfessionalProposal() {
+      if (aiIsLoading) return showToast('AI 正在處理中，請稍候...');
+      if (!userGeminiApiKey.trim()) {
+        showToast('請先填入您的 Google AI Studio API Key');
+        openApiKeyModal();
+        return;
+      }
+
+      const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+      const workshopPrompt = buildWorkshopPrompt();
+      const chatContext = aiChatHistory.map(m => `${m.role === 'user' ? '學員' : '導師'}：${m.parts?.[0]?.text || ''}`).join('\n\n').slice(-6000);
+      const btn = document.getElementById('btn-synthesize-proposal');
+      const origHtml = btn.innerHTML;
+
+      aiIsLoading = true;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> 正在由 ${escapeHtml(activeAiModel)} 撰寫完整顧問級企劃書（約 15–30 秒）...`;
+      if (window.lucide) window.lucide.createIcons();
+
+      const synthesisInstruction = `你是頂尖設計創新與品牌戰略顧問（兼具 IDEO 體驗設計與 McKinsey 商業策略水準）。\n` +
+        `你的任務是根據以下 Skill 完整規格、學員工作坊參數與先前共創對話，撰寫一份「可直接提交給企業高層、創投或大學期末評審」的**完整顧問級正式企劃書**。\n\n` +
+        `【強制品質門檻（違反即不合格）】\n` +
+        `1. 嚴禁只寫大綱、摘要或佔位文字；每個章節必須具備具體敘事、商業推演、情境細節與可執行做法。\n` +
+        `2. 全文必須使用標準 Markdown 階層（# 主標題、## 章節標題、### 子標題），並在以下關鍵分析**強制使用標準 Markdown 表格**（| 欄位1 | 欄位2 | ... |）：\n` +
+        `   - 若為 M01：完整交付「成果一：01–08 商店創作企劃＋60 秒逐字 Pitch」與「成果二：09 整合行銷企劃書（五章完整版）」，其中 **08 AI 空間視覺規劃必須完整交代「1 張門面外觀改造概念圖＋3 張室內分區圖（各附繁體中文圖說與空間設計重點）」**，並必含【五項產品服務與定價表】【商業模式與競品比較表】【顧客旅程與推廣通路表】【預算與 90 天時程表】【KPI 定義與資料來源表】【風險觸發與應對矩陣】。\n` +
+        `   - 若為 M-10：完整交付「執行摘要、既有理解與默認限制、被釋放資源盤點表、三大重組方向比較表、主推概念與端到端體驗流程、營運與收費模式、數位與 AI 治理、ESG 永續設計、低成本試辦原型、KPI 指標定義表、風險邊界與 [FACT]/[ASSUMPTION] 檢核表」。\n` +
+        `3. 所有市場數據、售價、預算與成效推估必須清楚標記 [FACT] 或 [ASSUMPTION]（或註明為創作假設），展現專業誠信。\n` +
+        `4. 直接輸出企劃書正文，不要加上「好的，這是我為您撰寫的...」等聊天開場白或結尾寒暄。\n\n` +
+        `【Skill 完整規格】\n${skill.rawMd}`;
+
+      const visualContextSummary = aiGeneratedImages.length > 0
+        ? aiGeneratedImages.map((img, i) => `${i + 1}. 【${img.role || '視覺'}｜${img.title || ''}】圖說：${img.caption}`).join('\n')
+        : '（尚未先生成圖片，請於 08 章節主動設計 1 張外觀概念圖與 3 張室內分區圖之繁體中文圖說）';
+
+      const userContent = `【工作坊啟動參數】\n${workshopPrompt}\n\n` +
+        `【已生成之空間視覺與繁體中文圖說】\n${visualContextSummary}\n\n` +
+        `【目前共創對話歷程】\n${chatContext || '（尚未進行多輪對話，請直接依上述工作坊參數與 Skill 規格，提出最具原創性與商業落地性的完整定稿企劃書）'}\n\n` +
+        `【現有草稿板內容（如有）】\n${aiCanvasContent || '（無）'}\n\n` +
+        `請現在輸出完整、詳盡、可直接匯出為正式 Word / PDF / PPT 的顧問級企劃書全文：`;
+
+      try {
+        const res = await callGeminiTextApi({
+          systemInstruction: { parts: [{ text: synthesisInstruction }] },
+          contents: [{ role: 'user', parts: [{ text: userContent }] }]
+        });
+
+        if (!res.ok) {
+          showToast(`彙整失敗：${res.error}`);
+        } else {
+          const fullText = res.result.candidates[0].content.parts[0].text.trim();
+          syncCanvasText(fullText);
+          setProposalViewMode('preview');
+          showToast(`已完成顧問級完整企劃書（由 ${res.modelUsed} 撰寫），可直接匯出 Word / PDF / PPT！`);
+        }
+      } catch (err) {
+        showToast(`連線失敗：${err.message}`);
+      } finally {
+        aiIsLoading = false;
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    // ==================== 13. AI IMAGE GENERATION (M01 v1.5: 1 Exterior + 3 Interior Zones) ====================
+    async function generateAiVisual() {
+      if (aiIsLoading) return showToast('AI 正在處理中，請稍候...');
+      const apiKey = userGeminiApiKey.trim();
+      if (!apiKey) {
+        showToast('請先填入您的 Google AI Studio API Key 即可生成視覺概念圖');
+        openApiKeyModal();
+        return;
+      }
+
+      const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+      const recentContext = aiChatHistory.slice(-4).map(m => m.parts?.[0]?.text || '').join('\n').slice(0, 1500);
+      const canvasSnippet = aiCanvasContent.slice(0, 1200);
+      const conceptContext = canvasSnippet || recentContext || (skill.code === 'M01' ? labInputs.m01_interest : labInputs.m10_object) || skill.title;
+      const gallery = document.getElementById('ai-visual-gallery');
+
+      aiIsLoading = true;
+
+      const setGalleryProgress = (msg) => {
+        let card = document.getElementById('ai-img-loading-card');
+        if (!card) {
+          card = document.createElement('div');
+          card.id = 'ai-img-loading-card';
+          card.className = 'p-4 rounded-xl border border-[#EFE0B8] bg-[#FBF5E6] text-center text-xs font-bold text-[#8A6116] animate-pulse';
+          gallery.prepend(card);
+        }
+        card.textContent = msg;
+      };
+
+      const callImageModel = async (promptText) => {
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent`;
+        const response = await fetchWithBackoff(apiUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey
+          },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: promptText }] }],
+            generationConfig: {
+              responseModalities: ['IMAGE'],
+              imageConfig: { aspectRatio: '16:9' }
+            }
+          })
+        });
+        const result = await response.json().catch(() => ({}));
+        const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+        if (!response.ok || !part) {
+          return { ok: false, status: response.status, error: result?.error?.message || '生圖失敗' };
+        }
+        return {
+          ok: true,
+          url: `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`
+        };
+      };
+
+      try {
+        if (skill.code === 'M01') {
+          const st = storefronts.find(p => p.id === labInputs.m01_storefrontId) || storefronts[0];
+          showToast('正在依企劃脈絡規劃「1 外觀＋3 室內分區」腳本與繁體中文圖說...');
+          setGalleryProgress('🧭 步驟 1/5：正在規劃 1 張外觀概念圖＋3 張室內分區圖與繁體中文圖說...');
+
+          let shotPlan = [
+            {
+              role: '外觀概念圖',
+              title: `${st.name}｜門面外觀改造概念圖`,
+              caption: `保留「${st.name}」原有台灣街景建築透視與結構，重新設計品牌招牌、暖色立面洗牆燈光與通透櫥窗陳列，展現未來商店的在地故事感與邀請氛圍（概念設計示意）。`,
+              englishPrompt: `Photorealistic architectural exterior renovation rendering of a Taiwanese storefront based on "${st.name}" (${st.desc}). Preserve authentic Taiwanese street perspective, facade structure, and proportions while transforming signage, warm golden-hour lighting, timber/terrazzo facade accents, and inviting window displays. Store concept: ${conceptContext}. No messy text overlays, architectural photography.`
+            },
+            {
+              role: '室內分區 01',
+              title: '入口迎賓與主題策展展示區',
+              caption: `踏入店內的第一視覺焦點，結合溫潤木質展示檯面、品牌故事牆與柔和重點軌道燈，讓顧客在 30 秒內理解商店核心價值並自由探索精選主打商品。`,
+              englishPrompt: `Photorealistic interior architectural photography of Zone 1 (Entrance Welcome & Flagship Curated Display Area) inside a modern Taiwanese concept store renovated from "${st.name}". Warm wood and matte stone display counters, subtle gallery spotlighting, lush indoor greenery, cohesive brand atmosphere for concept: ${conceptContext}. Wide angle interior shot, no text overlays.`
+            },
+            {
+              role: '室內分區 02',
+              title: '核心互動體驗與客製服務吧台區',
+              caption: `串聯主要服務流程的互動核心區，配置開放式體驗中島、觸感材質樣品與親切的一對一交流吧台，創造高記憶點的五感體驗與顧客共創時刻。`,
+              englishPrompt: `Photorealistic interior architectural photography of Zone 2 (Core Interactive Experience & Custom Service Counter Area) inside the same Taiwanese concept store. Open interactive island bar, warm ambient pendant lamps, tactile craft materials, inviting customer experience stations matching concept: ${conceptContext}. Warm natural and accent lighting, no text overlays.`
+            },
+            {
+              role: '室內分區 03',
+              title: '沉浸休憩與社群交流亮點區',
+              caption: `店內深處的慢節奏停留場域，以自然採光、軟質植栽與彈性座位打造深度交流與工作坊空間，延長顧客停留時間並強化社群分享記憶點。`,
+              englishPrompt: `Photorealistic interior architectural photography of Zone 3 (Immersive Lounge & Community Gathering Corner) inside the same Taiwanese concept store. Cozy seating alcoves, soft diffused daylight, warm timber ceiling accents, curated bookshelf or craft wall matching concept: ${conceptContext}. Calm editorial atmosphere, no text overlays.`
+            }
+          ];
+
+          const planRes = await callGeminiTextApi({
+            contents: [{
+              role: 'user',
+              parts: [{
+                text: `請依據以下未來商店企劃脈絡與台灣店面基地「${st.name}（${st.desc}）」，規劃剛好 4 張空間視覺圖：\n` +
+                  `第 1 張：外觀概念圖（保留原台灣店面建築透視）\n` +
+                  `第 2 張：室內分區 01（如入口迎賓與展示區）\n` +
+                  `第 3 張：室內分區 02（如核心互動體驗與服務區）\n` +
+                  `第 4 張：室內分區 03（如休憩交流或品牌特色亮點區）\n\n` +
+                  `請只回傳純 JSON 陣列（不要加 markdown 圍欄或額外文字），格式如下：\n` +
+                  `[{"role":"外觀概念圖","title":"繁體中文標題","caption":"45-75字具體繁體中文圖說（說明材質、燈光、動線與顧客體驗）","englishPrompt":"Detailed photorealistic architectural/interior prompt in English, consistent design language across all 4 shots, no text overlays"}]\n\n` +
+                  `【目前商店企劃脈絡】\n${conceptContext}`
+              }]
+            }]
+          });
+
+          if (planRes.ok) {
+            const planText = planRes.result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            const jsonMatch = planText.match(/\[[\s\S]*\]/);
+            if (jsonMatch) {
+              try {
+                const parsed = JSON.parse(jsonMatch[0]);
+                if (Array.isArray(parsed) && parsed.length === 4 && parsed.every(p => p.title && p.caption && p.englishPrompt)) {
+                  shotPlan = parsed.map((p, idx) => ({
+                    role: idx === 0 ? '外觀概念圖' : `室內分區 0${idx}`,
+                    title: String(p.title).trim(),
+                    caption: String(p.caption).trim(),
+                    englishPrompt: String(p.englishPrompt).trim()
+                  }));
+                }
+              } catch (e) { console.warn('4 圖腳本 JSON 解析略過:', e); }
+            }
+          }
+
+          const newBatch = [];
+          for (let i = 0; i < shotPlan.length; i++) {
+            const shot = shotPlan[i];
+            setGalleryProgress(`🎨 步驟 ${i + 2}/5：正在繪製【${shot.role}】${shot.title}...`);
+            const imgRes = await callImageModel(shot.englishPrompt);
+            if (!imgRes.ok) {
+              showToast(`第 ${i + 1} 張（${shot.role}）生圖未成功：${imgRes.error}`);
+              if (imgRes.status === 400 || imgRes.status === 401 || imgRes.status === 403) {
+                openApiKeyModal();
+                break;
+              }
+            } else {
+              newBatch.push({ role: shot.role, title: shot.title, caption: shot.caption, url: imgRes.url });
+              aiGeneratedImages = [...newBatch];
+              renderAiVisualGallery();
+              renderProposalPreview();
+              if (i < shotPlan.length - 1) {
+                setGalleryProgress(`🎨 已完成 ${i + 1}/4 張，接著繪製【${shotPlan[i + 1].role}】...`);
+              }
+            }
+          }
+
+          if (newBatch.length > 0) {
+            showToast(`完成！已生成 ${newBatch.length} 張空間視覺圖（1 外觀＋${Math.max(0, newBatch.length - 1)} 室內分區）與繁體中文圖說`);
+          }
+        } else {
+          showToast('正在呼叫 gemini-3.1-flash-image 生成概念主視覺...');
+          setGalleryProgress('🎨 正在繪製 AI 概念主視覺與繁體中文圖說，請稍候約 10–15 秒...');
+          const visualPrompt = `High-resolution conceptual design illustration showing a reimagined everyday object/service in real-life usage context. Concept context: ${conceptContext}. Modern editorial product & service design visualization, clear human interaction, warm natural lighting, clean minimal aesthetics, no text overlays.`;
+          const imgRes = await callImageModel(visualPrompt);
+          if (!imgRes.ok) {
+            showToast('生圖未成功，請確認已設定具生圖權限的 API Key');
+            if (imgRes.status === 400 || imgRes.status === 401 || imgRes.status === 403) openApiKeyModal();
+          } else {
+            aiGeneratedImages.unshift({
+              role: '概念主視覺',
+              title: `${skill.code} ${skill.title} 概念情境圖`,
+              caption: `呈現「${labInputs.m10_object || skill.title}」打破既有假設並重新組裝閒置資源後的真實使用情境與互動價值（概念設計提案示意）。`,
+              url: imgRes.url
+            });
+            renderProposalPreview();
+            showToast('AI 概念主視覺與繁體中文圖說生成完成！');
+          }
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('生圖連線發生錯誤，請稍後再試');
+      } finally {
+        aiIsLoading = false;
+        renderAiVisualGallery();
+        renderProposalPreview();
+      }
+    }
+
+    function updateImageCaption(idx, newCaption) {
+      if (!aiGeneratedImages[idx]) return;
+      aiGeneratedImages[idx].caption = newCaption;
+      renderProposalPreview();
+    }
+
+    function renderAiVisualGallery() {
+      const gallery = document.getElementById('ai-visual-gallery');
+      if (!gallery) return;
+      const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+      if (aiGeneratedImages.length === 0) {
+        gallery.innerHTML = `
+          <div class="p-6 rounded-xl border border-dashed border-[#D6D0C4] bg-[#F7F5F0] text-center text-xs text-[#64748B]">
+            ${skill.code === 'M01'
+              ? '尚未生成空間視覺圖。討論出構想後，點擊「生成 1 外觀＋3 室內分區圖」即可由 <code class="font-mono-code">gemini-3.1-flash-image</code> 繪製 1 張門面外觀＋3 張室內分區圖（每張附可編輯繁體中文圖說）！'
+              : '尚未生成概念圖。討論出初步構想後，點擊「生成 AI 視覺概念圖」即可由 <code class="font-mono-code">gemini-3.1-flash-image</code> 即時繪製概念主視覺！'}
+          </div>
+        `;
+        return;
+      }
+      gallery.innerHTML = aiGeneratedImages.map((img, i) => `
+        <div class="rounded-xl border border-[#E5E1D8] overflow-hidden bg-white shadow-sm">
+          <div class="relative">
+            <img src="${img.url}" alt="${escapeHtml(img.title || img.caption)}" class="w-full aspect-video object-cover">
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-bold shadow ${i === 0 ? 'bg-[#0B1120]/90 text-[#E5C068]' : 'bg-[#C89B3C]/95 text-[#0B1120]'}">
+              ${escapeHtml(img.role || `視覺 ${i + 1}`)}
+            </span>
+          </div>
+          <div class="p-3 bg-[#F7F5F0] space-y-2">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="font-bold text-[#0B1120] truncate">${escapeHtml(img.title || img.role || `概念圖 ${i + 1}`)}</span>
+              <a href="${img.url}" download="${skill.code}_${i === 0 ? 'exterior' : 'interior_' + i}.png" class="font-bold text-[#B48327] hover:underline shrink-0">下載 PNG</a>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-[#64748B] mb-1">繁體中文圖說（可直接微調，同步寫入 Word / PDF / PPT）：</label>
+              <textarea rows="2" oninput="updateImageCaption(${i}, this.value)" class="tony-input w-full px-2.5 py-1.5 text-[11px] leading-relaxed bg-white resize-y">${escapeHtml(img.caption || '')}</textarea>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== 14. EXPORTS: WORD (.docx), PDF (.pdf), PPT (.pptx) ====================
+    function makeDocxRichRuns(text, baseSize = 20, baseColor = '334155') {
+      const { TextRun } = window.docx;
+      const runs = [];
+      const regex = /(\*\*[^*]+\*\*|\[FACT\]|\[ASSUMPTION\])/g;
+      let lastIdx = 0;
+      let m;
+      while ((m = regex.exec(text)) !== null) {
+        if (m.index > lastIdx) {
+          runs.push(new TextRun({ text: text.slice(lastIdx, m.index), size: baseSize, color: baseColor, font: 'Microsoft JhengHei' }));
+        }
+        const tok = m[0];
+        if (tok === '[FACT]') {
+          runs.push(new TextRun({ text: '[FACT]', bold: true, size: baseSize - 2, color: '047857', font: 'Consolas' }));
+        } else if (tok === '[ASSUMPTION]') {
+          runs.push(new TextRun({ text: '[ASSUMPTION]', bold: true, size: baseSize - 2, color: 'B45309', font: 'Consolas' }));
+        } else {
+          runs.push(new TextRun({ text: tok.slice(2, -2), bold: true, size: baseSize, color: '0B1120', font: 'Microsoft JhengHei' }));
+        }
+        lastIdx = regex.lastIndex;
+      }
+      if (lastIdx < text.length) {
+        runs.push(new TextRun({ text: text.slice(lastIdx), size: baseSize, color: baseColor, font: 'Microsoft JhengHei' }));
+      }
+      return runs.length ? runs : [new TextRun({ text: text || ' ', size: baseSize, color: baseColor, font: 'Microsoft JhengHei' })];
+    }
+
+    async function exportProposalWord() {
+      if (!aiCanvasContent.trim()) return showToast('請先產生或輸入企劃書內容再匯出 Word');
+      if (!window.docx) return showToast('Word 引擎載入中，請稍候再試');
+
+      try {
+        showToast('正在產生顧問級 Word (.docx) 企劃書...');
+        const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, ImageRun, Table, TableRow, TableCell, WidthType, BorderStyle, ShadingType, Header, Footer, PageNumber } = window.docx;
+
+        const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+        const today = new Date().toISOString().slice(0, 10);
+        const blocks = parseMarkdownBlocks(aiCanvasContent);
+        const h1Block = blocks.find(b => b.type === 'h1');
+        const mainTitle = h1Block ? stripInlineMd(h1Block.text) : `${skill.code} ${skill.title} 完整提案企劃書`;
+        const bodyBlocks = blocks.filter((b, idx) => !(idx === 0 && b.type === 'h1'));
+        const latestImg = aiGeneratedImages[0];
+
+        const children = [
+          // Cover Header
+          new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { before: 400, after: 120 },
+            children: [new TextRun({ text: 'TONY STUDIO｜AI 設計創新顧問企劃書', bold: true, color: 'B48327', size: 22, font: 'Microsoft JhengHei' })]
+          }),
+          new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { after: 180 },
+            children: [new TextRun({ text: mainTitle, bold: true, color: '0B1120', size: 42, font: 'Microsoft JhengHei' })]
+          }),
+          new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { after: 280 },
+            children: [new TextRun({ text: `模組：${skill.code} v${skill.version} ｜ 模型：${activeAiModel} ｜ 產出日期：${today}`, color: '64748B', size: 18, font: 'Microsoft JhengHei' })]
+          })
+        ];
+
+        // Cover Image (Exterior)
+        if (latestImg && latestImg.url.startsWith('data:image/')) {
+          try {
+            const imgBytes = dataUrlToUint8Array(latestImg.url);
+            const isJpg = latestImg.url.startsWith('data:image/jpeg') || latestImg.url.startsWith('data:image/jpg');
+            children.push(
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                spacing: { before: 120, after: 80 },
+                children: [new ImageRun({ data: imgBytes, type: isJpg ? 'jpg' : 'png', transformation: { width: 540, height: 304 } })]
+              }),
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                spacing: { after: 60 },
+                children: [new TextRun({ text: `【${latestImg.role || '外觀概念圖'}】${latestImg.title || ''}`, bold: true, color: '0B1120', size: 20, font: 'Microsoft JhengHei' })]
+              }),
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                spacing: { after: 200 },
+                children: [new TextRun({ text: `圖說：${latestImg.caption}`, italics: true, color: '475569', size: 18, font: 'Microsoft JhengHei' })]
+              })
+            );
+          } catch (e) { console.warn('Word cover image skipped:', e); }
+        }
+
+        // Additional Interior Zone Visuals Gallery
+        if (aiGeneratedImages.length > 1) {
+          children.push(
+            new Paragraph({
+              heading: HeadingLevel.HEADING_1,
+              pageBreakBefore: true,
+              spacing: { before: 120, after: 160 },
+              border: { left: { style: BorderStyle.SINGLE, size: 18, color: 'C89B3C' }, bottom: { style: BorderStyle.SINGLE, size: 6, color: 'E5E1D8' } },
+              indent: { left: 100 },
+              children: [new TextRun({ text: ' AI 室內分區空間視覺圖集與繁體中文圖說', bold: true, color: '0B1120', size: 30, font: 'Microsoft JhengHei' })]
+            })
+          );
+
+          aiGeneratedImages.slice(1).forEach(subImg => {
+            if (!subImg.url.startsWith('data:image/')) return;
+            try {
+              const subBytes = dataUrlToUint8Array(subImg.url);
+              const isJpg = subImg.url.startsWith('data:image/jpeg') || subImg.url.startsWith('data:image/jpg');
+              children.push(
+                new Paragraph({
+                  spacing: { before: 160, after: 80 },
+                  children: [new TextRun({ text: `■ ${subImg.role || '室內分區'}｜${subImg.title || ''}`, bold: true, color: 'B48327', size: 22, font: 'Microsoft JhengHei' })]
+                }),
+                new Paragraph({
+                  alignment: AlignmentType.CENTER,
+                  spacing: { after: 80 },
+                  children: [new ImageRun({ data: subBytes, type: isJpg ? 'jpg' : 'png', transformation: { width: 520, height: 292 } })]
+                }),
+                new Paragraph({
+                  spacing: { after: 200, line: 300 },
+                  shading: { fill: 'F7F5F0', type: ShadingType.CLEAR, color: 'auto' },
+                  border: { left: { style: BorderStyle.SINGLE, size: 12, color: 'C89B3C' } },
+                  indent: { left: 140 },
+                  children: [new TextRun({ text: `  圖說：${subImg.caption}`, color: '334155', size: 19, font: 'Microsoft JhengHei' })]
+                })
+              );
+            } catch (e) { console.warn('Word interior image skipped:', e); }
+          });
+        }
+
+        // Body Blocks (start on new page after cover/gallery)
+        let firstBody = true;
+        bodyBlocks.forEach(b => {
+          const breakPage = firstBody;
+          firstBody = false;
+
+          if (b.type === 'h1' || b.type === 'h2') {
+            children.push(new Paragraph({
+              heading: HeadingLevel.HEADING_1,
+              pageBreakBefore: breakPage,
+              spacing: { before: 240, after: 120 },
+              border: { left: { style: BorderStyle.SINGLE, size: 18, color: 'C89B3C' }, bottom: { style: BorderStyle.SINGLE, size: 6, color: 'E5E1D8' } },
+              indent: { left: 100 },
+              children: [new TextRun({ text: ' ' + stripInlineMd(b.text), bold: true, color: '0B1120', size: 28, font: 'Microsoft JhengHei' })]
+            }));
+          } else if (b.type === 'h3') {
+            children.push(new Paragraph({
+              heading: HeadingLevel.HEADING_2,
+              pageBreakBefore: breakPage,
+              spacing: { before: 180, after: 80 },
+              children: [new TextRun({ text: stripInlineMd(b.text), bold: true, color: '1E293B', size: 23, font: 'Microsoft JhengHei' })]
+            }));
+          } else if (b.type === 'quote') {
+            children.push(new Paragraph({
+              pageBreakBefore: breakPage,
+              spacing: { before: 100, after: 120, line: 300 },
+              shading: { fill: 'FBF5E6', type: ShadingType.CLEAR, color: 'auto' },
+              border: { left: { style: BorderStyle.SINGLE, size: 14, color: 'C89B3C' } },
+              indent: { left: 160 },
+              children: makeDocxRichRuns(b.text, 20, '6B4C11')
+            }));
+          } else if (b.type === 'list') {
+            b.items.forEach((it, idx) => {
+              children.push(new Paragraph({
+                pageBreakBefore: breakPage && idx === 0,
+                spacing: { after: 70, line: 290 },
+                indent: { left: 320, hanging: 160 },
+                children: [
+                  new TextRun({ text: '▪ ', bold: true, color: 'C89B3C', size: 20, font: 'Microsoft JhengHei' }),
+                  ...makeDocxRichRuns(it, 20, '334155')
+                ]
+              }));
+            });
+          } else if (b.type === 'table') {
+            const colWidth = Math.floor(9000 / Math.max(1, b.headers.length));
+            const tRows = [
+              new TableRow({
+                tableHeader: true,
+                children: b.headers.map(h => new TableCell({
+                  width: { size: colWidth, type: WidthType.DXA },
+                  shading: { fill: '0B1120', type: ShadingType.CLEAR, color: 'auto' },
+                  margins: { top: 80, bottom: 80, left: 100, right: 100 },
+                  children: [new Paragraph({ children: [new TextRun({ text: stripInlineMd(h), bold: true, color: 'E5C068', size: 18, font: 'Microsoft JhengHei' })] })]
+                }))
+              }),
+              ...b.rows.map((row, rIdx) => new TableRow({
+                children: row.map(c => new TableCell({
+                  width: { size: colWidth, type: WidthType.DXA },
+                  shading: { fill: rIdx % 2 === 1 ? 'F7F5F0' : 'FFFFFF', type: ShadingType.CLEAR, color: 'auto' },
+                  margins: { top: 70, bottom: 70, left: 100, right: 100 },
+                  children: [new Paragraph({ children: makeDocxRichRuns(c, 18, '1E293B') })]
+                }))
+              }))
+            ];
+            children.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: tRows }));
+            children.push(new Paragraph({ spacing: { after: 120 } }));
+          } else {
+            children.push(new Paragraph({
+              pageBreakBefore: breakPage,
+              spacing: { after: 120, line: 300 },
+              children: makeDocxRichRuns(b.text, 20, '334155')
+            }));
+          }
+        });
+
+        const docObj = new Document({
+          sections: [{
+            headers: {
+              default: new Header({
+                children: [new Paragraph({
+                  alignment: AlignmentType.RIGHT,
+                  children: [new TextRun({ text: `TONY STUDIO｜${mainTitle}`, color: '94A3B8', size: 16, font: 'Microsoft JhengHei' })]
+                })]
+              })
+            },
+            footers: {
+              default: new Footer({
+                children: [new Paragraph({
+                  alignment: AlignmentType.CENTER,
+                  children: [
+                    new TextRun({ text: '第 ', color: '94A3B8', size: 16, font: 'Microsoft JhengHei' }),
+                    new TextRun({ children: [PageNumber.CURRENT], color: '94A3B8', size: 16 }),
+                    new TextRun({ text: ' 頁', color: '94A3B8', size: 16, font: 'Microsoft JhengHei' })
+                  ]
+                })]
+              })
+            },
+            children
+          }]
+        });
+
+        const blob = await Packer.toBlob(docObj);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${skill.code}_${mainTitle.slice(0, 24).replace(/[\\/:*?"<>|]/g, '')}_企劃書.docx`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('已匯出正式 Word (.docx) 企劃書！');
+      } catch (err) {
+        console.error(err);
+        showToast(`Word 匯出錯誤：${err.message}`);
+      }
+    }
+
+    async function exportProposalPdf() {
+      if (!aiCanvasContent.trim()) return showToast('請先產生或輸入企劃書內容再匯出 PDF');
+      if (!window.html2pdf) return showToast('PDF 引擎載入中，請稍候再試');
+
+      try {
+        showToast('正在排版並匯出 A4 PDF 企劃書...');
+        const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+        const today = new Date().toISOString().slice(0, 10);
+        const blocks = parseMarkdownBlocks(aiCanvasContent);
+        const h1Block = blocks.find(b => b.type === 'h1');
+        const mainTitle = h1Block ? stripInlineMd(h1Block.text) : `${skill.code} ${skill.title} 完整提案企劃書`;
+        const bodyBlocks = blocks.filter((b, idx) => !(idx === 0 && b.type === 'h1'));
+
+        const bodyHtml = bodyBlocks.map(block => {
+          if (block.type === 'h1' || block.type === 'h2') {
+            return `<h2 style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:900;color:#0B1120;border-left:4px solid #C89B3C;border-bottom:1px solid #E5E1D8;padding:2px 0 4px 10px;margin:20px 0 10px;page-break-after:avoid;">${inlineMd(block.text)}</h2>`;
+          }
+          if (block.type === 'h3') {
+            return `<h3 style="font-size:13.5px;font-weight:700;color:#1E293B;margin:14px 0 6px;page-break-after:avoid;">${inlineMd(block.text)}</h3>`;
+          }
+          if (block.type === 'quote') {
+            return `<blockquote style="border-left:3px solid #C89B3C;background:#FBF5E6;padding:8px 12px;border-radius:0 6px 6px 0;color:#6B4C11;font-style:italic;margin:10px 0;">${inlineMd(block.text)}</blockquote>`;
+          }
+          if (block.type === 'list') {
+            return `<ul style="margin:6px 0 10px;padding-left:20px;">${block.items.map(it => `<li style="margin:4px 0;color:#334155;font-size:12px;line-height:1.65;">${inlineMd(it)}</li>`).join('')}</ul>`;
+          }
+          if (block.type === 'table') {
+            const headHtml = block.headers.map(h => `<th style="padding:6px 8px;text-align:left;font-weight:700;background:#0B1120;color:#E5C068;border:1px solid #334155;font-size:11px;">${inlineMd(h)}</th>`).join('');
+            const rowsHtml = block.rows.map((row, rIdx) => `
+              <tr style="background:${rIdx % 2 === 1 ? '#F7F5F0' : '#FFFFFF'};page-break-inside:avoid;">
+                ${row.map(c => `<td style="padding:6px 8px;border:1px solid #DFD9CC;color:#1E293B;font-size:11px;vertical-align:top;line-height:1.5;">${inlineMd(c)}</td>`).join('')}
+              </tr>
+            `).join('');
+            return `<table style="width:100%;border-collapse:collapse;margin:10px 0 14px;"><thead><tr>${headHtml}</tr></thead><tbody>${rowsHtml}</tbody></table>`;
+          }
+          return `<p style="margin:6px 0 10px;color:#334155;font-size:12px;line-height:1.75;text-align:justify;">${inlineMd(block.text)}</p>`;
+        }).join('');
+
+        const pdfVisualsHtml = aiGeneratedImages.length > 0 ? `
+          <div style="margin-bottom:22px;">
+            ${aiGeneratedImages.map((img, idx) => `
+              <div style="margin-bottom:16px;page-break-inside:avoid;border:1px solid #E5E1D8;border-radius:10px;overflow:hidden;background:#FCFBF8;">
+                <img src="${img.url}" style="width:100%;max-height:${idx === 0 ? '320px' : '270px'};object-fit:cover;display:block;" />
+                <div style="padding:10px 14px;background:#F7F5F0;border-top:1px solid #E5E1D8;">
+                  <div style="font-size:12px;font-weight:900;color:#0B1120;margin-bottom:4px;">
+                    <span style="display:inline-block;padding:2px 7px;border-radius:4px;background:${idx === 0 ? '#0B1120' : '#C89B3C'};color:${idx === 0 ? '#E5C068' : '#0B1120'};font-size:10px;margin-right:6px;">${escapeHtml(img.role || `視覺 ${idx + 1}`)}</span>
+                    ${escapeHtml(img.title || '')}
+                  </div>
+                  <div style="font-size:11px;color:#475569;line-height:1.55;">圖說：${escapeHtml(img.caption)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : '';
+
+        const container = document.createElement('div');
+        container.style.cssText = "width:740px;padding:12px;font-family:'Noto Sans TC',sans-serif;color:#111827;background:#FFFFFF;";
+        container.innerHTML = `
+          <div style="background:#0B1120;color:#FFFFFF;padding:24px 28px;border-radius:12px;border-bottom:4px solid #C89B3C;margin-bottom:22px;">
+            <div style="font-size:11px;color:#E5C068;font-weight:700;letter-spacing:1px;margin-bottom:6px;">TONY STUDIO｜AI 設計創新顧問企劃書</div>
+            <div style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:900;line-height:1.3;">${escapeHtml(mainTitle)}</div>
+            <div style="font-size:11px;color:#CBD5E1;margin-top:8px;">模組：${escapeHtml(skill.code)} v${escapeHtml(skill.version)} ｜ 引擎：${escapeHtml(activeAiModel)} ｜ 產出日期：${today}</div>
+          </div>
+          ${pdfVisualsHtml}
+          ${bodyHtml}
+          <div style="margin-top:26px;padding-top:12px;border-top:1px solid #E5E1D8;font-size:10px;color:#64748B;text-align:center;">
+            © TONY STUDIO 設計創新 Skill 互動課程平台｜本文件由 ${escapeHtml(activeAiModel)} 協助共創產出
+          </div>
+        `;
+
+        await window.html2pdf().set({
+          margin: [10, 10, 12, 10],
+          filename: `${skill.code}_${mainTitle.slice(0, 24).replace(/[\\/:*?"<>|]/g, '')}_企劃書.pdf`,
+          image: { type: 'jpeg', quality: 0.95 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).from(container).save();
+
+        showToast('已匯出正式 PDF 企劃書！');
+      } catch (err) {
+        console.error(err);
+        showToast(`PDF 匯出錯誤：${err.message}`);
+      }
+    }
+
+    async function exportPresentationPptx() {
+      if (!aiCanvasContent.trim()) return showToast('請先產生或輸入企劃書內容再匯出簡報');
+      if (!window.PptxGenJS) return showToast('PPT 引擎載入中，請稍候再試');
+
+      try {
+        showToast('正在將整份企劃書轉換為 16:9 顧問級簡報 (.pptx)...');
+        const pptx = new window.PptxGenJS();
+        pptx.layout = 'LAYOUT_16x9';
+
+        const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+        const today = new Date().toISOString().slice(0, 10);
+        const blocks = parseMarkdownBlocks(aiCanvasContent);
+        const h1Block = blocks.find(b => b.type === 'h1');
+        const mainTitle = h1Block ? stripInlineMd(h1Block.text) : `${skill.code} ${skill.title} 提案簡報`;
+        const bodyBlocks = blocks.filter((b, idx) => !(idx === 0 && b.type === 'h1'));
+
+        // Helper: Rich text runs for PptxGenJS
+        const toPptRuns = (text, fontSize = 11.5, color = '1E293B') => {
+          const runs = [];
+          const regex = /(\*\*[^*]+\*\*|\[FACT\]|\[ASSUMPTION\])/g;
+          let last = 0, m;
+          while ((m = regex.exec(text)) !== null) {
+            if (m.index > last) runs.push({ text: text.slice(last, m.index), options: { fontSize, color, fontFace: 'Microsoft JhengHei' } });
+            const tok = m[0];
+            if (tok === '[FACT]') runs.push({ text: '[FACT]', options: { fontSize: fontSize - 1, color: '047857', bold: true, fontFace: 'Consolas' } });
+            else if (tok === '[ASSUMPTION]') runs.push({ text: '[ASSUMPTION]', options: { fontSize: fontSize - 1, color: 'B45309', bold: true, fontFace: 'Consolas' } });
+            else runs.push({ text: tok.slice(2, -2), options: { fontSize, color: '0B1120', bold: true, fontFace: 'Microsoft JhengHei' } });
+            last = regex.lastIndex;
+          }
+          if (last < text.length) runs.push({ text: text.slice(last), options: { fontSize, color, fontFace: 'Microsoft JhengHei' } });
+          return runs.length ? runs : [{ text: text || ' ', options: { fontSize, color, fontFace: 'Microsoft JhengHei' } }];
+        };
+
+        const estimateLines = (text, charsPerLine = 46) => {
+          let w = 0;
+          for (const ch of String(text || '')) w += /[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(ch) ? 1.85 : 1;
+          return Math.max(1, Math.ceil(w / (charsPerLine * 1.5)));
+        };
+
+        const contentSlides = [];
+        const createContentSlide = (titleText, badgeText = skill.code) => {
+          const s = pptx.addSlide();
+          s.background = { color: 'F7F5F0' };
+          s.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 10, h: 0.78, fill: { color: '0B1120' } });
+          s.addShape(pptx.ShapeType.rect, { x: 0, y: 0.78, w: 10, h: 0.05, fill: { color: 'C89B3C' } });
+          s.addText(badgeText, { x: 0.45, y: 0.2, w: 1.05, h: 0.36, fontSize: 10, bold: true, color: '0B1120', fill: { color: 'E5C068' }, align: 'center', valign: 'middle', fontFace: 'Microsoft JhengHei' });
+          s.addText(titleText, { x: 1.62, y: 0.14, w: 7.95, h: 0.5, fontSize: 16, bold: true, color: 'FFFFFF', valign: 'middle', fontFace: 'Microsoft JhengHei' });
+          contentSlides.push(s);
+          return s;
+        };
+
+        // 1. COVER SLIDE
+        const cover = pptx.addSlide();
+        cover.background = { color: '0B1120' };
+        cover.addShape(pptx.ShapeType.rect, { x: 0, y: 5.38, w: 10, h: 0.24, fill: { color: 'C89B3C' } });
+        cover.addText('TONY STUDIO｜AI 設計創新完整提案簡報', { x: 0.7, y: 1.15, w: 8.6, h: 0.4, fontSize: 13, bold: true, color: 'E5C068', fontFace: 'Microsoft JhengHei' });
+        cover.addText(mainTitle, { x: 0.7, y: 1.75, w: 8.6, h: 1.8, fontSize: 30, bold: true, color: 'FFFFFF', fontFace: 'Microsoft JhengHei', valign: 'top' });
+        cover.addText(`模組：${skill.code} v${skill.version}   ｜   AI 引擎：${activeAiModel}   ｜   日期：${today}`, { x: 0.7, y: 4.35, w: 8.6, h: 0.4, fontSize: 12, color: 'CBD5E1', fontFace: 'Microsoft JhengHei' });
+
+        // 2. AGENDA SLIDE
+        const sections = [];
+        let currSec = { title: '執行摘要與核心提案', blocks: [] };
+        bodyBlocks.forEach(b => {
+          if (b.type === 'h1' || b.type === 'h2') {
+            if (currSec.blocks.length > 0) sections.push(currSec);
+            currSec = { title: stripInlineMd(b.text), blocks: [] };
+          } else {
+            currSec.blocks.push(b);
+          }
+        });
+        if (currSec.blocks.length > 0) sections.push(currSec);
+
+        if (sections.length > 0) {
+          const agSlide = createContentSlide('企劃書架構總覽｜Agenda', '總覽');
+          const half = Math.ceil(sections.length / 2);
+          sections.forEach((sec, idx) => {
+            const col = idx < half ? 0 : 1;
+            const row = idx < half ? idx : idx - half;
+            const x = col === 0 ? 0.55 : 5.15;
+            const y = 1.05 + row * 0.56;
+            if (y < 4.9) {
+              agSlide.addShape(pptx.ShapeType.rect, { x, y, w: 4.3, h: 0.46, fill: { color: 'FFFFFF' }, line: { color: 'E5E1D8', pt: 1 } });
+              agSlide.addText(`${String(idx + 1).padStart(2, '0')}  ${sec.title}`, { x: x + 0.14, y, w: 4.05, h: 0.46, fontSize: 11, bold: true, color: '0B1120', valign: 'middle', fontFace: 'Microsoft JhengHei' });
+            }
+          });
+        }
+
+        // 3. VISUAL SLIDES (1 Exterior + 3 Interior Zones with Traditional Chinese Captions)
+        aiGeneratedImages.forEach((visImg, vIdx) => {
+          if (!visImg.url || !visImg.url.startsWith('data:image/')) return;
+          const badge = vIdx === 0 ? '外觀圖' : `分區 0${vIdx}`;
+          const slideHeading = `${visImg.role || '概念主視覺'}｜${visImg.title || 'AI 空間視覺提案'}`;
+          const imgSlide = createContentSlide(slideHeading, badge);
+          imgSlide.addImage({
+            data: visImg.url,
+            x: 0.72, y: 0.98, w: 8.56, h: 3.36,
+            sizing: { type: 'contain', w: 8.56, h: 3.36 }
+          });
+          imgSlide.addShape(pptx.ShapeType.rect, {
+            x: 0.56, y: 4.42, w: 8.88, h: 0.68,
+            fill: { color: 'FFFFFF' }, line: { color: 'EFE0B8', pt: 1 }
+          });
+          imgSlide.addShape(pptx.ShapeType.rect, { x: 0.56, y: 4.42, w: 0.08, h: 0.68, fill: { color: 'C89B3C' } });
+          imgSlide.addText(`【繁體中文圖說】${visImg.caption || ''}`, {
+            x: 0.74, y: 4.45, w: 8.58, h: 0.62,
+            fontSize: 10.5, color: '1E293B', valign: 'middle', fontFace: 'Microsoft JhengHei', lineSpacingMultiple: 1.2
+          });
+        });
+
+        // 4. ALL SECTION SLIDES (Zero-truncation dynamic pagination)
+        const MAX_Y = 5.05;
+        sections.forEach((sec, sIdx) => {
+          let pageNum = 1;
+          let slide = createContentSlide(sec.title, `CH ${String(sIdx + 1).padStart(2, '0')}`);
+          let cursorY = 1.02;
+
+          const nextSlide = () => {
+            pageNum++;
+            slide = createContentSlide(`${sec.title}（續 ${pageNum}）`, `CH ${String(sIdx + 1).padStart(2, '0')}`);
+            cursorY = 1.02;
+          };
+
+          sec.blocks.forEach(b => {
+            if (b.type === 'h3') {
+              if (cursorY + 0.44 > MAX_Y) nextSlide();
+              slide.addShape(pptx.ShapeType.rect, { x: 0.52, y: cursorY, w: 0.08, h: 0.28, fill: { color: 'C89B3C' } });
+              slide.addText(stripInlineMd(b.text), { x: 0.68, y: cursorY - 0.02, w: 8.8, h: 0.32, fontSize: 13, bold: true, color: '0B1120', fontFace: 'Microsoft JhengHei' });
+              cursorY += 0.38;
+            } else if (b.type === 'quote') {
+              const h = Math.min(1.6, estimateLines(b.text, 44) * 0.24 + 0.24);
+              if (cursorY + h > MAX_Y) nextSlide();
+              slide.addShape(pptx.ShapeType.rect, { x: 0.52, y: cursorY, w: 8.96, h, fill: { color: 'FBF5E6' }, line: { color: 'EFE0B8', pt: 1 } });
+              slide.addText(toPptRuns(b.text, 11, '6B4C11'), { x: 0.68, y: cursorY + 0.06, w: 8.65, h: h - 0.12, valign: 'middle', lineSpacingMultiple: 1.2 });
+              cursorY += h + 0.12;
+            } else if (b.type === 'list') {
+              b.items.forEach(it => {
+                const h = estimateLines(it, 44) * 0.23 + 0.08;
+                if (cursorY + h > MAX_Y) nextSlide();
+                slide.addText([{ text: '▪ ', options: { fontSize: 11.5, color: 'C89B3C', bold: true } }, ...toPptRuns(it, 11.5, '1E293B')], {
+                  x: 0.6, y: cursorY, w: 8.85, h, valign: 'top', lineSpacingMultiple: 1.18
+                });
+                cursorY += h + 0.05;
+              });
+            } else if (b.type === 'table') {
+              const colCount = Math.max(1, b.headers.length);
+              const colW = 8.96 / colCount;
+              const fontSize = colCount >= 6 ? 8.5 : colCount >= 4 ? 9.5 : 10.5;
+              const headerRow = b.headers.map(h => ({
+                text: stripInlineMd(h),
+                options: { bold: true, color: 'E5C068', fill: { color: '0B1120' }, fontSize, fontFace: 'Microsoft JhengHei', border: { pt: 0.5, color: '334155' } }
+              }));
+
+              let chunkRows = [];
+              let chunkHeight = 0.36;
+
+              const flushTable = () => {
+                if (chunkRows.length === 0) return;
+                if (cursorY + chunkHeight > MAX_Y && cursorY > 1.2) nextSlide();
+                slide.addTable([headerRow, ...chunkRows], {
+                  x: 0.52, y: cursorY, w: 8.96, colW: Array(colCount).fill(colW),
+                  valign: 'top', margin: 4
+                });
+                cursorY += chunkHeight + 0.16;
+                chunkRows = [];
+                chunkHeight = 0.36;
+              };
+
+              b.rows.forEach((row, rIdx) => {
+                const maxLines = Math.max(...row.map(c => estimateLines(c, Math.max(8, Math.floor(42 / colCount)))));
+                const rowH = maxLines * 0.2 + 0.14;
+                if (cursorY + chunkHeight + rowH > MAX_Y && chunkRows.length > 0) {
+                  flushTable();
+                  nextSlide();
+                }
+                chunkRows.push(row.map(c => ({
+                  text: stripInlineMd(c),
+                  options: { color: '1E293B', fill: { color: rIdx % 2 === 1 ? 'F7F5F0' : 'FFFFFF' }, fontSize, fontFace: 'Microsoft JhengHei', border: { pt: 0.5, color: 'DFD9CC' } }
+                })));
+                chunkHeight += rowH;
+              });
+              flushTable();
+            } else {
+              const h = estimateLines(b.text, 46) * 0.24 + 0.1;
+              if (cursorY + h > MAX_Y) nextSlide();
+              slide.addText(toPptRuns(b.text, 11.5, '334155'), { x: 0.52, y: cursorY, w: 8.96, h, valign: 'top', lineSpacingMultiple: 1.22 });
+              cursorY += h + 0.08;
+            }
+          });
+        });
+
+        // 5. CLOSING SLIDE
+        const endSlide = pptx.addSlide();
+        endSlide.background = { color: '0B1120' };
+        endSlide.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 10, h: 0.14, fill: { color: 'C89B3C' } });
+        endSlide.addText('THANK YOU｜感謝聆聽與指教', { x: 0.7, y: 2.0, w: 8.6, h: 0.7, fontSize: 28, bold: true, color: 'E5C068', align: 'center', fontFace: 'Microsoft JhengHei' });
+        endSlide.addText(`TONY STUDIO 設計創新 Skill 互動課程平台｜${skill.code} ${skill.title} v${skill.version}`, { x: 0.7, y: 2.9, w: 8.6, h: 0.4, fontSize: 13, color: 'CBD5E1', align: 'center', fontFace: 'Microsoft JhengHei' });
+
+        // Add Page Numbers to all content slides
+        const totalPages = contentSlides.length + 2;
+        contentSlides.forEach((s, i) => {
+          s.addText(`TONY STUDIO｜${mainTitle}`, { x: 0.52, y: 5.25, w: 6.5, h: 0.26, fontSize: 8.5, color: '94A3B8', fontFace: 'Microsoft JhengHei' });
+          s.addText(`${String(i + 2).padStart(2, '0')} / ${String(totalPages).padStart(2, '0')}`, { x: 8.2, y: 5.25, w: 1.3, h: 0.26, fontSize: 8.5, bold: true, color: '64748B', align: 'right', fontFace: 'Consolas' });
+        });
+
+        await pptx.writeFile({ fileName: `${skill.code}_${mainTitle.slice(0, 24).replace(/[\\/:*?"<>|]/g, '')}_簡報.pptx` });
+        showToast(`已匯出完整 ${totalPages} 頁顧問簡報 (.pptx)！`);
+      } catch (err) {
+        console.error(err);
+        showToast(`PPT 匯出錯誤：${err.message}`);
+      }
+    }
+
+    // ==================== 15. ADMIN CMS ====================
+    function renderAdmin() {
+      const listEl = document.getElementById('admin-skill-list');
+      if (listEl) {
+        listEl.innerHTML = skills.map(s => `
+          <button type="button" onclick="selectAdminSkill('${escapeHtml(s.code)}')" class="w-full text-left p-3 rounded-xl border transition ${
+            s.code === editingSkillCode ? 'bg-[#0B1120] text-white border-[#0B1120]' : 'bg-[#FCFBF8] text-[#0B1120] border-[#E5E1D8] hover:border-[#C89B3C]'
+          }">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="font-mono-code ${s.code === editingSkillCode ? 'text-[#E5C068]' : 'text-[#B48327]'}">${escapeHtml(s.code)} v${escapeHtml(s.version)}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded ${s.status === 'published' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}">${s.status === 'published' ? '已發布' : '草稿'}</span>
+            </div>
+            <div class="text-xs font-bold mt-1">${escapeHtml(s.title)}</div>
+          </button>
+        `).join('');
+      }
+
+      const logEl = document.getElementById('admin-changelog');
+      if (logEl) {
+        logEl.innerHTML = changelog.map(c => `
+          <div class="p-2.5 rounded-lg bg-[#F7F5F0] border border-[#E5E1D8]">
+            <div class="flex items-center justify-between font-mono-code text-[10px] text-[#64748B]">
+              <span class="font-bold text-[#0B1120]">${escapeHtml(c.code)} v${escapeHtml(c.version)}</span>
+              <span>${escapeHtml(c.time)}</span>
+            </div>
+            <div class="text-[#334155] mt-0.5">${escapeHtml(c.note)}</div>
+          </div>
+        `).join('');
+      }
+
+      loadAdminSkillForm();
+      renderAdminStorefronts();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function selectAdminSkill(code) {
+      editingSkillCode = code;
+      renderAdmin();
+    }
+
+    function loadAdminSkillForm() {
+      const s = skills.find(x => x.code === editingSkillCode) || skills[0];
+      if (!s) return;
+      document.getElementById('ed-code').value = s.code;
+      document.getElementById('ed-title').value = s.title || '';
+      document.getElementById('ed-version').value = s.version || '1.0';
+      document.getElementById('ed-stage').value = s.stage || '';
+      document.getElementById('ed-time').value = s.estimatedTime || '';
+      document.getElementById('ed-status').value = s.status || 'published';
+      document.getElementById('ed-subtitle').value = s.subtitle || '';
+      document.getElementById('ed-teacher').value = s.teacherNotes || '';
+      document.getElementById('ed-rawmd').value = s.rawMd || '';
+      document.getElementById('ed-zip-status').textContent = s.zipUrl
+        ? `已上傳官方套件：${s.zipName}（點擊前台按鈕即直接下載）`
+        : '尚未上傳官方 .zip（前台將自動即時打包）';
+    }
+
+    async function saveAdminSkill() {
+      const idx = skills.findIndex(x => x.code === editingSkillCode);
+      if (idx === -1) return;
+      const updated = {
+        ...skills[idx],
+        title: document.getElementById('ed-title').value.trim(),
+        version: document.getElementById('ed-version').value.trim(),
+        stage: document.getElementById('ed-stage').value.trim(),
+        estimatedTime: document.getElementById('ed-time').value.trim(),
+        status: document.getElementById('ed-status').value,
+        subtitle: document.getElementById('ed-subtitle').value.trim(),
+        teacherNotes: document.getElementById('ed-teacher').value.trim(),
+        rawMd: document.getElementById('ed-rawmd').value
+      };
+      skills[idx] = updated;
+      changelog.unshift({ time: new Date().toISOString().slice(0, 10), code: updated.code, version: updated.version, note: `更新 ${updated.title} 設定並同步雲端` });
+      await persistSkillToCloud(updated);
+      renderAll();
+      showToast(`已儲存並發布 ${updated.code} v${updated.version}！`);
+    }
+
+    function handleZipUpload(ev) {
+      const file = ev.target.files?.[0];
+      if (!file || !storage) return showToast('請確認 Firebase Storage 已連線');
+      const idx = skills.findIndex(x => x.code === editingSkillCode);
+      if (idx === -1) return;
+
+      const statusEl = document.getElementById('ed-zip-status');
+      const sRef = storageRef(storage, `skills/${editingSkillCode}/${file.name}`);
+      const task = uploadBytesResumable(sRef, file);
+
+      task.on('state_changed',
+        (snap) => {
+          const pct = Math.round((snap.bytesTransferred / snap.totalBytes) * 100);
+          if (statusEl) statusEl.textContent = `上傳中 ${pct}%：${file.name}...`;
+        },
+        (err) => {
+          console.error(err);
+          showToast('上傳失敗：請檢查 Firebase Storage 權限規則');
+          if (statusEl) statusEl.textContent = '上傳失敗（請點右上角查看雲端規則設定）';
+        },
+        async () => {
+          const url = await getDownloadURL(task.snapshot.ref);
+          skills[idx].zipUrl = url;
+          skills[idx].zipName = file.name;
+          await persistSkillToCloud(skills[idx]);
+          renderAll();
+          showToast(`官方技能包 ${file.name} 上傳成功！`);
+        }
+      );
+    }
+
+    function renderAdminStorefronts() {
+      const grid = document.getElementById('admin-storefront-grid');
+      if (!grid) return;
+      grid.innerHTML = storefronts.map(st => {
+        const imgSrc = st.imageUrl || storefrontFallbackSvg(st);
+        return `
+          <div class="rounded-xl border border-[#E5E1D8] overflow-hidden bg-[#FCFBF8] flex flex-col">
+            <div class="relative aspect-video bg-[#F1EFE9]">
+              <img src="${imgSrc}" alt="${escapeHtml(st.name)}" class="w-full h-full object-cover" />
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#0B1120]/90 text-[#E5C068] font-mono-code text-[10px] font-bold">${st.id}</span>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded text-[10px] font-bold ${st.imageUrl ? 'bg-emerald-600 text-white' : 'bg-slate-700/80 text-white'}">${st.imageUrl ? '已上傳實景圖' : '預設示意圖'}</span>
+            </div>
+            <div class="p-3 space-y-2 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold text-[#0B1120]">${escapeHtml(st.name)}</div>
+                <div class="font-mono-code text-[10px] text-[#64748B]">${escapeHtml(st.file)}</div>
+              </div>
+              <label class="w-full py-2 px-3 rounded-lg bg-[#0B1120] hover:bg-[#1E293B] text-white text-[11px] font-bold text-center cursor-pointer flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5 text-[#E5C068]"></i>
+                上傳實景 PNG / JPG
+                <input type="file" accept="image/png,image/jpeg,image/webp" onchange="handleStorefrontImageUpload('${st.id}', event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function handleStorefrontImageUpload(stId, ev) {
+      const file = ev.target.files?.[0];
+      if (!file || !storage || !db) return showToast('Firebase 尚未連線');
+
+      showToast(`正在上傳店面 ${stId} 實景圖...`);
+      const sRef = storageRef(storage, `storefronts/${stId}_${Date.now()}_${file.name}`);
+      const task = uploadBytesResumable(sRef, file);
+
+      task.on('state_changed', null,
+        (err) => {
+          console.error(err);
+          showToast('圖片上傳受限，請檢查 Firebase Storage 權限規則');
+        },
+        async () => {
+          const url = await getDownloadURL(task.snapshot.ref);
+          const idx = storefronts.findIndex(s => s.id === stId);
+          if (idx !== -1) {
+            storefronts[idx].imageUrl = url;
+            await setDoc(doc(db, 'tony_storefronts', stId), storefronts[idx]).catch(() => {});
+            renderAdminStorefronts();
+            renderLabCanvas();
+            showToast(`店面 ${stId} 實景圖已上架至雲端！`);
+          }
+        }
+      );
+    }
+
+    function exportManifestYaml() {
+      const s = skills.find(x => x.code === editingSkillCode) || skills[0];
+      const yaml = `skill_code: "${s.code}"\nname: "${s.name}"\ntitle: "${s.title}"\nversion: "${s.version}"\nstage: "${s.stage}"\nstatus: "${s.status}"\nestimated_time: "${s.estimatedTime}"`;
+      copyTextToClipboard(yaml, '已複製標準 Manifest YAML！');
+    }
+
+    function openImportSkillModal() {
+      document.getElementById('import-skill-modal').classList.remove('hidden');
+    }
+    function closeImportSkillModal() {
+      document.getElementById('import-skill-modal').classList.add('hidden');
+    }
+    function fillSampleImportSkill() {
+      document.getElementById('import-skill-textarea').value = `---
+skill_code: "M02"
+name: "service-journey-redesign"
+title: "服務旅程重塑師"
+version: "1.0"
+description: 拆解顧客端到端服務接觸點，找出峰終體驗與高摩擦環節，設計可驗證的新服務藍圖。
+---
+# 服務旅程重塑師 v1.0
+
+## 任務目標
+協助學員從真實服務斷點出發，重塑高記憶點的峰終體驗與後台營運藍圖。`;
+    }
+
+    async function processImportSkill() {
+      const raw = document.getElementById('import-skill-textarea').value.trim();
+      if (!raw) return showToast('請貼上 SKILL.md 內容');
+      const getField = (k, def = '') => {
+        const m = raw.match(new RegExp(`^${k}:\\s*["']?(.+?)["']?$`, 'm'));
+        return m ? m[1].trim() : def;
+      };
+      const code = getField('skill_code', `M0${skills.length + 1}`);
+      const title = getField('title', '未命名創新 Skill');
+      const version = getField('version', '1.0');
+      const desc = getField('description', '透過 SKILL.md 自動解析匯入之設計創新模組');
+      const name = getField('name', code.toLowerCase());
+
+      const existingIdx = skills.findIndex(s => s.code === code);
+      const newObj = existingIdx !== -1
+        ? { ...skills[existingIdx], title, version, subtitle: desc, rawMd: raw }
+        : {
+            code, name, title, subtitle: desc, version,
+            standard: 'TONY-Skill-Standard-v2.1', stage: '概念發想', accentBar: 'from-emerald-600 to-teal-600',
+            icon: 'sparkles', status: 'published', estimatedTime: '60 分鐘', zipUrl: '', zipName: '',
+            teacherNotes: '由後台匯入建立，可於編輯器補充教師引導備忘。',
+            modes: [
+              { code: 'A', label: 'A｜引導探索', desc: '逐步互動問答' },
+              { code: 'B', label: 'B｜快速產出', desc: '一次生成完整提案' }
+            ],
+            steps: [
+              { title: '1. 定義情境', detail: '釐清目標對象與核心問題' },
+              { title: '2. 創意發想', detail: '產出多組差異化解決方案' },
+              { title: '3. 落地交付', detail: '轉化為完整企劃書與簡報' }
+            ],
+            deliverables: ['完整企劃書 Word (.docx) 與 PDF (.pdf)', '口頭簡報 (.pptx)'],
+            rawMd: raw
+          };
+
+      if (existingIdx !== -1) skills[existingIdx] = newObj;
+      else skills.push(newObj);
+
+      editingSkillCode = code;
+      await persistSkillToCloud(newObj);
+      closeImportSkillModal();
+      renderAll();
+      showToast(`已成功解析並上架 ${code} ${title} v${version}！`);
+    }
+
+    async function resetDefaultData() {
+      skills = structuredClone(DEFAULT_SKILLS);
+      storefronts = structuredClone(DEFAULT_STOREFRONTS);
+      changelog = structuredClone(DEFAULT_CHANGELOG);
+      editingSkillCode = 'M01';
+      for (const s of skills) await persistSkillToCloud(s);
+      renderAll();
+      showToast('已重設並同步為 v1.5 最新預設教材資料！');
+    }
+
+    function openRulesModal() { document.getElementById('rules-modal').classList.remove('hidden'); }
+    function closeRulesModal() { document.getElementById('rules-modal').classList.add('hidden'); }
+    function copyRulesText() {
+      copyTextToClipboard(document.getElementById('rules-code-block').textContent, '已複製 Firebase 規則！');
+    }
+
+    function renderAll() {
+      renderHub();
+      renderLab();
+      renderAiLab();
+      renderAdmin();
+    }
+
+    // ==================== 16. EXPOSE HANDLERS TO WINDOW ====================
+    Object.assign(window, {
+      switchTab, openSkillInLab, toggleTeacherMode,
+      selectMode, selectStep, selectStorefront, handleCustomPhotoUpload, clearCustomPhoto,
+      pickRandomM10Topic, toggleM10Resource, updateLabInput, copyGeneratedPrompt, downloadSkillPackage,
+      openApiKeyModal, closeApiKeyModal, saveUserApiKey, clearUserApiKey, setActiveAiModel,
+      launchAiLabFromWorkshop, handleAiInputKeydown, sendAiMessage, clearAiChat, appendToCanvas,
+      setProposalViewMode, syncCanvasText, openFullscreenEditor, closeFullscreenEditor, copyCanvasContent,
+      generateProfessionalProposal, generateAiVisual, updateImageCaption,
+      exportProposalWord, exportProposalPdf, exportPresentationPptx,
+      selectAdminSkill, saveAdminSkill, handleZipUpload, handleStorefrontImageUpload,
+      exportManifestYaml, openImportSkillModal, closeImportSkillModal, fillSampleImportSkill, processImportSkill,
+      resetDefaultData, openRulesModal, closeRulesModal, copyRulesText
+    });
+
+    // ==================== 17. BOOTSTRAP ====================
+    initFirebase();
+    renderAll();
+  </script>
+</body>
+</html>
