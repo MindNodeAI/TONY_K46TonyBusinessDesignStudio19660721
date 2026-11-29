@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TONY STUDIO｜設計創新 Skill 互動課程平台 v1.6</title>
+  <title>TONY商業創新設計學院｜TONY STUDIO 設計創新 Skill 互動課程平台 v1.6</title>
 
   <!-- Google Fonts: 思源宋體 + 思源黑體 + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,8 +13,8 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Lucide Icons (高速 jsDelivr CDN，避免 unpkg 卡頓) -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 
   <!-- KaTeX (LaTeX Math Rendering) & Mermaid.js (Flowcharts & Diagrams) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -195,25 +195,393 @@
       height: auto;
     }
 
+    .auth-luxury-bg {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(200, 155, 60, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 82%, rgba(37, 99, 235, 0.10), transparent 40%),
+        linear-gradient(180deg, #0B1120 0%, #111827 52%, #F7F5F0 52%, #F7F5F0 100%);
+    }
+
+    .spam-reminder-box {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 1px solid #F59E0B;
+      border-left: 4px solid #D97706;
+    }
+
     .hidden-tab { display: none !important; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
+
+  <!-- ==================== AUTH LOADING OVERLAY (預設隱藏不阻擋畫面) ==================== -->
+  <div id="auth-boot-loader" class="hidden-tab fixed inset-0 z-50 bg-[#0B1120] flex flex-col items-center justify-center gap-4 text-white transition-opacity duration-300">
+    <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984" alt="TONY STUDIO LOGO" class="w-16 h-16 rounded-2xl object-contain bg-white/10 p-1.5 border border-[#C89B3C]/50 shadow-xl" onerror="this.style.display='none'" />
+    <div class="font-serif-display text-xl font-black tracking-wide text-[#E5C068]">TONY 商業創新設計學院</div>
+    <div class="flex items-center gap-2 text-xs text-slate-300">
+      <span class="w-2 h-2 rounded-full bg-[#C89B3C] animate-ping"></span>
+      <span>正在驗證會員安全憑證與雲端權限...</span>
+    </div>
+  </div>
+
+  <!-- ==================== 1. AUTH GATE SCREEN (預設立即顯示，0秒直開不卡頓) ==================== -->
+  <div id="auth-gate-screen" class="min-h-screen flex flex-col auth-luxury-bg">
+    <!-- Auth Top Bar -->
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984" alt="TONY STUDIO LOGO" class="w-11 h-11 rounded-xl object-contain bg-white p-1 border border-[#C89B3C]/60 shadow-md" onerror="this.outerHTML='<div class=\'w-11 h-11 rounded-xl bg-[#0B1120] border border-[#C89B3C] flex items-center justify-center font-serif-display font-black text-[#E5C068] text-lg\'>T</div>'" />
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-serif-display font-black text-white text-lg tracking-wide">TONY 商業創新設計學院</span>
+            <span class="font-mono-code text-[10px] font-bold px-2 py-0.5 rounded bg-[#C89B3C]/20 text-[#E5C068] border border-[#C89B3C]/40">SaaS v1.6</span>
+          </div>
+          <div class="text-xs text-slate-300">設計創新與商業決策 Skill 互動課程平台｜Human Insight, AI Amplified.</div>
+        </div>
+      </div>
+      <a href="#auth-creator-profile" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-xs font-bold text-[#E5C068] transition">
+        <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+        平台創作者 TONY 顧問簡介
+      </a>
+    </div>
+
+    <!-- Auth Hero Main Grid -->
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left 7: Academy Value Proposition -->
+      <div class="lg:col-span-7 text-white space-y-6 pt-2 lg:pt-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C89B3C]/20 border border-[#C89B3C]/50 text-[#E5C068] text-xs font-bold">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          專屬會員制 AI 商業創新實戰教學系統
+        </div>
+        <h1 class="font-serif-display text-3xl sm:text-5xl font-black leading-tight tracking-tight text-white">
+          從破框洞察、未來商店落地，<br class="hidden sm:inline" />到五階段預測性商業決策
+        </h1>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+          本平台由 <strong class="text-[#E5C068]">TONY 楊文澤 資深數位行銷科技顧問</strong> 原創研發，整合「可外帶標準化 Skill 技能包」與「內建 BYOK AI 互動實驗室」，協助企業主管、大學師生與創業團隊一鍵產出顧問級 Word、PDF 與簡報提案。
+        </p>
+
+        <!-- 3 Pillar Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+          <div class="rounded-2xl bg-white/95 text-[#0B1120] p-4 border border-[#E5E1D8] shadow-lg space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-950 text-indigo-200">M-10</span>
+              <span class="text-[11px] font-bold text-indigo-700">洞察破框</span>
+            </div>
+            <div class="font-serif-display font-black text-sm">已知事物再理解</div>
+            <p class="text-[11px] text-[#475569] leading-relaxed">盤點自動化與變化釋放的閒置資源，透過類別轉換創造新價值單位。</p>
+          </div>
+
+          <div class="rounded-2xl bg-white/95 text-[#0B1120] p-4 border border-[#EFE0B8] shadow-lg space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded bg-[#0B1120] text-[#E5C068]">M01</span>
+              <span class="text-[11px] font-bold text-[#B48327]">空間與行銷</span>
+            </div>
+            <div class="font-serif-display font-black text-sm">未來商店創造師 v1.5</div>
+            <p class="text-[11px] text-[#475569] leading-relaxed">結合 6 款台灣在地店面，產出 4 張空間改造視覺圖說與五章整合行銷企劃。</p>
+          </div>
+
+          <div class="rounded-2xl bg-white/95 text-[#0B1120] p-4 border border-teal-200 shadow-lg space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-code text-[11px] font-bold px-2 py-0.5 rounded bg-teal-900 text-teal-200">PD01</span>
+              <span class="text-[11px] font-bold text-teal-700">預測決策</span>
+            </div>
+            <div class="font-serif-display font-black text-sm">預測性運作五階段實驗室</div>
+            <p class="text-[11px] text-[#475569] leading-relaxed">SENSE → LEARN 五階段與 G1–G5 資料驗證閘門，完成可驗證商業決策。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 5: Auth Card (Login / Register / Forgot Password) -->
+      <div class="lg:col-span-5 w-full">
+        <div class="tony-card p-6 sm:p-7 shadow-2xl border-2 border-[#C89B3C]/40 bg-white space-y-5">
+          <!-- Auth Mode Switcher -->
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#F1EFE9] border border-[#E5E1D8]">
+            <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="py-2 rounded-lg text-xs font-bold transition nav-pill-active">會員登入</button>
+            <button type="button" id="auth-tab-register" onclick="switchAuthMode('register')" class="py-2 rounded-lg text-xs font-bold transition nav-pill-idle">免費註冊</button>
+            <button type="button" id="auth-tab-reset" onclick="switchAuthMode('reset')" class="py-2 rounded-lg text-xs font-bold transition nav-pill-idle">忘記密碼</button>
+          </div>
+
+          <!-- Green Verification / Success Notice -->
+          <div id="auth-green-alert" class="hidden rounded-xl bg-emerald-50 border border-emerald-300 border-l-4 border-l-emerald-600 p-3.5 text-xs text-emerald-800 space-y-1">
+            <div class="font-bold flex items-center gap-1.5 text-emerald-900">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+              <span id="auth-green-title">請至信箱點擊驗證</span>
+            </div>
+            <p id="auth-green-desc" class="leading-relaxed"></p>
+          </div>
+
+          <!-- Red Unverified / Error Warning -->
+          <div id="auth-red-alert" class="hidden rounded-xl bg-red-50 border border-red-300 border-l-4 border-l-red-600 p-3.5 text-xs text-red-700 space-y-2">
+            <div class="font-bold flex items-center gap-1.5 text-red-800">
+              <i data-lucide="shield-x" class="w-4 h-4 text-red-600 shrink-0"></i>
+              <span id="auth-red-title">登入驗證未通過</span>
+            </div>
+            <p id="auth-red-desc" class="leading-relaxed"></p>
+            <button type="button" id="auth-resend-verify-btn" onclick="resendVerificationEmailFromLogin()" class="hidden px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold transition">
+              重新發送驗證信至我的信箱
+            </button>
+          </div>
+
+          <!-- ==================== LOGIN FORM ==================== -->
+          <form id="auth-form-login" onsubmit="handleEmailLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-[#0B1120] mb-1">電子信箱 Email</label>
+              <input id="login-email" type="email" required autocomplete="email" placeholder="name@company.com" class="tony-input w-full px-3.5 py-2.5 text-xs" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-xs font-bold text-[#0B1120]">登入密碼</label>
+                <button type="button" onclick="switchAuthMode('reset')" class="text-[11px] font-bold text-[#B48327] hover:underline">忘記密碼？</button>
+              </div>
+              <div class="relative">
+                <input id="login-password" type="password" required autocomplete="current-password" placeholder="請輸入密碼" class="tony-input w-full pl-3.5 pr-10 py-2.5 text-xs" />
+                <button type="button" onclick="togglePasswordVisibility('login-password', 'login-eye-icon')" title="顯示/隱藏密碼" class="absolute inset-y-0 right-0 px-3 flex items-center text-[#64748B] hover:text-[#0B1120]">
+                  <i id="login-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" id="btn-login-submit" class="tony-btn-primary w-full py-3 rounded-xl text-xs font-black flex items-center justify-center gap-2 shadow-md">
+              <i data-lucide="log-in" class="w-4 h-4 text-[#E5C068]"></i>
+              登入 TONY 商業創新設計學院
+            </button>
+
+            <div class="relative flex py-1 items-center">
+              <div class="flex-grow border-t border-[#E5E1D8]"></div>
+              <span class="flex-shrink mx-3 text-[11px] font-bold text-[#94A3B8]">或使用快速登入</span>
+              <div class="flex-grow border-t border-[#E5E1D8]"></div>
+            </div>
+
+            <button type="button" onclick="handleGoogleSignIn()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#F7F5F0] border border-[#D6D0C4] text-xs font-bold text-[#0B1120] flex items-center justify-center gap-2.5 shadow-sm transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24">
+                <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+                <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z" transform="translate(0 -1.2)"/>
+                <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.9C3.5 20.4 7.4 23 12 23z"/>
+              </svg>
+              使用 Google 帳號登入 / 註冊
+            </button>
+          </form>
+
+          <!-- ==================== REGISTER FORM ==================== -->
+          <form id="auth-form-register" onsubmit="handleEmailRegister(event)" class="hidden space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-[#0B1120] mb-1.5">1. 身分選擇 <span class="text-red-500">*</span></label>
+              <div class="grid grid-cols-2 gap-2">
+                <label id="lbl-role-student" class="cursor-pointer rounded-xl border-2 border-[#C89B3C] bg-[#FBF5E6] p-2.5 flex items-center gap-2 transition">
+                  <input type="radio" name="reg_member_type" value="TONY老師學員" checked onchange="syncRegIdentityStyle()" class="accent-[#0B1120]" />
+                  <div>
+                    <div class="text-xs font-bold text-[#0B1120]">TONY老師學員</div>
+                    <div class="text-[10px] text-[#8A6116]">課程／內訓／工作坊學員</div>
+                  </div>
+                </label>
+                <label id="lbl-role-guest" class="cursor-pointer rounded-xl border border-[#E5E1D8] bg-white p-2.5 flex items-center gap-2 transition">
+                  <input type="radio" name="reg_member_type" value="非學員(一般訪客)" onchange="syncRegIdentityStyle()" class="accent-[#0B1120]" />
+                  <div>
+                    <div class="text-xs font-bold text-[#0B1120]">非學員(一般訪客)</div>
+                    <div class="text-[10px] text-[#64748B]">企業參訪／自主體驗</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-[#0B1120] mb-1">2. 真實姓名 <span class="text-red-500">*</span></label>
+                <input id="reg-realname" type="text" required placeholder="例如：王小明" class="tony-input w-full px-3 py-2 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#0B1120] mb-1">3. 企業/學校名稱 <span class="text-red-500">*</span></label>
+                <input id="reg-org" type="text" required placeholder="例如：台大 EMBA / 〇〇科技" class="tony-input w-full px-3 py-2 text-xs" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-[#0B1120] mb-1">4. 電子信箱 Email <span class="text-red-500">*</span></label>
+              <input id="reg-email" type="email" required autocomplete="email" placeholder="請輸入常用有效信箱（將寄送驗證信）" class="tony-input w-full px-3 py-2 text-xs" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-[#0B1120] mb-1">5. 設定登入密碼（至少 6 碼） <span class="text-red-500">*</span></label>
+              <div class="relative">
+                <input id="reg-password" type="password" required minlength="6" autocomplete="new-password" placeholder="請輸入至少 6 位字元密碼" class="tony-input w-full pl-3 pr-10 py-2 text-xs" />
+                <button type="button" onclick="togglePasswordVisibility('reg-password', 'reg-eye-icon')" title="顯示/隱藏密碼" class="absolute inset-y-0 right-0 px-3 flex items-center text-[#64748B] hover:text-[#0B1120]">
+                  <i id="reg-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Spam Folder Warm Reminder (Attachment Style) -->
+            <div class="spam-reminder-box rounded-xl p-3 flex items-start gap-2.5 text-xs text-amber-950 shadow-sm">
+              <i data-lucide="mail-warning" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+              <div class="leading-relaxed font-medium">
+                <strong class="font-black text-amber-900">溫馨提醒：</strong>註冊確認信有時會跑到<strong class="underline decoration-amber-600 decoration-2 underline-offset-2">「垃圾郵件匣」</strong>，請記得前往確認唷！
+              </div>
+            </div>
+
+            <button type="submit" id="btn-register-submit" class="tony-btn-gold w-full py-3 rounded-xl text-xs font-black flex items-center justify-center gap-2 shadow-md">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              立即註冊並發送驗證信
+            </button>
+
+            <button type="button" onclick="handleGoogleSignIn()" class="w-full py-2 px-4 rounded-xl bg-[#F7F5F0] hover:bg-[#EFECE6] border border-[#E5E1D8] text-[11px] font-bold text-[#334155] flex items-center justify-center gap-2 transition">
+              <span>或改用 Google 帳號一鍵快速註冊登入</span>
+            </button>
+          </form>
+
+          <!-- ==================== FORGOT PASSWORD FORM ==================== -->
+          <form id="auth-form-reset" onsubmit="handleForgotPassword(event)" class="hidden space-y-4">
+            <div class="p-3 rounded-xl bg-[#F7F5F0] border border-[#E5E1D8] text-xs text-[#475569] leading-relaxed">
+              請輸入您註冊時使用的電子信箱，系統將立即寄發密碼重設連結給您。
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-[#0B1120] mb-1">註冊電子信箱 Email <span class="text-red-500">*</span></label>
+              <input id="reset-email" type="email" required placeholder="name@company.com" class="tony-input w-full px-3.5 py-2.5 text-xs" />
+            </div>
+
+            <!-- Spam Folder Warm Reminder (Attachment Style) -->
+            <div class="spam-reminder-box rounded-xl p-3 flex items-start gap-2.5 text-xs text-amber-950 shadow-sm">
+              <i data-lucide="mail-warning" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+              <div class="leading-relaxed font-medium">
+                <strong class="font-black text-amber-900">溫馨提醒：</strong>註冊確認信與密碼重設信有時會跑到<strong class="underline decoration-amber-600 decoration-2 underline-offset-2">「垃圾郵件匣」</strong>，請記得前往確認唷！
+              </div>
+            </div>
+
+            <button type="submit" id="btn-reset-submit" class="tony-btn-primary w-full py-3 rounded-xl text-xs font-black flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4 text-[#E5C068]"></i>
+              發送密碼重設信
+            </button>
+
+            <button type="button" onclick="switchAuthMode('login')" class="w-full py-2 rounded-xl bg-[#F1EFE9] text-xs font-bold text-[#334155]">
+              返回會員登入
+            </button>
+          </form>
+
+          <!-- Always-visible Post-Action Spam Reminder Banner -->
+          <div id="auth-persistent-spam-tip" class="hidden spam-reminder-box rounded-xl p-3 flex items-start gap-2.5 text-xs text-amber-950">
+            <i data-lucide="inbox" class="w-4 h-4 text-amber-700 shrink-0 mt-0.5"></i>
+            <div class="leading-relaxed font-medium">
+              <strong class="font-black">溫馨提醒：</strong>註冊確認信有時會跑到<strong>「垃圾郵件匣」</strong>，請記得前往確認唷！點擊信中連結完成驗證後，即可於上方直接登入。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CREATOR BIO ON AUTH GATE ==================== -->
+    <section id="auth-creator-profile" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-4">
+      <div class="tony-card overflow-hidden border border-[#C89B3C]/40 shadow-xl">
+        <div class="bg-[#0B1120] px-6 py-4 border-b border-[#C89B3C]/40 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-[#E5C068] text-xs font-bold tracking-wider uppercase">
+            <i data-lucide="award" class="w-4 h-4"></i>
+            Platform Creator &amp; Chief Advisor｜平台創作者簡介
+          </div>
+          <span class="font-mono-code text-[11px] text-slate-300">TONY STUDIO｜AI 品牌全媒體學院</span>
+        </div>
+
+        <div class="p-6 sm:p-8 bg-white grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Avatar & Core Titles -->
+          <div class="lg:col-span-4 flex flex-col items-center text-center p-5 rounded-2xl bg-[#FCFBF8] border border-[#EFE0B8] space-y-4">
+            <div class="relative">
+              <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027" alt="TONY 楊文澤 老師" class="w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover border-4 border-[#C89B3C] shadow-lg bg-[#0B1120]" />
+              <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-0.5 rounded-full bg-[#0B1120] text-[#E5C068] text-[11px] font-bold border border-[#C89B3C]">平台總設計師</span>
+            </div>
+            <div class="pt-2 space-y-1">
+              <h2 class="font-serif-display text-2xl font-black text-[#0B1120]">TONY 楊文澤 老師</h2>
+              <div class="flex flex-wrap justify-center gap-1.5 pt-1">
+                <span class="px-2.5 py-1 rounded-full bg-[#FBF5E6] text-[#8A6116] border border-[#EFE0B8] text-xs font-bold">資深數位行銷科技顧問</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#0B1120] text-[#E5C068] text-xs font-bold">生成式 AI 創作者</span>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold">創業導師</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Credentials -->
+          <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-[#FCFBF8] border border-[#E5E1D8] space-y-2">
+              <div class="font-serif-display font-black text-sm text-[#0B1120] border-b border-[#E5E1D8] pb-1.5 flex items-center gap-1.5">
+                <i data-lucide="briefcase" class="w-4 h-4 text-[#C89B3C]"></i>
+                現職 Current
+              </div>
+              <ul class="space-y-1.5 text-[#334155] leading-relaxed font-medium">
+                <li>▪ 龍華科大 數位行銷講師</li>
+                <li>▪ 智策慧 品牌行銷科技顧問</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#FCFBF8] border border-[#E5E1D8] space-y-2">
+              <div class="font-serif-display font-black text-sm text-[#0B1120] border-b border-[#E5E1D8] pb-1.5 flex items-center gap-1.5">
+                <i data-lucide="graduation-cap" class="w-4 h-4 text-[#C89B3C]"></i>
+                學歷 Education
+              </div>
+              <ul class="space-y-1.5 text-[#334155] leading-relaxed font-medium">
+                <li>- 台大 EMBA 商學組</li>
+                <li>- 美國 Arizona State University 互動多媒體設計</li>
+                <li>▪ 北科大 工業設計</li>
+              </ul>
+            </div>
+
+            <div class="md:col-span-2 p-4 rounded-xl bg-[#FCFBF8] border border-[#E5E1D8] space-y-2">
+              <div class="font-serif-display font-black text-sm text-[#0B1120] border-b border-[#E5E1D8] pb-1.5 flex items-center gap-1.5">
+                <i data-lucide="building-2" class="w-4 h-4 text-[#C89B3C]"></i>
+                經歷 Experience
+              </div>
+              <ul class="space-y-1.5 text-[#334155] leading-relaxed font-medium">
+                <li>▪ 脈動心聯股份有限公司 創辦人暨執行長</li>
+                <li>- 宏碁集團建碁 AOPEN 整合營銷處處長 / 全球品牌行銷總監 / 企業發言人</li>
+                <li>- 台灣數位看板多媒體聯盟 (DSMA) 副會長</li>
+              </ul>
+            </div>
+
+            <div class="md:col-span-2 p-4 rounded-xl bg-[#FBF5E6]/60 border border-[#EFE0B8] space-y-2">
+              <div class="font-serif-display font-black text-sm text-[#0B1120] border-b border-[#EFE0B8] pb-1.5 flex items-center gap-1.5">
+                <i data-lucide="presentation" class="w-4 h-4 text-[#B48327]"></i>
+                專家授課經歷
+              </div>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-[#334155] leading-relaxed font-medium">
+                <li>▪ CPC 生產力中心 經營管理顧問師班 / 中小企業成長創價能量 講師</li>
+                <li>- 台大 EMBA / 長榮 EMBA / 北科大 / 政大 / 世新 業師</li>
+                <li>- 2021 MarTech 行銷科技行銷長認證班 講師</li>
+                <li>- 2021/2024/2025 T大使與產業尖兵 講師</li>
+                <li>- 2025-2026 新光人壽 AI 工具應用/AI指導員 企業內訓講師</li>
+                <li>- 2026 英業達 流程改造與AI協作 企業內訓講師</li>
+                <li>- 2026 聯經數位/阿聰師/六角國際 AI商業應用 企業內訓講師</li>
+                <li>- 2026 國軍軍官管理課程 培訓講師</li>
+                <li class="sm:col-span-2">- 2026 公寓大廈管理商業同業公會 AI產業應用 企業講師</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Auth Gate Footer -->
+    <footer class="mt-auto border-t border-[#E5E1D8] bg-[#0B1120] text-slate-300 py-5 px-4 text-center text-xs">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984" alt="LOGO" class="w-6 h-6 rounded object-contain bg-white/10 p-0.5" onerror="this.style.display='none'" />
+          <span class="font-serif-display font-bold text-[#E5C068]">TONY 商業創新設計學院</span>
+        </div>
+        <div>© 2020 TonyStudio. 本學習平台由 TONY 楊文澤資深AI科技顧問設計. All Rights Reserved.</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== MAIN APP SHELL (登入且驗證通過後解鎖) ==================== -->
+  <div id="main-app-shell" class="hidden-tab min-h-screen flex flex-col">
 
   <!-- ==================== TOP NAVIGATION ==================== -->
   <header class="tony-header sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-3">
       <!-- Brand -->
       <button type="button" onclick="switchTab('hub')" class="flex items-center gap-3 text-left shrink-0 group">
-        <div class="w-10 h-10 rounded-xl bg-[#0B1120] border border-[#C89B3C]/60 flex items-center justify-center shadow-sm group-hover:border-[#E5C068] transition">
-          <span class="font-serif-display font-black text-[#E5C068] text-lg tracking-tight">T</span>
-        </div>
+        <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984" alt="TONY STUDIO LOGO" class="w-10 h-10 rounded-xl object-contain bg-[#0B1120] p-1 border border-[#C89B3C]/60 shadow-sm group-hover:border-[#E5C068] transition" onerror="this.outerHTML='<div class=\'w-10 h-10 rounded-xl bg-[#0B1120] border border-[#C89B3C]/60 flex items-center justify-center shadow-sm\'><span class=\'font-serif-display font-black text-[#E5C068] text-lg\'>T</span></div>'" />
         <div>
           <div class="flex items-center gap-1.5">
             <span class="font-serif-display font-black text-[#0B1120] text-base leading-none">TONY STUDIO</span>
             <span class="font-mono-code text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#FBF5E6] text-[#B48327] border border-[#EFE0B8]">v1.6</span>
           </div>
-          <div class="text-[11px] text-[#64748B] font-medium mt-0.5 hidden sm:block">設計創新與商業決策 Skill 互動課程平台</div>
+          <div class="text-[11px] text-[#64748B] font-medium mt-0.5 hidden xl:block">設計創新與商業決策 Skill 互動課程平台</div>
         </div>
       </button>
 
@@ -231,7 +599,7 @@
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
           AI 互動實驗室
         </button>
-        <button type="button" id="nav-admin" onclick="switchTab('admin')" class="px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition nav-pill-idle">
+        <button type="button" id="nav-admin" onclick="switchTab('admin')" class="hidden-tab px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition nav-pill-idle">
           <i data-lucide="database" class="w-3.5 h-3.5"></i>
           後台管理中心
         </button>
@@ -239,7 +607,7 @@
 
       <!-- Right Controls -->
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" id="fb-status-btn" onclick="openRulesModal()" title="查看 Firebase 雲端連線與規則" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-[#E5E1D8] text-[11px] font-bold text-[#334155] hover:border-[#C89B3C] transition">
+        <button type="button" id="fb-status-btn" onclick="openRulesModal()" title="查看 Firebase 雲端連線與規則（僅管理員可見）" class="hidden-tab sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-[#E5E1D8] text-[11px] font-bold text-[#334155] hover:border-[#C89B3C] transition">
           <span id="fb-status-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
           <span id="fb-status-text">連線中...</span>
         </button>
@@ -254,6 +622,24 @@
           <span class="hidden sm:inline">教師模式</span>
           <span id="teacher-badge" class="w-2 h-2 rounded-full bg-slate-300"></span>
         </button>
+
+        <!-- RBAC Admin Dashboard Button (Only visible to Admin / mindnodeai@gmail.com) -->
+        <button type="button" id="saas-admin-entry-btn" onclick="openSaasAdminModal()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg tony-btn-gold text-[11px] font-black shadow-sm">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>進入管理後台</span>
+        </button>
+
+        <!-- Logged-in Member Chip & Logout -->
+        <div class="flex items-center gap-1.5 pl-1 border-l border-[#E5E1D8]">
+          <div class="hidden xl:flex flex-col items-end leading-tight">
+            <span id="header-member-name" class="text-[11px] font-bold text-[#0B1120]">學員</span>
+            <span id="header-member-role" class="text-[9.5px] font-mono-code font-bold text-[#B48327]">USER</span>
+          </div>
+          <button type="button" onclick="handleMemberLogout()" title="登出帳號" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#F1EFE9] hover:bg-red-50 hover:text-red-600 border border-[#E5E1D8] text-[11px] font-bold text-[#334155] transition">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">登出</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -262,7 +648,7 @@
       <button type="button" id="mnav-hub" onclick="switchTab('hub')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold text-center whitespace-nowrap nav-pill-active">技能庫</button>
       <button type="button" id="mnav-lab" onclick="switchTab('lab')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold text-center whitespace-nowrap nav-pill-idle">工作坊</button>
       <button type="button" id="mnav-ai" onclick="switchTab('ai')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold text-center whitespace-nowrap nav-pill-idle">AI 實驗室</button>
-      <button type="button" id="mnav-admin" onclick="switchTab('admin')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold text-center whitespace-nowrap nav-pill-idle">後台管理</button>
+      <button type="button" id="mnav-admin" onclick="switchTab('admin')" class="hidden-tab flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold text-center whitespace-nowrap nav-pill-idle">後台管理</button>
     </div>
   </header>
 
@@ -285,7 +671,7 @@
             從破框洞察、未來商店落地，<br class="hidden sm:inline" />到五階段預測性運作商業決策實驗
           </h1>
           <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-3xl">
-            採用「<strong>外帶完整 .zip 技能包</strong>（ChatGPT / Gemini 零成本執行）」與「<strong>內建 AI 互動實驗室</strong>（自帶 API Key 全程共創＋視覺生圖＋一鍵匯出顧問級 Word / PDF / PPT）」雙軌教學架構。
+            採用「<strong>外帶完整 .zip 技能包</strong>（ChatGPT / Gemini 零成本執行）」與「<strong>內建 AI 互動實驗室</strong>（支援自帶 API Key 全程共創＋視覺生圖＋一鍵匯出顧問級 Word / PDF / PPT）」雙軌教學架構。
           </p>
           <div class="flex flex-wrap gap-2.5 pt-2">
             <button type="button" onclick="openSkillInLab('M01')" class="tony-btn-gold px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 shadow-lg">
@@ -333,6 +719,89 @@
           <span id="hub-skill-count" class="font-mono-code text-xs font-bold text-[#64748B]">共 3 個模組</span>
         </div>
         <div id="hub-skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- Platform Creator TONY Advisor Profile Section (In-App) -->
+      <div class="tony-card overflow-hidden border border-[#C89B3C]/40 shadow-md">
+        <div class="bg-[#0B1120] px-6 py-4 border-b border-[#C89B3C]/40 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-[#E5C068] text-xs font-bold tracking-wider uppercase">
+            <i data-lucide="award" class="w-4 h-4"></i>
+            平台創作者簡介｜Creator &amp; Principal Consultant
+          </div>
+          <span class="font-mono-code text-[11px] text-slate-300">TONY STUDIO｜Human Insight, AI Amplified.</span>
+        </div>
+
+        <div class="p-6 sm:p-8 bg-white grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-4 flex flex-col items-center text-center p-5 rounded-2xl bg-[#FCFBF8] border border-[#EFE0B8] space-y-4">
+            <div class="relative">
+              <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027" alt="TONY 楊文澤 老師" class="w-36 h-36 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-[#C89B3C] shadow-lg bg-[#0B1120]" />
+              <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-0.5 rounded-full bg-[#0B1120] text-[#E5C068] text-[11px] font-bold border border-[#C89B3C]">系統創作者</span>
+            </div>
+            <div class="pt-2 space-y-1">
+              <h3 class="font-serif-display text-2xl font-black text-[#0B1120]">TONY 楊文澤 老師</h3>
+              <div class="flex flex-wrap justify-center gap-1.5 pt-1">
+                <span class="px-2.5 py-1 rounded-full bg-[#FBF5E6] text-[#8A6116] border border-[#EFE0B8] text-xs font-bold">資深數位行銷科技顧問</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#0B1120] text-[#E5C068] text-xs font-bold">生成式 AI 創作者</span>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold">創業導師</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-[#FCFBF8] border border-[#E5E1D8] space-y-2">
+              <div class="font-serif-display font-black text-sm text-[#0B1120] border-b border-[#E5E1D8] pb-1.5 flex items-center gap-1.5">
+                <i data-lucide="briefcase" class="w-4 h-4 text-[#C89B3C]"></i>
+                現職 Current
+              </div>
+              <ul class="space-y-1.5 text-[#334155] leading-relaxed font-medium">
+                <li>▪ 龍華科大 數位行銷講師</li>
+                <li>▪ 智策慧 品牌行銷科技顧問</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#FCFBF8] border border-[#E5E1D8] space-y-2">
+              <div class="font-serif-display font-black text-sm text-[#0B1120] border-b border-[#E5E1D8] pb-1.5 flex items-center gap-1.5">
+                <i data-lucide="graduation-cap" class="w-4 h-4 text-[#C89B3C]"></i>
+                學歷 Education
+              </div>
+              <ul class="space-y-1.5 text-[#334155] leading-relaxed font-medium">
+                <li>- 台大 EMBA 商學組</li>
+                <li>- 美國 Arizona State University 互動多媒體設計</li>
+                <li>▪ 北科大 工業設計</li>
+              </ul>
+            </div>
+
+            <div class="md:col-span-2 p-4 rounded-xl bg-[#FCFBF8] border border-[#E5E1D8] space-y-2">
+              <div class="font-serif-display font-black text-sm text-[#0B1120] border-b border-[#E5E1D8] pb-1.5 flex items-center gap-1.5">
+                <i data-lucide="building-2" class="w-4 h-4 text-[#C89B3C]"></i>
+                經歷 Experience
+              </div>
+              <ul class="space-y-1.5 text-[#334155] leading-relaxed font-medium">
+                <li>▪ 脈動心聯股份有限公司 創辦人暨執行長</li>
+                <li>- 宏碁集團建碁 AOPEN 整合營銷處處長 / 全球品牌行銷總監 / 企業發言人</li>
+                <li>- 台灣數位看板多媒體聯盟 (DSMA) 副會長</li>
+              </ul>
+            </div>
+
+            <div class="md:col-span-2 p-4 rounded-xl bg-[#FBF5E6]/60 border border-[#EFE0B8] space-y-2">
+              <div class="font-serif-display font-black text-sm text-[#0B1120] border-b border-[#EFE0B8] pb-1.5 flex items-center gap-1.5">
+                <i data-lucide="presentation" class="w-4 h-4 text-[#B48327]"></i>
+                專家授課經歷
+              </div>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-[#334155] leading-relaxed font-medium">
+                <li>▪ CPC 生產力中心 經營管理顧問師班 / 中小企業成長創價能量 講師</li>
+                <li>- 台大 EMBA / 長榮 EMBA / 北科大 / 政大 / 世新 業師</li>
+                <li>- 2021 MarTech 行銷科技行銷長認證班 講師</li>
+                <li>- 2021/2024/2025 T大使與產業尖兵 講師</li>
+                <li>- 2025-2026 新光人壽 AI 工具應用/AI指導員 企業內訓講師</li>
+                <li>- 2026 英業達 流程改造與AI協作 企業內訓講師</li>
+                <li>- 2026 聯經數位/阿聰師/六角國際 AI商業應用 企業內訓講師</li>
+                <li>- 2026 國軍軍官管理課程 培訓講師</li>
+                <li class="sm:col-span-2">- 2026 公寓大廈管理商業同業公會 AI產業應用 企業講師</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -458,14 +927,13 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Model Selector -->
+          <!-- Model Selector (Updated with valid Google AI Studio Gemini Models) -->
           <div class="flex items-center gap-1.5 bg-[#F1EFE9] border border-[#E5E1D8] rounded-xl px-2.5 py-1.5">
             <span class="text-[11px] font-bold text-[#64748B]">模型</span>
             <select id="ai-model-select" onchange="setActiveAiModel(this.value)" class="bg-transparent text-xs font-mono-code font-bold text-[#0B1120] focus:outline-none">
-              <option value="gemini-4-hydrogen" selected>gemini-4-hydrogen (正式預設)</option>
-              <option value="gemini-3.8-flash">gemini-3.8-flash (正式穩定版)</option>
-              <option value="gemini-4-carbon">gemini-4-carbon</option>
-              <option value="gemini-4-neon">gemini-4-neon</option>
+              <option value="gemini-3-flash-preview" selected>gemini-3-flash-preview (最新極速推薦)</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash (正式穩定版)</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro (深度推理顧問版)</option>
             </select>
           </div>
 
@@ -500,7 +968,7 @@
                 <i data-lucide="sparkles" class="w-4 h-4 text-[#C89B3C]"></i>
                 歡迎進入 TONY STUDIO AI 互動實驗室！
               </div>
-              <p>請先點擊右上角<strong>「設定自帶 API Key」</strong>貼上您的 Google AI Studio API Key（僅存於本機瀏覽器，絕不上傳雲端），再點擊上方<strong>「載入工作坊參數啟動」</strong>或在下方直接輸入想法開始共創。</p>
+              <p>可點擊右上角<strong>「設定自帶 API Key」</strong>貼上您的 Google AI Studio API Key（僅暫存於目前頁面記憶體，絕不上傳雲端），再點擊上方<strong>「載入工作坊參數啟動」</strong>或在下方直接輸入想法開始共創。</p>
               <p class="text-[11px] text-[#64748B]">💡 提示：討論過程中隨時可以點擊右側<strong>「一鍵彙整顧問級完整企劃書／結案報告」</strong>直接匯出正式 Word / PDF / PPT！</p>
             </div>
           </div>
@@ -727,7 +1195,224 @@
 
   </main>
 
+  <!-- Main App Copyright Footer -->
+  <footer class="mt-auto border-t border-[#E5E1D8] bg-[#0B1120] text-slate-300 py-5 px-4 text-center text-xs">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984" alt="LOGO" class="w-6 h-6 rounded object-contain bg-white/10 p-0.5" onerror="this.style.display='none'" />
+        <span class="font-serif-display font-bold text-[#E5C068]">TONY STUDIO｜設計創新與商業決策互動課程平台</span>
+      </div>
+      <div>© 2020 TonyStudio. 本學習平台由 TONY 楊文澤資深AI科技顧問設計. All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  </div><!-- /#main-app-shell -->
+
   <!-- ==================== MODALS ==================== -->
+
+  <!-- First-Time Google Sign-In Profile Onboarding Modal -->
+  <div id="google-onboarding-modal" class="hidden fixed inset-0 z-50 bg-[#0B1120]/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="tony-card max-w-md w-full p-6 space-y-4 border-2 border-[#C89B3C]">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-[#0B1120] text-[#E5C068] flex items-center justify-center">
+          <i data-lucide="user-check" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-serif-display text-lg font-black text-[#0B1120]">完善學員檔案資料</h3>
+          <p class="text-[11px] text-[#64748B]">首次使用 Google 登入，請補充您的身分與單位以利課程服務</p>
+        </div>
+      </div>
+
+      <form onsubmit="submitGoogleOnboarding(event)" class="space-y-3.5 text-xs">
+        <div>
+          <label class="block font-bold text-[#0B1120] mb-1.5">身分選擇 <span class="text-red-500">*</span></label>
+          <select id="google-ob-type" class="tony-input w-full px-3 py-2.5 font-bold">
+            <option value="TONY老師學員">TONY老師學員</option>
+            <option value="非學員(一般訪客)">非學員(一般訪客)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold text-[#0B1120] mb-1">真實姓名 <span class="text-red-500">*</span></label>
+          <input id="google-ob-name" type="text" required placeholder="請輸入真實姓名" class="tony-input w-full px-3 py-2.5" />
+        </div>
+        <div>
+          <label class="block font-bold text-[#0B1120] mb-1">企業/學校名稱 <span class="text-red-500">*</span></label>
+          <input id="google-ob-org" type="text" required placeholder="例如：台大 EMBA / 〇〇企業" class="tony-input w-full px-3 py-2.5" />
+        </div>
+        <button type="submit" class="tony-btn-gold w-full py-3 rounded-xl font-black text-xs shadow-md">
+          儲存資料並進入學習平台
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SAAS ADMIN DASHBOARD MODAL (專屬管理者後台) ==================== -->
+  <div id="saas-admin-modal" class="hidden fixed inset-0 z-50 bg-[#0B1120]/85 backdrop-blur-sm p-2 sm:p-5 flex flex-col">
+    <div class="tony-card flex-1 flex flex-col overflow-hidden max-w-7xl w-full mx-auto border-2 border-[#C89B3C]/60 shadow-2xl">
+      <!-- Top Bar -->
+      <div class="px-5 py-4 bg-[#0B1120] text-white border-b border-[#C89B3C]/40 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984" alt="LOGO" class="w-9 h-9 rounded-lg object-contain bg-white/10 p-1 border border-[#C89B3C]/50" onerror="this.style.display='none'" />
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="font-serif-display text-lg font-black text-[#E5C068]">TONY 商業創新設計學院｜SaaS 專屬管理者後台</h2>
+              <span id="saas-admin-role-chip" class="font-mono-code text-[10px] font-bold px-2 py-0.5 rounded bg-[#C89B3C] text-[#0B1120]">ADMIN</span>
+            </div>
+            <p class="text-[11px] text-slate-300">會員權限分流 (RBAC)、會員行為歷史追蹤、商業名單 CSV 匯出與區間 AI 營運分析報告</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="exportMembersCsv()" class="tony-btn-gold px-3.5 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            匯出 CSV（Excel 防亂碼）
+          </button>
+          <button type="button" onclick="closeSaasAdminModal()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center gap-1 transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+            返回課程平台
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Dashboard Body -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#F7F5F0] space-y-6">
+        <!-- KPI Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="tony-card p-4 bg-white">
+            <div class="text-[11px] font-bold text-[#64748B]">總註冊會員數</div>
+            <div id="kpi-total-members" class="font-serif-display text-2xl font-black text-[#0B1120] mt-1">0</div>
+            <div class="text-[10.5px] text-emerald-700 font-bold mt-0.5">Firestore 即時同步</div>
+          </div>
+          <div class="tony-card p-4 bg-white">
+            <div class="text-[11px] font-bold text-[#64748B]">TONY老師學員 / 一般訪客</div>
+            <div id="kpi-student-ratio" class="font-serif-display text-2xl font-black text-[#B48327] mt-1">0 / 0</div>
+            <div class="text-[10.5px] text-[#64748B] mt-0.5">核心學員結構分布</div>
+          </div>
+          <div class="tony-card p-4 bg-white">
+            <div class="text-[11px] font-bold text-[#64748B]">管理員人數 (含系統創作者)</div>
+            <div id="kpi-admin-count" class="font-serif-display text-2xl font-black text-indigo-900 mt-1">1</div>
+            <div class="text-[10.5px] text-[#64748B] mt-0.5">RBAC 權限控管中</div>
+          </div>
+          <div class="tony-card p-4 bg-white">
+            <div class="text-[11px] font-bold text-[#64748B]">全站累計登錄總次數</div>
+            <div id="kpi-total-logins" class="font-serif-display text-2xl font-black text-teal-800 mt-1">0</div>
+            <div class="text-[10.5px] text-[#64748B] mt-0.5">含歷史紀錄追蹤</div>
+          </div>
+        </div>
+
+        <!-- Member Management Table Card -->
+        <div class="tony-card p-5 bg-white space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E1D8] pb-3">
+            <div>
+              <h3 class="font-serif-display text-base font-black text-[#0B1120] flex items-center gap-2">
+                <i data-lucide="users" class="w-4 h-4 text-[#C89B3C]"></i>
+                註冊會員名單與 RBAC 權限管理
+              </h3>
+              <p class="text-[11px] text-[#64748B]">系統創作者（mindnodeai@gmail.com）具備永久最高權限，受系統鎖定保護不可降維或刪除。</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="admin-member-search" type="text" oninput="renderSaasMembersTable()" placeholder="搜尋姓名、信箱、企業/學校..." class="tony-input px-3 py-1.5 text-xs w-52" />
+              <select id="admin-member-filter" onchange="renderSaasMembersTable()" class="tony-input px-2.5 py-1.5 text-xs font-bold">
+                <option value="all">全部身份與權限</option>
+                <option value="student">TONY老師學員</option>
+                <option value="guest">非學員(一般訪客)</option>
+                <option value="admin">Admin 管理員</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-[#E5E1D8]">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#0B1120] text-[#E5C068]">
+                  <th class="py-3 px-3 font-bold whitespace-nowrap">真實姓名 / 單位</th>
+                  <th class="py-3 px-3 font-bold whitespace-nowrap">電子信箱</th>
+                  <th class="py-3 px-3 font-bold whitespace-nowrap">身份類別</th>
+                  <th class="py-3 px-3 font-bold whitespace-nowrap">註冊時間</th>
+                  <th class="py-3 px-3 font-bold whitespace-nowrap text-center">登錄次數</th>
+                  <th class="py-3 px-3 font-bold whitespace-nowrap">權限角色</th>
+                  <th class="py-3 px-3 font-bold whitespace-nowrap text-right">管理操作（權限 / 歷史 / 刪除）</th>
+                </tr>
+              </thead>
+              <tbody id="saas-members-tbody" class="divide-y divide-[#E5E1D8] bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- AI Business Analytics Report Card (Date Range -> AI Report -> Export Word) -->
+        <div class="tony-card p-5 bg-white space-y-4 border-l-4 border-l-[#C89B3C]">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E1D8] pb-3">
+            <div>
+              <h3 class="font-serif-display text-base font-black text-[#0B1120] flex items-center gap-2">
+                <i data-lucide="bar-chart-3" class="w-4 h-4 text-[#C89B3C]"></i>
+                AI 會員營運與商業洞察分析報告（支援區間篩選與匯出 Word 檔）
+              </h3>
+              <p class="text-[11px] text-[#64748B]">設定起訖日期，自動統計區間註冊結構、企業/學校組成、登錄活躍度與歷史行為軌跡，由 AI 產出顧問級分析報告並輸出 `.docx`。</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <div class="flex items-center gap-1.5 bg-[#F7F5F0] px-2.5 py-1.5 rounded-xl border border-[#E5E1D8]">
+                <span class="font-bold text-[#475569]">起始</span>
+                <input id="analytics-start-date" type="date" class="bg-transparent font-mono-code font-bold text-[#0B1120] focus:outline-none" />
+              </div>
+              <span class="text-[#64748B] font-bold">至</span>
+              <div class="flex items-center gap-1.5 bg-[#F7F5F0] px-2.5 py-1.5 rounded-xl border border-[#E5E1D8]">
+                <span class="font-bold text-[#475569]">結束</span>
+                <input id="analytics-end-date" type="date" class="bg-transparent font-mono-code font-bold text-[#0B1120] focus:outline-none" />
+              </div>
+              <button type="button" id="btn-gen-analytics" onclick="generateAdminAiAnalyticsReport()" class="tony-btn-gold px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-sm">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                產出 AI 分析報告
+              </button>
+              <button type="button" onclick="exportAdminAnalyticsWord()" class="tony-btn-primary px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="file-text" class="w-3.5 h-3.5 text-blue-400"></i>
+                輸出成 WORD 檔 (.docx)
+              </button>
+            </div>
+          </div>
+
+          <div id="admin-analytics-preview" class="rounded-xl border border-[#E5E1D8] bg-[#FCFBF8] p-5 text-xs leading-relaxed max-h-[460px] overflow-y-auto">
+            <div class="text-center py-8 text-[#64748B]">
+              請確認上方起訖日期後點擊<strong>「產出 AI 分析報告」</strong>，系統將自動彙整該區間會員商業數據並撰寫完整分析報告。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Member History Detail Modal -->
+  <div id="member-history-modal" class="hidden fixed inset-0 z-[60] bg-[#0B1120]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="tony-card max-w-2xl w-full p-6 space-y-4 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-[#E5E1D8] pb-3">
+        <div>
+          <h3 id="history-modal-title" class="font-serif-display text-lg font-black text-[#0B1120]">會員歷史紀錄</h3>
+          <p id="history-modal-sub" class="text-xs text-[#64748B] font-mono-code"></p>
+        </div>
+        <button type="button" onclick="closeMemberHistoryModal()" class="text-[#64748B] hover:text-[#0B1120]"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="history-modal-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1 text-xs"></div>
+      <div class="flex justify-end pt-2 border-t border-[#E5E1D8]">
+        <button type="button" onclick="closeMemberHistoryModal()" class="tony-btn-primary px-4 py-2 rounded-xl text-xs font-bold">關閉紀錄</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Delete Member Confirmation Modal (No browser confirm()) -->
+  <div id="delete-member-modal" class="hidden fixed inset-0 z-[60] bg-[#0B1120]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="tony-card max-w-md w-full p-6 space-y-4 border-2 border-red-200">
+      <div class="flex items-center gap-2.5 text-red-700">
+        <i data-lucide="alert-triangle" class="w-6 h-6 shrink-0"></i>
+        <h3 class="font-serif-display text-lg font-black">確認刪除此會員資料？</h3>
+      </div>
+      <p id="delete-member-desc" class="text-xs text-[#475569] leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeDeleteMemberModal()" class="px-4 py-2 rounded-xl bg-[#F1EFE9] text-xs font-bold text-[#334155]">取消</button>
+        <button type="button" onclick="confirmDeleteMember()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">確認永久刪除</button>
+      </div>
+    </div>
+  </div>
 
   <!-- API Key Modal -->
   <div id="apikey-modal" class="hidden fixed inset-0 z-50 bg-[#0B1120]/70 backdrop-blur-sm flex items-center justify-center p-4">
@@ -740,7 +1425,7 @@
         <button type="button" onclick="closeApiKeyModal()" class="text-[#64748B] hover:text-[#0B1120]"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <p class="text-xs text-[#475569] leading-relaxed">
-        請貼上您於 <strong>Google AI Studio</strong> 取得的 Gemini API Key。金鑰只會保存在您目前的瀏覽器本機空間（<code class="font-mono-code">localStorage</code>），<strong>絕不會上傳至 Firebase 或任何伺服器</strong>。
+        請貼上您於 <strong>Google AI Studio</strong> 取得的 Gemini API Key。金鑰只會暫存在您目前的瀏覽器頁面階段記憶體中，<strong>絕不會上傳至雲端資料庫或任何第三方伺服器</strong>。（若於預覽環境未填入，系統亦支援嘗試預設測試連線）
       </p>
       <input id="apikey-input" type="password" placeholder="AIzaSy..." class="tony-input w-full px-3.5 py-2.5 text-xs font-mono-code" />
       <div class="flex items-center justify-between gap-2 pt-2">
@@ -798,15 +1483,37 @@
   <div id="rules-modal" class="hidden fixed inset-0 z-50 bg-[#0B1120]/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="tony-card max-w-lg w-full p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-serif-display text-lg font-black text-[#0B1120]">Firebase 雲端規則建議（Firestore / Storage）</h3>
+        <h3 class="font-serif-display text-lg font-black text-[#0B1120]">Firebase 雲端規則建議（RBAC 管理員寫入保護）</h3>
         <button type="button" onclick="closeRulesModal()" class="text-[#64748B] hover:text-[#0B1120]"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <p class="text-xs text-[#475569]">已串接專案 <code class="font-mono-code font-bold text-[#0B1120]">k46-tonystudio-design-creation</code>。若上傳圖片或儲存時遇到權限受限，請在 Firebase Console 貼上以下教學測試規則：</p>
-      <pre id="rules-code-block" class="font-mono-code text-[11px] bg-[#0B1120] text-slate-200 p-3.5 rounded-xl overflow-x-auto leading-relaxed">// Firestore Rules &amp; Storage Rules (教學開發測試用)
-rules_version = '2';
+      <p class="text-xs text-[#475569]">已串接專案 <code class="font-mono-code font-bold text-[#0B1120]">k46-tonystudio-design-creation</code>。以下規則確保所有已登入學員可讀取課程教材，而「後台管理中心」教材與店面圖庫僅限管理員（含系統創作者）可新增或修改：</p>
+      <pre id="rules-code-block" class="font-mono-code text-[11px] bg-[#0B1120] text-slate-200 p-3.5 rounded-xl overflow-x-auto leading-relaxed">rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} { allow read, write: if true; }
+    function isSignedIn() { return request.auth != null; }
+    function isAdmin() {
+      return isSignedIn() &amp;&amp; (
+        request.auth.token.email == 'mindnodeai@gmail.com' ||
+        get(/databases/$(database)/documents/tony_saas_members/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+    match /tony_skills/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+    match /tony_storefronts/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+    match /tony_saas_members/{uid} {
+      allow read: if isSignedIn() &amp;&amp; (request.auth.uid == uid || isAdmin());
+      allow create, update: if isSignedIn() &amp;&amp; (request.auth.uid == uid || isAdmin());
+      allow delete: if isAdmin();
+    }
+    match /tony_saas_deleted/{uid} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
   }
 }</pre>
       <div class="flex justify-end gap-2">
@@ -845,6 +1552,33 @@ service cloud.firestore {
     let fbUploadBytesResumable = null;
     let fbGetDownloadURL = null;
 
+    // Firebase Auth & Member SaaS Handles
+    const CREATOR_ADMIN_EMAIL = 'mindnodeai@gmail.com';
+    let auth = null;
+    let fbGetDoc = null;
+    let fbGetDocs = null;
+    let fbUpdateDoc = null;
+    let fbDeleteDoc = null;
+    let fbCreateUserWithEmailAndPassword = null;
+    let fbSignInWithEmailAndPassword = null;
+    let fbSendEmailVerification = null;
+    let fbSendPasswordResetEmail = null;
+    let fbSignOut = null;
+    let fbGoogleAuthProvider = null;
+    let fbSignInWithPopup = null;
+    let fbUpdateProfile = null;
+
+    // Auth & RBAC Runtime State
+    let currentAuthUser = null;
+    let currentMemberProfile = null;
+    let allSaasMembers = [];
+    let membersUnsubscribe = null;
+    let currentMemberUnsubscribe = null;
+    let suppressAuthGateAutoSwitch = false;
+    let pendingUnverifiedCredentials = null;
+    let pendingDeleteMemberUid = null;
+    let adminAnalyticsReportMd = '';
+
     // ==================== 2. STATIC REFERENCE DATA ====================
     const DEFAULT_STOREFRONTS = [
       { id: "01", name: "社區騎樓店面", file: "assets/01-residential-arcade.png", desc: "台灣都會常見磁磚騎樓、鐵捲門與玻璃落地門，適合鄰里生活與日常服務品牌", imageUrl: "" },
@@ -874,11 +1608,11 @@ service cloud.firestore {
     ];
 
     const PD01_D_TIMEBOX = [
-      { stage: "SENSE", time: "00:00–00:45", sec: "45秒", q: "成長訊號是否等於因果？", fb: "事實與假設分離" },
-      { stage: "PREDICT", time: "00:45–01:45", sec: "60秒", q: "接受基準預測或需要比較？", fb: "基準線與誤差" },
-      { stage: "SIMULATE", time: "01:45–03:00", sec: "75秒", q: "保守／基準／積極／先查補貨彈性？", fb: "三情境與成本風險" },
-      { stage: "ACT", time: "03:00–04:15", sec: "75秒", q: "人工／人機協作／條件自動／高度自主？", fb: "權責與 KPI" },
-      { stage: "LEARN", time: "04:15–05:00", sec: "45秒", q: "提高備貨／換模型／持續學習／觀察？", fb: "三類誤差與改善" }
+      { stage: "SENSE", time: "00:00–00:45", sec: "45秒", startSec: 0, endSec: 45, q: "成長訊號是否等於因果？", fb: "事實與假設分離" },
+      { stage: "PREDICT", time: "00:45–01:45", sec: "60秒", startSec: 45, endSec: 105, q: "接受基準預測或需要比較？", fb: "基準線與誤差" },
+      { stage: "SIMULATE", time: "01:45–03:00", sec: "75秒", startSec: 105, endSec: 180, q: "保守／基準／積極／先查補貨彈性？", fb: "三情境與成本風險" },
+      { stage: "ACT", time: "03:00–04:15", sec: "75秒", startSec: 180, endSec: 255, q: "人工／人機協作／條件自動／高度自主？", fb: "權責與 KPI" },
+      { stage: "LEARN", time: "04:15–05:00", sec: "45秒", startSec: 255, endSec: 300, q: "提高備貨／換模型／持續學習／觀察？", fb: "三類誤差與改善" }
     ];
 
     const PD01_REF_FILES = {
@@ -1093,7 +1827,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     ];
 
     const DEFAULT_CHANGELOG = [
-      { time: "2026-11-29", code: "PD01", version: "1.1.1", note: "新增第三個核心模組「TONY AI 預測性運作五階段互動實驗室」（含 6 大案例、C 模式情境衝擊卡、D 模式 5 分鐘時間盒與 G1–G5 閘門）" },
+      { time: "2026-11-29", code: "PD01", version: "1.1.1", note: "新增第三個核心模組「TONY AI 預測性運作五階段互動實驗室」（含 6 大案例、C 模式情境衝擊卡、D 模式 5 分鐘課堂計時器與 G1–G5 閘門）" },
       { time: "2026-11-29", code: "M01", version: "1.5", note: "新增「1 張外觀概念圖＋3 張室內分區圖（皆附繁體中文圖說）」完整生成與三件套嵌入" },
       { time: "2026-11-29", code: "M01", version: "1.4", note: "導入 6 款台灣在地特色空店面素材選擇器" },
       { time: "2026-11-28", code: "M-10", version: "1.2.5", note: "導入 TONY-Skill-Standard-v2.0 與 G1–G6 護欄" }
@@ -1109,9 +1843,20 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     ];
 
     // ==================== 4. STATE ====================
-    let skills = structuredClone(DEFAULT_SKILLS);
-    let storefronts = structuredClone(DEFAULT_STOREFRONTS);
-    let changelog = structuredClone(DEFAULT_CHANGELOG);
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function withTimeout(promise, ms = 3000, fallbackVal = null) {
+      return Promise.race([
+        Promise.resolve(promise).catch(() => fallbackVal),
+        new Promise((resolve) => setTimeout(() => resolve(fallbackVal), ms))
+      ]);
+    }
+
+    let skills = deepClone(DEFAULT_SKILLS);
+    let storefronts = deepClone(DEFAULT_STOREFRONTS);
+    let changelog = deepClone(DEFAULT_CHANGELOG);
 
     let activeTab = 'hub';
     let activeSkillCode = 'M01';
@@ -1139,10 +1884,14 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       generic_topic: ''
     };
 
-    // AI Lab State
+    // PD01 5-Minute Timebox Interactive Timer State
+    let pd01TimerElapsed = 0; // 0 to 300 seconds
+    let pd01TimerRunning = false;
+    let pd01TimerInterval = null;
+
+    // AI Lab State (In-memory session key for strict security & zero browser storage leak)
     let userGeminiApiKey = '';
-    try { userGeminiApiKey = localStorage.getItem('tony_gemini_api_key') || ''; } catch (_) {}
-    let activeAiModel = 'gemini-4-hydrogen';
+    let activeAiModel = 'gemini-3-flash-preview';
     let aiChatHistory = [];
     let aiCanvasContent = '';
     let aiGeneratedImages = [];
@@ -1225,6 +1974,12 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       return bytes;
+    }
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
     // ==================== 5B. KATEX & MERMAID ENGINE ====================
@@ -1403,48 +2158,141 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
     async function initFirebase() {
       try {
-        const [appMod, fsMod, stMod] = await Promise.all([
+        const [appMod, fsMod, stMod, authMod] = await Promise.all([
           import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
           import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js"),
-          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js")
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js")
         ]);
 
         fbDoc = fsMod.doc;
         fbSetDoc = fsMod.setDoc;
+        fbGetDoc = fsMod.getDoc;
+        fbGetDocs = fsMod.getDocs;
+        fbUpdateDoc = fsMod.updateDoc;
+        fbDeleteDoc = fsMod.deleteDoc;
         fbCollection = fsMod.collection;
         fbOnSnapshot = fsMod.onSnapshot;
         fbStorageRef = stMod.ref;
         fbUploadBytesResumable = stMod.uploadBytesResumable;
         fbGetDownloadURL = stMod.getDownloadURL;
 
+        fbCreateUserWithEmailAndPassword = authMod.createUserWithEmailAndPassword;
+        fbSignInWithEmailAndPassword = authMod.signInWithEmailAndPassword;
+        fbSendEmailVerification = authMod.sendEmailVerification;
+        fbSendPasswordResetEmail = authMod.sendPasswordResetEmail;
+        fbSignOut = authMod.signOut;
+        fbGoogleAuthProvider = authMod.GoogleAuthProvider;
+        fbSignInWithPopup = authMod.signInWithPopup;
+        fbUpdateProfile = authMod.updateProfile;
+
         const app = appMod.initializeApp(firebaseConfig);
         db = fsMod.getFirestore(app);
         storage = stMod.getStorage(app);
+        try {
+          auth = authMod.initializeAuth(app, {
+            persistence: [
+              authMod.browserLocalPersistence,
+              authMod.browserSessionPersistence,
+              authMod.inMemoryPersistence
+            ],
+            popupRedirectResolver: authMod.browserPopupRedirectResolver
+          });
+        } catch (_) {
+          auth = authMod.getAuth(app);
+        }
 
-        fbOnSnapshot(fbCollection(db, 'tony_skills'), (snap) => {
+        // Initialize Default Analytics Date Range (Past 30 Days to Today)
+        initAnalyticsDefaultDates();
+
+        // Listen to Firebase Auth State (Strict Auth Gate + Double Opt-In + RBAC)
+        authMod.onAuthStateChanged(auth, async (user) => {
+          const bootLoader = document.getElementById('auth-boot-loader');
+          if (bootLoader) bootLoader.classList.add('hidden-tab', 'hidden');
+          if (suppressAuthGateAutoSwitch) return;
+
+          if (!user) {
+            currentAuthUser = null;
+            currentMemberProfile = null;
+            stopCurrentMemberListener();
+            stopAdminMembersListener();
+            showAuthGateView();
+            return;
+          }
+
+          // Enforce strict Double Opt-in for Email/Password accounts
+          const isGoogleProvider = (user.providerData || []).some(p => p.providerId === 'google.com');
+          if (!user.emailVerified && !isGoogleProvider) {
+            await withTimeout(fbSignOut(auth), 2000);
+            currentAuthUser = null;
+            currentMemberProfile = null;
+            stopCurrentMemberListener();
+            stopAdminMembersListener();
+            showAuthGateView();
+            showAuthAlert('red', '信箱尚未完成驗證（已阻擋登入）', '您的帳號尚未點擊驗證連結（emailVerified 為 false）。請先至信箱完成驗證後再登入！');
+            return;
+          }
+
+          // Check if account was deleted by Admin (Creator account is permanently immune)
+          const emailLower = (user.email || '').toLowerCase();
+          if (emailLower !== CREATOR_ADMIN_EMAIL && db && fbGetDoc && fbDoc) {
+            try {
+              const delSnap = await withTimeout(fbGetDoc(fbDoc(db, 'tony_saas_deleted', user.uid)), 2500, null);
+              if (delSnap && typeof delSnap.exists === 'function' && delSnap.exists()) {
+                await withTimeout(fbSignOut(auth), 2000);
+                currentAuthUser = null;
+                currentMemberProfile = null;
+                showAuthGateView();
+                showAuthAlert('red', '帳號權限已停用', '此會員紀錄已由系統管理員移除，如需協助請聯繫學院管理員。');
+                return;
+              }
+            } catch (_) {}
+          }
+
+          currentAuthUser = user;
+          await syncAuthenticatedMember(user, isGoogleProvider);
+          startCloudContentListeners();
+        });
+      } catch (err) {
+        console.warn('Firebase init error:', err);
+        setFirebaseStatus('err', '連線異常');
+        showAuthGateView();
+      }
+    }
+
+    let skillsListenerUnsub = null;
+    let storefrontsListenerUnsub = null;
+
+    function startCloudContentListeners() {
+      if (!db || !fbCollection || !fbOnSnapshot) return;
+      if (!skillsListenerUnsub) {
+        skillsListenerUnsub = fbOnSnapshot(fbCollection(db, 'tony_skills'), (snap) => {
           setFirebaseStatus('ok', 'Firebase 已連線');
           if (!snap.empty) {
             const loaded = [];
             snap.forEach(d => loaded.push(d.data()));
-            // Ensure newly added built-in modules (like PD01) are auto-merged & seeded if absent in Firestore
             DEFAULT_SKILLS.forEach(defSkill => {
               if (!loaded.some(s => s.code === defSkill.code)) {
-                loaded.push(structuredClone(defSkill));
-                fbSetDoc(fbDoc(db, 'tony_skills', defSkill.code), defSkill).catch(() => {});
+                loaded.push(deepClone(defSkill));
+                if (isCurrentUserAdmin()) {
+                  fbSetDoc(fbDoc(db, 'tony_skills', defSkill.code), defSkill).catch(() => {});
+                }
               }
             });
             loaded.sort((a, b) => (a.code || '').localeCompare(b.code || ''));
             skills = loaded;
             renderAll();
-          } else {
+          } else if (isCurrentUserAdmin()) {
             DEFAULT_SKILLS.forEach(s => fbSetDoc(fbDoc(db, 'tony_skills', s.code), s).catch(() => {}));
           }
         }, (err) => {
-          console.warn('Firestore skills listener error:', err);
-          setFirebaseStatus('warn', '雲端權限待設定');
+          console.warn('Firestore skills listener warning:', err);
+          setFirebaseStatus('warn', '使用預設教材');
         });
+      }
 
-        fbOnSnapshot(fbCollection(db, 'tony_storefronts'), (snap) => {
+      if (!storefrontsListenerUnsub) {
+        storefrontsListenerUnsub = fbOnSnapshot(fbCollection(db, 'tony_storefronts'), (snap) => {
           if (!snap.empty) {
             const map = {};
             snap.forEach(d => { map[d.id] = d.data(); });
@@ -1453,25 +2301,1083 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
             renderAdminStorefronts();
           }
         }, () => {});
+      }
+    }
+
+    function stopCloudContentListeners() {
+      if (skillsListenerUnsub) { skillsListenerUnsub(); skillsListenerUnsub = null; }
+      if (storefrontsListenerUnsub) { storefrontsListenerUnsub(); storefrontsListenerUnsub = null; }
+    }
+
+    // ==================== 6B. AUTH GATE, DOUBLE OPT-IN & RBAC ENGINE ====================
+    const trackedSessionLogins = new Set();
+
+    function isCurrentUserAdmin() {
+      if (!currentAuthUser) return false;
+      const emailLower = (currentAuthUser.email || '').toLowerCase();
+      if (emailLower === CREATOR_ADMIN_EMAIL) return true;
+      return Boolean(currentMemberProfile && (currentMemberProfile.role === 'admin' || currentMemberProfile.isCreator));
+    }
+
+    function showAuthGateView() {
+      const boot = document.getElementById('auth-boot-loader');
+      const gate = document.getElementById('auth-gate-screen');
+      const main = document.getElementById('main-app-shell');
+      if (boot) boot.classList.add('hidden-tab', 'hidden');
+      if (gate) gate.classList.remove('hidden-tab', 'hidden');
+      if (main) main.classList.add('hidden-tab');
+      document.getElementById('saas-admin-modal')?.classList.add('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function showMainAppView() {
+      const boot = document.getElementById('auth-boot-loader');
+      const gate = document.getElementById('auth-gate-screen');
+      const main = document.getElementById('main-app-shell');
+      if (boot) boot.classList.add('hidden-tab', 'hidden');
+      if (gate) gate.classList.add('hidden-tab');
+      if (main) main.classList.remove('hidden-tab', 'hidden');
+      renderAll();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function switchAuthMode(mode) {
+      ['login', 'register', 'reset'].forEach(m => {
+        const form = document.getElementById(`auth-form-${m}`);
+        const tab = document.getElementById(`auth-tab-${m}`);
+        if (form) form.classList.toggle('hidden', m !== mode);
+        if (tab) {
+          tab.classList.toggle('nav-pill-active', m === mode);
+          tab.classList.toggle('nav-pill-idle', m !== mode);
+        }
+      });
+      hideAuthAlerts();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function syncRegIdentityStyle() {
+      const selected = document.querySelector('input[name="reg_member_type"]:checked')?.value || 'TONY老師學員';
+      const stLbl = document.getElementById('lbl-role-student');
+      const guLbl = document.getElementById('lbl-role-guest');
+      if (stLbl && guLbl) {
+        if (selected === 'TONY老師學員') {
+          stLbl.className = 'cursor-pointer rounded-xl border-2 border-[#C89B3C] bg-[#FBF5E6] p-2.5 flex items-center gap-2 transition';
+          guLbl.className = 'cursor-pointer rounded-xl border border-[#E5E1D8] bg-white p-2.5 flex items-center gap-2 transition';
+        } else {
+          guLbl.className = 'cursor-pointer rounded-xl border-2 border-[#C89B3C] bg-[#FBF5E6] p-2.5 flex items-center gap-2 transition';
+          stLbl.className = 'cursor-pointer rounded-xl border border-[#E5E1D8] bg-white p-2.5 flex items-center gap-2 transition';
+        }
+      }
+    }
+
+    function togglePasswordVisibility(inputId, iconId) {
+      const inp = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (!inp) return;
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      if (icon) {
+        icon.setAttribute('data-lucide', show ? 'eye-off' : 'eye');
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    function hideAuthAlerts() {
+      document.getElementById('auth-green-alert')?.classList.add('hidden');
+      document.getElementById('auth-red-alert')?.classList.add('hidden');
+      document.getElementById('auth-resend-verify-btn')?.classList.add('hidden');
+    }
+
+    function showAuthAlert(type, title, desc, showResend = false) {
+      hideAuthAlerts();
+      if (type === 'green') {
+        const box = document.getElementById('auth-green-alert');
+        document.getElementById('auth-green-title').textContent = title;
+        document.getElementById('auth-green-desc').textContent = desc;
+        box?.classList.remove('hidden');
+      } else {
+        const box = document.getElementById('auth-red-alert');
+        document.getElementById('auth-red-title').textContent = title;
+        document.getElementById('auth-red-desc').textContent = desc;
+        box?.classList.remove('hidden');
+        if (showResend) {
+          document.getElementById('auth-resend-verify-btn')?.classList.remove('hidden');
+        }
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function translateFirebaseAuthError(err) {
+      const code = err?.code || '';
+      if (code === 'auth/email-already-in-use') return '此電子信箱已經註冊過，請直接切換至「會員登入」或使用「忘記密碼」。';
+      if (code === 'auth/invalid-email') return '電子信箱格式不正確，請重新確認。';
+      if (code === 'auth/weak-password') return '密碼強度不足，請設定至少 6 位字元以上的密碼。';
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return '電子信箱或密碼不正確，請重新確認。';
+      if (code === 'auth/too-many-requests') return '嘗試次數過多，系統暫時保護中，請稍候幾分鐘再試。';
+      if (code === 'auth/popup-closed-by-user') return '您已關閉 Google 登入視窗。';
+      if (code === 'auth/unauthorized-domain') return '目前預覽網域尚未加入 Firebase Authentication 授權網域清單，請改用 Email 登入或於 Firebase Console 新增授權網域。';
+      return err?.message || '驗證發生未預期錯誤，請稍後再試。';
+    }
+
+    async function handleEmailRegister(ev) {
+      ev.preventDefault();
+      if (!auth || !fbCreateUserWithEmailAndPassword) return showToast('Firebase 認證模組初始化中，請稍候');
+
+      const memberType = document.querySelector('input[name="reg_member_type"]:checked')?.value || 'TONY老師學員';
+      const realName = document.getElementById('reg-realname').value.trim();
+      const orgName = document.getElementById('reg-org').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value;
+
+      if (!realName || !orgName || !email || !password) {
+        return showAuthAlert('red', '欄位未填寫完整', '請完整填寫真實姓名、企業/學校名稱、電子信箱與密碼。');
+      }
+
+      const btn = document.getElementById('btn-register-submit');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = '正在建立帳號並寄送驗證信...';
+      suppressAuthGateAutoSwitch = true;
+
+      try {
+        const cred = await fbCreateUserWithEmailAndPassword(auth, email, password);
+        if (fbUpdateProfile) {
+          await fbUpdateProfile(cred.user, { displayName: realName }).catch(() => {});
+        }
+
+        const nowIso = new Date().toISOString();
+        const emailLower = email.toLowerCase();
+        const isCreator = emailLower === CREATOR_ADMIN_EMAIL;
+        const memberDoc = {
+          uid: cred.user.uid,
+          email: emailLower,
+          realName,
+          orgName,
+          memberType,
+          role: isCreator ? 'admin' : 'user',
+          isCreator,
+          authProvider: 'password',
+          emailVerified: false,
+          loginCount: 0,
+          createdAt: nowIso,
+          lastLoginAt: '',
+          history: [
+            { time: nowIso, action: '註冊帳號（已寄發驗證信）', detail: `身份：${memberType}｜單位：${orgName}` }
+          ]
+        };
+
+        if (db && fbSetDoc && fbDoc) {
+          await withTimeout(fbSetDoc(fbDoc(db, 'tony_saas_members', cred.user.uid), memberDoc), 3000);
+        }
+
+        await fbSendEmailVerification(cred.user);
+        await withTimeout(fbSignOut(auth), 2000);
+        await fbSendEmailVerification(cred.user);
+        await fbSignOut(auth);
+
+        suppressAuthGateAutoSwitch = false;
+        switchAuthMode('login');
+        document.getElementById('login-email').value = email;
+        document.getElementById('login-password').value = '';
+        document.getElementById('auth-persistent-spam-tip')?.classList.remove('hidden');
+        showAuthAlert(
+          'green',
+          '請至信箱點擊驗證',
+          `驗證信已寄送至 ${email}！請前往信箱點擊驗證連結完成開通後再登入（若未收到請查看「垃圾郵件匣」）。`
+        );
+        showToast('註冊成功！請至信箱點擊驗證連結');
       } catch (err) {
-        console.warn('Firebase init error:', err);
-        setFirebaseStatus('err', '本機離線模式');
+        suppressAuthGateAutoSwitch = false;
+        showAuthAlert('red', '註冊失敗', translateFirebaseAuthError(err));
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    async function handleEmailLogin(ev) {
+      ev.preventDefault();
+      if (!auth || !fbSignInWithEmailAndPassword) return showToast('Firebase 認證模組初始化中，請稍候');
+
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const btn = document.getElementById('btn-login-submit');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = '正在驗證帳號與信箱狀態...';
+      hideAuthAlerts();
+      suppressAuthGateAutoSwitch = true;
+
+      try {
+        const cred = await fbSignInWithEmailAndPassword(auth, email, password);
+        await cred.user.reload().catch(() => {});
+
+        if (!cred.user.emailVerified) {
+          pendingUnverifiedCredentials = { email, password };
+          await fbSignOut(auth);
+          suppressAuthGateAutoSwitch = false;
+          document.getElementById('auth-persistent-spam-tip')?.classList.remove('hidden');
+          showAuthAlert(
+            'red',
+            '信箱尚未驗證，已阻擋登入！',
+            `您的信箱 (${email}) 尚未完成點擊驗證（emailVerified 為 false）。請至收件匣或「垃圾郵件匣」點擊確認信連結！`,
+            true
+          );
+          return;
+        }
+
+        pendingUnverifiedCredentials = null;
+        suppressAuthGateAutoSwitch = false;
+        currentAuthUser = cred.user;
+        await syncAuthenticatedMember(cred.user, false);
+        startCloudContentListeners();
+        showToast('歡迎登入 TONY 商業創新設計學院！');
+      } catch (err) {
+        suppressAuthGateAutoSwitch = false;
+        showAuthAlert('red', '登入失敗', translateFirebaseAuthError(err));
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    async function resendVerificationEmailFromLogin() {
+      if (!pendingUnverifiedCredentials || !auth) {
+        return showToast('請先輸入帳號與密碼點擊登入後再觸發重寄');
+      }
+      suppressAuthGateAutoSwitch = true;
+      try {
+        const cred = await fbSignInWithEmailAndPassword(auth, pendingUnverifiedCredentials.email, pendingUnverifiedCredentials.password);
+        await fbSendEmailVerification(cred.user);
+        await fbSignOut(auth);
+        suppressAuthGateAutoSwitch = false;
+        document.getElementById('auth-persistent-spam-tip')?.classList.remove('hidden');
+        showAuthAlert('green', '請至信箱點擊驗證', `已重新發送驗證信至 ${pendingUnverifiedCredentials.email}，請記得一併檢查「垃圾郵件匣」唷！`);
+      } catch (err) {
+        suppressAuthGateAutoSwitch = false;
+        showAuthAlert('red', '重寄驗證信失敗', translateFirebaseAuthError(err));
+      }
+    }
+
+    async function handleForgotPassword(ev) {
+      ev.preventDefault();
+      if (!auth || !fbSendPasswordResetEmail) return;
+      const email = document.getElementById('reset-email').value.trim();
+      if (!email) return;
+
+      const btn = document.getElementById('btn-reset-submit');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = '正在發送密碼重設信...';
+
+      try {
+        await fbSendPasswordResetEmail(auth, email);
+        document.getElementById('auth-persistent-spam-tip')?.classList.remove('hidden');
+        showAuthAlert(
+          'green',
+          '密碼重設信已寄出',
+          `重設連結已發送至 ${email}。溫馨提醒：信件有時會跑到「垃圾郵件匣」，請記得前往確認唷！`
+        );
+      } catch (err) {
+        showAuthAlert('red', '發送失敗', translateFirebaseAuthError(err));
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    async function handleGoogleSignIn() {
+      if (!auth || !fbGoogleAuthProvider || !fbSignInWithPopup) return showToast('Google 登入模組載入中，請稍候');
+      hideAuthAlerts();
+      try {
+        const provider = new fbGoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        await fbSignInWithPopup(auth, provider);
+      } catch (err) {
+        showAuthAlert('red', 'Google 登入未完成', translateFirebaseAuthError(err));
+      }
+    }
+
+    async function syncAuthenticatedMember(user, isGoogleProvider = false) {
+      const nowIso = new Date().toISOString();
+      const emailLower = (user.email || '').toLowerCase();
+      const isCreator = emailLower === CREATOR_ADMIN_EMAIL;
+      let profile = null;
+      let needsGoogleOnboarding = false;
+      const firstTrackInSession = !trackedSessionLogins.has(user.uid);
+      trackedSessionLogins.add(user.uid);
+
+      if (db && fbGetDoc && fbSetDoc && fbDoc) {
+        try {
+          const ref = fbDoc(db, 'tony_saas_members', user.uid);
+          const snap = await withTimeout(fbGetDoc(ref), 3000, null);
+
+          if (snap && typeof snap.exists === 'function' && snap.exists()) {
+            const existing = snap.data();
+            const nextCount = firstTrackInSession ? (Number(existing.loginCount || 0) + 1) : Number(existing.loginCount || 1);
+            const prevHistory = Array.isArray(existing.history) ? existing.history : [];
+            const nextHistory = firstTrackInSession
+              ? [{ time: nowIso, action: '登入平台', detail: `透過 ${isGoogleProvider ? 'Google 帳號' : 'Email 信箱驗證'} 登入（累計第 ${nextCount} 次）` }, ...prevHistory].slice(0, 80)
+              : prevHistory;
+
+            profile = {
+              ...existing,
+              uid: user.uid,
+              email: emailLower,
+              role: isCreator ? 'admin' : (existing.role || 'user'),
+              isCreator: isCreator ? true : Boolean(existing.isCreator),
+              emailVerified: true,
+              loginCount: nextCount,
+              lastLoginAt: nowIso,
+              history: nextHistory
+            };
+            withTimeout(fbSetDoc(ref, profile, { merge: true }), 3000);
+            if (isGoogleProvider && !existing.orgName) {
+              needsGoogleOnboarding = true;
+            }
+          } else if (snap) {
+            profile = {
+              uid: user.uid,
+              email: emailLower,
+              realName: user.displayName || emailLower.split('@')[0],
+              orgName: isCreator ? 'TONY STUDIO 創辦人總部' : '',
+              memberType: isCreator ? '系統創作者' : 'TONY老師學員',
+              role: isCreator ? 'admin' : 'user',
+              isCreator,
+              authProvider: isGoogleProvider ? 'google' : 'password',
+              emailVerified: true,
+              loginCount: 1,
+              createdAt: nowIso,
+              lastLoginAt: nowIso,
+              history: [
+                { time: nowIso, action: '首次登入並建立會員檔案', detail: `透過 ${isGoogleProvider ? 'Google' : 'Email'} 完成認證` }
+              ]
+            };
+            withTimeout(fbSetDoc(ref, profile), 3000);
+            if (isGoogleProvider && !isCreator) {
+              needsGoogleOnboarding = true;
+            }
+          }
+        } catch (err) {
+          console.warn('syncAuthenticatedMember fallback:', err);
+        }
+      }
+
+      if (!profile) {
+        profile = {
+          uid: user.uid,
+          email: emailLower,
+          realName: user.displayName || emailLower.split('@')[0],
+          orgName: isCreator ? 'TONY STUDIO' : '會員',
+          memberType: isCreator ? '系統創作者' : 'TONY老師學員',
+          role: isCreator ? 'admin' : 'user',
+          isCreator,
+          loginCount: 1,
+          createdAt: nowIso,
+          lastLoginAt: nowIso,
+          history: []
+        };
+      }
+
+      currentMemberProfile = profile;
+      updateHeaderAuthUI();
+      showMainAppView();
+      startCurrentMemberListener(user.uid);
+
+      if (profile.role === 'admin' || isCreator) {
+        startAdminMembersListener();
+      } else {
+        stopAdminMembersListener();
+      }
+
+      if (needsGoogleOnboarding) {
+        document.getElementById('google-ob-name').value = profile.realName || '';
+        document.getElementById('google-ob-org').value = '';
+        document.getElementById('google-onboarding-modal')?.classList.remove('hidden');
+      }
+    }
+
+    function startCurrentMemberListener(uid) {
+      stopCurrentMemberListener();
+      if (!db || !fbOnSnapshot || !uid) return;
+      currentMemberUnsubscribe = fbOnSnapshot(fbDoc(db, 'tony_saas_members', uid), async (snap) => {
+        if (!snap.exists()) {
+          if (currentAuthUser && (currentAuthUser.email || '').toLowerCase() !== CREATOR_ADMIN_EMAIL) {
+            await fbSignOut(auth).catch(() => {});
+            showToast('您的帳號權限已變更，請重新登入');
+          }
+          return;
+        }
+        const data = snap.data();
+        const isCreator = (data.email || '').toLowerCase() === CREATOR_ADMIN_EMAIL || Boolean(data.isCreator);
+        currentMemberProfile = {
+          ...data,
+          role: isCreator ? 'admin' : (data.role || 'user'),
+          isCreator
+        };
+        updateHeaderAuthUI();
+        if (isCurrentUserAdmin()) {
+          startAdminMembersListener();
+          if (activeTab === 'admin') renderAdmin();
+        } else {
+          stopAdminMembersListener();
+        }
+      }, () => {});
+    }
+
+    function stopCurrentMemberListener() {
+      if (currentMemberUnsubscribe) {
+        currentMemberUnsubscribe();
+        currentMemberUnsubscribe = null;
+      }
+    }
+
+    async function submitGoogleOnboarding(ev) {
+      ev.preventDefault();
+      if (!currentAuthUser || !db || !fbSetDoc) return;
+      const memberType = document.getElementById('google-ob-type').value;
+      const realName = document.getElementById('google-ob-name').value.trim();
+      const orgName = document.getElementById('google-ob-org').value.trim();
+      if (!realName || !orgName) return;
+
+      const nowIso = new Date().toISOString();
+      const prevHistory = Array.isArray(currentMemberProfile?.history) ? currentMemberProfile.history : [];
+      const updated = {
+        ...currentMemberProfile,
+        memberType,
+        realName,
+        orgName,
+        history: [{ time: nowIso, action: '完善學員基本資料', detail: `身份：${memberType}｜單位：${orgName}` }, ...prevHistory].slice(0, 80)
+      };
+      currentMemberProfile = updated;
+      await fbSetDoc(fbDoc(db, 'tony_saas_members', currentAuthUser.uid), updated, { merge: true }).catch(() => {});
+      document.getElementById('google-onboarding-modal')?.classList.add('hidden');
+      updateHeaderAuthUI();
+      showToast('學員資料已儲存，歡迎開始課程！');
+    }
+
+    async function logMemberActivity(action, detail = '') {
+      if (!currentAuthUser || !db || !fbSetDoc || !currentMemberProfile) return;
+      const nowIso = new Date().toISOString();
+      const prev = Array.isArray(currentMemberProfile.history) ? currentMemberProfile.history : [];
+      const updatedHistory = [{ time: nowIso, action, detail }, ...prev].slice(0, 80);
+      currentMemberProfile.history = updatedHistory;
+      await fbSetDoc(fbDoc(db, 'tony_saas_members', currentAuthUser.uid), { history: updatedHistory }, { merge: true }).catch(() => {});
+    }
+
+    function updateHeaderAuthUI() {
+      const nameEl = document.getElementById('header-member-name');
+      const roleEl = document.getElementById('header-member-role');
+      const adminBtn = document.getElementById('saas-admin-entry-btn');
+      const navAdminBtn = document.getElementById('nav-admin');
+      const mnavAdminBtn = document.getElementById('mnav-admin');
+      const fbStatusBtn = document.getElementById('fb-status-btn');
+      const tabAdminSec = document.getElementById('tab-admin');
+
+      if (!currentMemberProfile) return;
+      const isCreator = currentMemberProfile.isCreator || (currentMemberProfile.email || '').toLowerCase() === CREATOR_ADMIN_EMAIL;
+      const isAdmin = isCreator || currentMemberProfile.role === 'admin';
+
+      if (nameEl) nameEl.textContent = currentMemberProfile.realName || currentMemberProfile.email;
+      if (roleEl) roleEl.textContent = isCreator ? 'CREATOR 創作者' : (isAdmin ? 'ADMIN 管理員' : (currentMemberProfile.memberType || 'USER'));
+
+      if (adminBtn) {
+        adminBtn.classList.toggle('hidden', !isAdmin);
+        adminBtn.classList.toggle('flex', isAdmin);
+      }
+      if (navAdminBtn) navAdminBtn.classList.toggle('hidden-tab', !isAdmin);
+      if (mnavAdminBtn) mnavAdminBtn.classList.toggle('hidden-tab', !isAdmin);
+      if (fbStatusBtn) fbStatusBtn.classList.toggle('hidden-tab', !isAdmin);
+
+      if (!isAdmin) {
+        if (tabAdminSec) tabAdminSec.classList.add('hidden-tab');
+        document.getElementById('saas-admin-modal')?.classList.add('hidden');
+        document.getElementById('import-skill-modal')?.classList.add('hidden');
+        document.getElementById('rules-modal')?.classList.add('hidden');
+        if (activeTab === 'admin') {
+          switchTab('hub');
+        }
+      }
+    }
+
+    async function handleMemberLogout() {
+      if (!auth) return;
+      await logMemberActivity('會員主動登出系統', '安全結束學習階段').catch(() => {});
+      stopCurrentMemberListener();
+      stopAdminMembersListener();
+      stopCloudContentListeners();
+      if (currentAuthUser) trackedSessionLogins.delete(currentAuthUser.uid);
+      activeTab = 'hub';
+      await fbSignOut(auth).catch(() => {});
+      hideAuthAlerts();
+      showToast('您已安全登出系統');
+    }
+
+    // ==================== 6C. SAAS ADMIN DASHBOARD, RBAC, CSV & AI WORD ANALYTICS ====================
+    function initAnalyticsDefaultDates() {
+      const end = new Date();
+      const start = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+      const sEl = document.getElementById('analytics-start-date');
+      const eEl = document.getElementById('analytics-end-date');
+      if (sEl && !sEl.value) sEl.value = start.toISOString().slice(0, 10);
+      if (eEl && !eEl.value) eEl.value = end.toISOString().slice(0, 10);
+    }
+
+    function startAdminMembersListener() {
+      if (membersUnsubscribe || !db || !fbCollection || !fbOnSnapshot || !isCurrentUserAdmin()) return;
+      membersUnsubscribe = fbOnSnapshot(fbCollection(db, 'tony_saas_members'), (snap) => {
+        const arr = [];
+        snap.forEach(d => arr.push({ uid: d.id, ...d.data() }));
+        arr.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+        allSaasMembers = arr;
+        renderSaasAdminDashboard();
+      }, (err) => {
+        console.warn('Admin members listener warning:', err);
+      });
+    }
+
+    function stopAdminMembersListener() {
+      if (membersUnsubscribe) {
+        membersUnsubscribe();
+        membersUnsubscribe = null;
+      }
+    }
+
+    function openSaasAdminModal() {
+      if (!isCurrentUserAdmin()) return showToast('權限不足：僅限管理員進入管理後台');
+      initAnalyticsDefaultDates();
+      startAdminMembersListener();
+      const chip = document.getElementById('saas-admin-role-chip');
+      if (chip) {
+        const isCreator = (currentAuthUser?.email || '').toLowerCase() === CREATOR_ADMIN_EMAIL;
+        chip.textContent = isCreator ? 'CREATOR 最高權限' : 'ADMIN 管理員';
+      }
+      document.getElementById('saas-admin-modal')?.classList.remove('hidden');
+      renderSaasAdminDashboard();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeSaasAdminModal() {
+      document.getElementById('saas-admin-modal')?.classList.add('hidden');
+    }
+
+    function formatDisplayDateTime(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso);
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function renderSaasAdminDashboard() {
+      if (!isCurrentUserAdmin()) return;
+      const total = allSaasMembers.length;
+      const students = allSaasMembers.filter(m => (m.memberType || '').includes('學員') && !(m.memberType || '').includes('非學員')).length;
+      const guests = allSaasMembers.filter(m => (m.memberType || '').includes('非學員')).length;
+      const admins = allSaasMembers.filter(m => m.role === 'admin' || (m.email || '').toLowerCase() === CREATOR_ADMIN_EMAIL).length;
+      const totalLogins = allSaasMembers.reduce((acc, m) => acc + Number(m.loginCount || 0), 0);
+
+      const elTotal = document.getElementById('kpi-total-members');
+      const elRatio = document.getElementById('kpi-student-ratio');
+      const elAdmin = document.getElementById('kpi-admin-count');
+      const elLogins = document.getElementById('kpi-total-logins');
+      if (elTotal) elTotal.textContent = String(total);
+      if (elRatio) elRatio.textContent = `${students} / ${guests}`;
+      if (elAdmin) elAdmin.textContent = String(Math.max(1, admins));
+      if (elLogins) elLogins.textContent = String(totalLogins);
+
+      renderSaasMembersTable();
+    }
+
+    function renderSaasMembersTable() {
+      const tbody = document.getElementById('saas-members-tbody');
+      if (!tbody || !isCurrentUserAdmin()) return;
+
+      const kw = (document.getElementById('admin-member-search')?.value || '').trim().toLowerCase();
+      const filter = document.getElementById('admin-member-filter')?.value || 'all';
+
+      const filtered = allSaasMembers.filter(m => {
+        const emailLower = (m.email || '').toLowerCase();
+        const isCreator = emailLower === CREATOR_ADMIN_EMAIL || Boolean(m.isCreator);
+        const role = isCreator ? 'admin' : (m.role || 'user');
+        if (filter === 'student' && !((m.memberType || '').includes('學員') && !(m.memberType || '').includes('非學員'))) return false;
+        if (filter === 'guest' && !(m.memberType || '').includes('非學員')) return false;
+        if (filter === 'admin' && role !== 'admin') return false;
+        if (kw) {
+          const hay = `${m.realName || ''} ${m.email || ''} ${m.orgName || ''} ${m.memberType || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-[#64748B]">尚無符合篩選條件的會員資料</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(m => {
+        const emailLower = (m.email || '').toLowerCase();
+        const isCreator = emailLower === CREATOR_ADMIN_EMAIL || Boolean(m.isCreator);
+        const isAdmin = isCreator || m.role === 'admin';
+        const histCount = Array.isArray(m.history) ? m.history.length : 0;
+
+        const roleBadge = isCreator
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0B1120] text-[#E5C068] border border-[#C89B3C] text-[10.5px] font-bold">👑 系統創作者 (Admin)</span>`
+          : isAdmin
+            ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-[10.5px] font-bold">🛡️ Admin 管理員</span>`
+            : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200 text-[10.5px] font-bold">User 一般會員</span>`;
+
+        const actionBtns = isCreator
+          ? `
+            <div class="inline-flex items-center justify-end gap-1.5">
+              <button type="button" onclick="openMemberHistoryModal('${escapeHtml(m.uid)}')" class="px-2.5 py-1 rounded-lg bg-[#FBF5E6] hover:bg-[#EFE0B8] text-[#8A6116] border border-[#EFE0B8] text-[11px] font-bold transition">
+                歷史紀錄 (${histCount})
+              </button>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-400 text-[10.5px] font-bold cursor-not-allowed" title="系統創作者受永久保護，不可降維或刪除">永久鎖定保護</span>
+            </div>
+          `
+          : `
+            <div class="inline-flex flex-wrap items-center justify-end gap-1.5">
+              <button type="button" onclick="toggleMemberRole('${escapeHtml(m.uid)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+                isAdmin
+                  ? 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200'
+                  : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border-indigo-200'
+              }">
+                ${isAdmin ? '降級為 User' : '升級為 Admin'}
+              </button>
+              <button type="button" onclick="openMemberHistoryModal('${escapeHtml(m.uid)}')" class="px-2.5 py-1 rounded-lg bg-[#F7F5F0] hover:bg-[#E5E1D8] text-[#0B1120] border border-[#E5E1D8] text-[11px] font-bold transition">
+                歷史紀錄 (${histCount})
+              </button>
+              <button type="button" onclick="requestDeleteMember('${escapeHtml(m.uid)}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-600 hover:text-white text-red-600 border border-red-200 text-[11px] font-bold transition">
+                刪除
+              </button>
+            </div>
+          `;
+
+        return `
+          <tr class="hover:bg-[#FCFBF8] transition">
+            <td class="py-3 px-3">
+              <div class="font-bold text-[#0B1120]">${escapeHtml(m.realName || '未填寫')}</div>
+              <div class="text-[11px] text-[#64748B]">${escapeHtml(m.orgName || '未填寫單位')}</div>
+            </td>
+            <td class="py-3 px-3 font-mono-code text-[11px] text-[#334155]">${escapeHtml(m.email || '')}</td>
+            <td class="py-3 px-3">
+              <span class="px-2 py-0.5 rounded-md text-[10.5px] font-bold ${
+                (m.memberType || '').includes('非學員')
+                  ? 'bg-slate-100 text-slate-700'
+                  : 'bg-[#FBF5E6] text-[#8A6116] border border-[#EFE0B8]'
+              }">${escapeHtml(m.memberType || 'TONY老師學員')}</span>
+            </td>
+            <td class="py-3 px-3 font-mono-code text-[11px] text-[#475569] whitespace-nowrap">${escapeHtml(formatDisplayDateTime(m.createdAt))}</td>
+            <td class="py-3 px-3 font-mono-code font-bold text-center text-[#0B1120]">${Number(m.loginCount || 0)}</td>
+            <td class="py-3 px-3 whitespace-nowrap">${roleBadge}</td>
+            <td class="py-3 px-3 text-right whitespace-nowrap">${actionBtns}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function toggleMemberRole(uid) {
+      if (!isCurrentUserAdmin() || !db || !fbSetDoc) return;
+      const target = allSaasMembers.find(m => m.uid === uid);
+      if (!target) return;
+      if ((target.email || '').toLowerCase() === CREATOR_ADMIN_EMAIL || target.isCreator) {
+        return showToast('系統創作者（mindnodeai@gmail.com）具備永久最高權限，不可降維！');
+      }
+
+      const nextRole = target.role === 'admin' ? 'user' : 'admin';
+      const nowIso = new Date().toISOString();
+      const prevHist = Array.isArray(target.history) ? target.history : [];
+      const nextHist = [
+        { time: nowIso, action: `管理員調整權限為 ${nextRole.toUpperCase()}`, detail: `操作者：${currentMemberProfile?.email || ''}` },
+        ...prevHist
+      ].slice(0, 80);
+
+      await fbSetDoc(fbDoc(db, 'tony_saas_members', uid), { role: nextRole, history: nextHist }, { merge: true });
+      showToast(`已將 ${target.realName || target.email} 權限變更為 ${nextRole.toUpperCase()}`);
+    }
+
+    function openMemberHistoryModal(uid) {
+      if (!isCurrentUserAdmin()) return;
+      const target = allSaasMembers.find(m => m.uid === uid);
+      if (!target) return;
+      document.getElementById('history-modal-title').textContent = `${target.realName || '會員'}｜完整行為與登入歷史紀錄`;
+      document.getElementById('history-modal-sub').textContent = `${target.email} ｜ 單位：${target.orgName || '—'} ｜ 累計登錄：${Number(target.loginCount || 0)} 次`;
+
+      const listEl = document.getElementById('history-modal-list');
+      const hist = Array.isArray(target.history) ? target.history : [];
+      if (hist.length === 0) {
+        listEl.innerHTML = `<div class="p-6 text-center text-[#64748B]">尚無歷史活動紀錄</div>`;
+      } else {
+        listEl.innerHTML = hist.map((h, i) => `
+          <div class="p-3 rounded-xl bg-[#FCFBF8] border border-[#E5E1D8] flex items-start justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="font-bold text-[#0B1120] flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-[#0B1120] text-[#E5C068] text-[10px] font-mono-code flex items-center justify-center">${i + 1}</span>
+                <span>${escapeHtml(h.action || '活動紀錄')}</span>
+              </div>
+              <div class="text-[11px] text-[#475569] pl-6">${escapeHtml(h.detail || '')}</div>
+            </div>
+            <span class="font-mono-code text-[10.5px] text-[#64748B] whitespace-nowrap">${escapeHtml(formatDisplayDateTime(h.time))}</span>
+          </div>
+        `).join('');
+      }
+      document.getElementById('member-history-modal')?.classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeMemberHistoryModal() {
+      document.getElementById('member-history-modal')?.classList.add('hidden');
+    }
+
+    function requestDeleteMember(uid) {
+      if (!isCurrentUserAdmin()) return;
+      const target = allSaasMembers.find(m => m.uid === uid);
+      if (!target) return;
+      if ((target.email || '').toLowerCase() === CREATOR_ADMIN_EMAIL || target.isCreator) {
+        return showToast('系統創作者（mindnodeai@gmail.com）受系統保護，不可刪除！');
+      }
+      pendingDeleteMemberUid = uid;
+      document.getElementById('delete-member-desc').textContent = `您即將永久刪除會員「${target.realName || ''} (${target.email})」的會員資料並停用其進入權限。此操作完成後無法復原，是否確認執行？`;
+      document.getElementById('delete-member-modal')?.classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeDeleteMemberModal() {
+      pendingDeleteMemberUid = null;
+      document.getElementById('delete-member-modal')?.classList.add('hidden');
+    }
+
+    async function confirmDeleteMember() {
+      if (!pendingDeleteMemberUid || !isCurrentUserAdmin() || !db || !fbDeleteDoc) return;
+      const target = allSaasMembers.find(m => m.uid === pendingDeleteMemberUid);
+      if (target && ((target.email || '').toLowerCase() === CREATOR_ADMIN_EMAIL || target.isCreator)) {
+        closeDeleteMemberModal();
+        return showToast('系統創作者不可刪除！');
+      }
+      try {
+        await fbSetDoc(fbDoc(db, 'tony_saas_deleted', pendingDeleteMemberUid), {
+          email: target?.email || '',
+          deletedAt: new Date().toISOString(),
+          deletedBy: currentMemberProfile?.email || ''
+        }).catch(() => {});
+        await fbDeleteDoc(fbDoc(db, 'tony_saas_members', pendingDeleteMemberUid));
+        showToast(`已刪除會員：${target?.realName || target?.email || ''}`);
+      } catch (err) {
+        showToast(`刪除失敗：${err.message}`);
+      } finally {
+        closeDeleteMemberModal();
+      }
+    }
+
+    // Export CSV with UTF-8 BOM (\ufeff) for Excel Traditional Chinese compatibility
+    function exportMembersCsv() {
+      if (!isCurrentUserAdmin()) return showToast('權限不足：僅限管理員匯出會員名單');
+      if (allSaasMembers.length === 0) return showToast('目前尚無會員資料可匯出');
+
+      const csvEscape = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const headers = ['真實姓名', '企業/學校名稱', '電子信箱', '身份類別', '權限角色', '信箱已驗證', '累計登錄次數', '註冊時間', '最後登錄時間'];
+      const rows = allSaasMembers.map(m => {
+        const isCreator = (m.email || '').toLowerCase() === CREATOR_ADMIN_EMAIL || m.isCreator;
+        const roleLabel = isCreator ? '系統創作者(Admin)' : (m.role === 'admin' ? 'Admin' : 'User');
+        return [
+          m.realName || '',
+          m.orgName || '',
+          m.email || '',
+          m.memberType || '',
+          roleLabel,
+          m.emailVerified ? '是' : '否',
+          Number(m.loginCount || 0),
+          formatDisplayDateTime(m.createdAt),
+          formatDisplayDateTime(m.lastLoginAt)
+        ].map(csvEscape).join(',');
+      });
+
+      const csvContent = '\ufeff' + [headers.map(csvEscape).join(','), ...rows].join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const ymd = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `TONY商業創新設計學院_會員名單_${ymd}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已匯出含 BOM 防亂碼之會員名單 CSV！');
+    }
+
+    async function generateAdminAiAnalyticsReport() {
+      if (!isCurrentUserAdmin()) return showToast('權限不足');
+      const startStr = document.getElementById('analytics-start-date')?.value;
+      const endStr = document.getElementById('analytics-end-date')?.value;
+      if (!startStr || !endStr) return showToast('請先選擇起始與結束日期');
+      if (startStr > endStr) return showToast('起始日期不可晚於結束日期');
+
+      const startTs = new Date(`${startStr}T00:00:00`).getTime();
+      const endTs = new Date(`${endStr}T23:59:59.999`).getTime();
+
+      const membersInRange = allSaasMembers.filter(m => {
+        const t = new Date(m.createdAt || 0).getTime();
+        return t >= startTs && t <= endTs;
+      });
+
+      const activeInRange = allSaasMembers.filter(m => {
+        const lastT = new Date(m.lastLoginAt || 0).getTime();
+        if (lastT >= startTs && lastT <= endTs) return true;
+        return (m.history || []).some(h => {
+          const ht = new Date(h.time || 0).getTime();
+          return ht >= startTs && ht <= endTs;
+        });
+      });
+
+      const studentCount = membersInRange.filter(m => (m.memberType || '').includes('學員') && !(m.memberType || '').includes('非學員')).length;
+      const guestCount = membersInRange.filter(m => (m.memberType || '').includes('非學員')).length;
+      const totalLoginsRange = activeInRange.reduce((s, m) => s + Number(m.loginCount || 0), 0);
+
+      const orgFreq = {};
+      membersInRange.forEach(m => {
+        const org = (m.orgName || '未填寫單位').trim();
+        orgFreq[org] = (orgFreq[org] || 0) + 1;
+      });
+      const topOrgs = Object.entries(orgFreq).sort((a, b) => b[1] - a[1]).slice(0, 8);
+
+      const recentEvents = [];
+      allSaasMembers.forEach(m => {
+        (m.history || []).forEach(h => {
+          const ht = new Date(h.time || 0).getTime();
+          if (ht >= startTs && ht <= endTs) {
+            recentEvents.push({ time: h.time, user: m.realName || m.email, org: m.orgName || '', action: h.action, detail: h.detail });
+          }
+        });
+      });
+      recentEvents.sort((a, b) => String(b.time).localeCompare(String(a.time)));
+
+      const btn = document.getElementById('btn-gen-analytics');
+      const previewEl = document.getElementById('admin-analytics-preview');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> 正在產出區間 AI 分析報告...`;
+      if (window.lucide) window.lucide.createIcons();
+
+      const statsSummaryText = `分析區間：${startStr} 至 ${endStr}\n` +
+        `- 全站累計總會員數：${allSaasMembers.length} 人\n` +
+        `- 區間內新註冊會員數：${membersInRange.length} 人（TONY老師學員：${studentCount} 人｜非學員一般訪客：${guestCount} 人）\n` +
+        `- 區間內活躍登錄會員數：${activeInRange.length} 人（累計總登錄次數：${totalLoginsRange} 次）\n` +
+        `- 主要企業/學校單位排行：${topOrgs.map(([k, v]) => `${k}(${v}人)`).join('、') || '尚無新增單位資料'}\n` +
+        `- 區間內關鍵行為事件抽樣（前 15 筆）：\n` +
+        (recentEvents.slice(0, 15).map(e => `  * [${formatDisplayDateTime(e.time)}] ${e.user}(${e.org})：${e.action} ${e.detail || ''}`).join('\n') || '  * 尚無區間行為事件');
+
+      try {
+        let generatedMd = '';
+        if (userGeminiApiKey.trim()) {
+          const prompt = `你是 TONY 商業創新設計學院的首席營運數據分析顧問。請依據以下真實平台會員資料庫統計數據，撰寫一份結構嚴謹、可直接匯出為正式 Word 報告的《SaaS 會員成長與學習活躍度商業洞察報告》（繁體中文，使用標準 Markdown 標題與表格）：\n\n${statsSummaryText}\n\n報告必須包含：\n# TONY 商業創新設計學院｜區間營運與會員數據 AI 分析報告\n## 一、執行摘要與核心營運指標總覽（含 Markdown 指標彙整表）\n## 二、學員身分結構與企業／學校來源洞察（含單位分布表）\n## 三、平台活躍度與課程模組學習行為分析\n## 四、高潛力企業內訓／招生轉化商機建議（區分已知數據 [FACT] 與顧問推論 [ASSUMPTION]）\n## 五、下階段營運增長與學員留存具體行動方案（30/60/90 天行動表）`;
+
+          const res = await callGeminiTextApi({
+            contents: [{ role: 'user', parts: [{ text: prompt }] }]
+          });
+          if (res.ok) {
+            generatedMd = res.result.candidates[0].content.parts[0].text.trim();
+          }
+        }
+
+        if (!generatedMd) {
+          const orgTableRows = topOrgs.length > 0
+            ? topOrgs.map(([org, cnt], idx) => `| ${idx + 1} | ${org} | ${cnt} 人 | ${membersInRange.length ? Math.round((cnt / membersInRange.length) * 100) : 0}% |`).join('\n')
+            : `| 1 | 區間內尚無新增單位 | 0 人 | 0% |`;
+
+          generatedMd = `# TONY 商業創新設計學院｜區間營運與會員數據分析報告\n\n` +
+            `> **分析統計區間**：${startStr} 至 ${endStr} ｜ **資料基準**：Firebase Firestore 即時會員庫 [FACT]\n\n` +
+            `## 一、執行摘要與核心營運指標總覽\n\n` +
+            `本報告針對 **${startStr} 至 ${endStr}** 期間之平台註冊會員結構、學員／訪客比例及學習互動紀錄進行盤點分析 [FACT]。區間內共新增 **${membersInRange.length} 位註冊會員**，並有 **${activeInRange.length} 位活躍會員**完成登入與課程實作互動。\n\n` +
+            `| 核心營運指標 | 統計數值 | 數據口徑與備註 |\n|---|---|---|\n` +
+            `| 全站累計總會員數 | ${allSaasMembers.length} 人 | 截至目前資料庫有效會員總數 [FACT] |\n` +
+            `| 區間新註冊會員數 | ${membersInRange.length} 人 | ${startStr} ~ ${endStr} 完成註冊 |\n` +
+            `| TONY老師學員人數 | ${studentCount} 人 | 課程／企業內訓正式學員 [FACT] |\n` +
+            `| 非學員(一般訪客)人數 | ${guestCount} 人 | 外部自主體驗與潛在商機名單 [FACT] |\n` +
+            `| 區間活躍會員數 | ${activeInRange.length} 人 | 區間內有實際登入或操作紀錄者 |\n` +
+            `| 活躍會員累計登錄總次數 | ${totalLoginsRange} 次 | 反映學員回訪與黏著程度 [FACT] |\n\n` +
+            `## 二、學員身分結構與企業／學校來源分布\n\n` +
+            `| 排名 | 企業 / 學校名稱 | 區間註冊人數 | 佔區間新增比例 |\n|---|---|---|---|\n${orgTableRows}\n\n` +
+            `## 三、區間會員互動與學習行為軌跡摘要\n\n` +
+            (recentEvents.slice(0, 10).map(e => `- **${formatDisplayDateTime(e.time)}**｜**${e.user}**（${e.org || '未填單位'}）：${e.action} — ${e.detail || '完成系統認證'}`).join('\n') || `- 本區間內暫無新增行為事件紀錄。`) + `\n\n` +
+            `## 四、商業轉化洞察與下階段行動建議\n\n` +
+            `- **深化核心學員課後實戰留存**：針對區間內 **${studentCount} 位 TONY老師學員**，建議結合 M-10 → M01 → PD01 三階段進階作業，提升三件套企劃書完課率 [ASSUMPTION]。\n` +
+            `- **精準開發企業內訓潛在客戶**：針對區間內 **${guestCount} 位非學員(一般訪客)** 與高集中度企業單位，可匯出 CSV 名單進行課後關懷與企業包班顧問提案 [ASSUMPTION]。\n` +
+            `- *提示：若於右上角「設定自帶 API Key」填入 Gemini API Key 後再次點擊產出，AI 顧問將針對個別單位屬性撰寫更深度的客製化洞察！*`;
+        }
+
+        adminAnalyticsReportMd = generatedMd;
+        previewEl.innerHTML = buildEditorialDocumentHtml(generatedMd, false);
+        renderMermaidContainers(previewEl);
+        showToast('AI 區間營運分析報告已產出！可點擊右側按鈕輸出成 WORD 檔');
+      } catch (err) {
+        showToast(`分析報告生成錯誤：${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    async function exportAdminAnalyticsWord() {
+      if (!isCurrentUserAdmin()) return showToast('權限不足');
+      if (!adminAnalyticsReportMd.trim()) {
+        await generateAdminAiAnalyticsReport();
+        if (!adminAnalyticsReportMd.trim()) return;
+      }
+      if (!window.docx) return showToast('Word 引擎載入中，請稍候');
+
+      try {
+        showToast('正在產生 AI 營運分析報告 Word (.docx) 檔...');
+        const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, Table, TableRow, TableCell, WidthType, BorderStyle, ShadingType, Header, Footer, PageNumber } = window.docx;
+        const startStr = document.getElementById('analytics-start-date')?.value || '';
+        const endStr = document.getElementById('analytics-end-date')?.value || '';
+        const blocks = parseMarkdownBlocks(adminAnalyticsReportMd);
+        const h1 = blocks.find(b => b.type === 'h1');
+        const reportTitle = h1 ? stripInlineMd(h1.text) : 'TONY 商業創新設計學院｜AI 營運分析報告';
+        const bodyBlocks = blocks.filter((b, i) => !(i === 0 && b.type === 'h1'));
+
+        const children = [
+          new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { before: 240, after: 100 },
+            children: [new TextRun({ text: 'TONY 商業創新設計學院｜SaaS 管理者商業決策中心', bold: true, color: 'B48327', size: 22, font: 'Microsoft JhengHei' })]
+          }),
+          new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { after: 140 },
+            children: [new TextRun({ text: reportTitle, bold: true, color: '0B1120', size: 38, font: 'Microsoft JhengHei' })]
+          }),
+          new Paragraph({
+            alignment: AlignmentType.CENTER,
+            spacing: { after: 280 },
+            children: [new TextRun({ text: `統計區間：${startStr} 至 ${endStr} ｜ 匯出日期：${new Date().toISOString().slice(0, 10)}`, color: '64748B', size: 18, font: 'Microsoft JhengHei' })]
+          })
+        ];
+
+        bodyBlocks.forEach(b => {
+          if (b.type === 'h1' || b.type === 'h2') {
+            children.push(new Paragraph({
+              heading: HeadingLevel.HEADING_1,
+              spacing: { before: 220, after: 110 },
+              border: { left: { style: BorderStyle.SINGLE, size: 18, color: 'C89B3C' }, bottom: { style: BorderStyle.SINGLE, size: 6, color: 'E5E1D8' } },
+              indent: { left: 100 },
+              children: [new TextRun({ text: ' ' + stripInlineMd(b.text), bold: true, color: '0B1120', size: 27, font: 'Microsoft JhengHei' })]
+            }));
+          } else if (b.type === 'h3') {
+            children.push(new Paragraph({
+              heading: HeadingLevel.HEADING_2,
+              spacing: { before: 160, after: 80 },
+              children: [new TextRun({ text: stripInlineMd(b.text), bold: true, color: '1E293B', size: 23, font: 'Microsoft JhengHei' })]
+            }));
+          } else if (b.type === 'quote') {
+            children.push(new Paragraph({
+              spacing: { before: 90, after: 110, line: 280 },
+              shading: { fill: 'FBF5E6', type: ShadingType.CLEAR, color: 'auto' },
+              border: { left: { style: BorderStyle.SINGLE, size: 14, color: 'C89B3C' } },
+              indent: { left: 140 },
+              children: makeDocxRichRuns(b.text, 20, '6B4C11')
+            }));
+          } else if (b.type === 'list') {
+            b.items.forEach(it => {
+              children.push(new Paragraph({
+                spacing: { after: 70, line: 280 },
+                indent: { left: 300, hanging: 150 },
+                children: [new TextRun({ text: '▪ ', bold: true, color: 'C89B3C', size: 20, font: 'Microsoft JhengHei' }), ...makeDocxRichRuns(it, 20, '334155')]
+              }));
+            });
+          } else if (b.type === 'table') {
+            const colWidth = Math.floor(9000 / Math.max(1, b.headers.length));
+            const tRows = [
+              new TableRow({
+                tableHeader: true,
+                children: b.headers.map(h => new TableCell({
+                  width: { size: colWidth, type: WidthType.DXA },
+                  shading: { fill: '0B1120', type: ShadingType.CLEAR, color: 'auto' },
+                  margins: { top: 80, bottom: 80, left: 100, right: 100 },
+                  children: [new Paragraph({ children: [new TextRun({ text: stripInlineMd(h), bold: true, color: 'E5C068', size: 18, font: 'Microsoft JhengHei' })] })]
+                }))
+              }),
+              ...b.rows.map((row, rIdx) => new TableRow({
+                children: row.map(c => new TableCell({
+                  width: { size: colWidth, type: WidthType.DXA },
+                  shading: { fill: rIdx % 2 === 1 ? 'F7F5F0' : 'FFFFFF', type: ShadingType.CLEAR, color: 'auto' },
+                  margins: { top: 70, bottom: 70, left: 100, right: 100 },
+                  children: [new Paragraph({ children: makeDocxRichRuns(c, 18, '1E293B') })]
+                }))
+              }))
+            ];
+            children.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: tRows }));
+            children.push(new Paragraph({ spacing: { after: 120 } }));
+          } else {
+            children.push(new Paragraph({ spacing: { after: 110, line: 290 }, children: makeDocxRichRuns(b.text, 20, '334155') }));
+          }
+        });
+
+        const docObj = new Document({
+          sections: [{
+            headers: {
+              default: new Header({
+                children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: 'TONY 商業創新設計學院｜營運數據分析報告', color: '94A3B8', size: 16, font: 'Microsoft JhengHei' })] })]
+              })
+            },
+            footers: {
+              default: new Footer({
+                children: [new Paragraph({
+                  alignment: AlignmentType.CENTER,
+                  children: [
+                    new TextRun({ text: '© 2020 TonyStudio. 本學習平台由 TONY 楊文澤資深AI科技顧問設計.   第 ', color: '94A3B8', size: 16, font: 'Microsoft JhengHei' }),
+                    new TextRun({ children: [PageNumber.CURRENT], color: '94A3B8', size: 16 }),
+                    new TextRun({ text: ' 頁', color: '94A3B8', size: 16, font: 'Microsoft JhengHei' })
+                  ]
+                })]
+              })
+            },
+            children
+          }]
+        });
+
+        const blob = await Packer.toBlob(docObj);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `TONY商業創新設計學院_AI營運分析報告_${startStr}_至_${endStr}.docx`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('已成功輸出 AI 分析報告 WORD 檔 (.docx)！');
+      } catch (err) {
+        console.error(err);
+        showToast(`匯出 Word 失敗：${err.message}`);
       }
     }
 
     async function persistSkillToCloud(skillObj) {
+      if (!isCurrentUserAdmin()) {
+        showToast('權限不足：僅限管理員可儲存與修改後台設定');
+        return;
+      }
       if (!db || !fbSetDoc || !fbDoc) return;
       try {
         await fbSetDoc(fbDoc(db, 'tony_skills', skillObj.code), skillObj);
       } catch (e) {
         console.warn('Firestore write warning:', e);
         setFirebaseStatus('warn', '雲端寫入受限');
-        showToast('已套用於本頁（若需寫入雲端請點右上角「雲端規則設定」）');
+        showToast('已套用於本頁（若需寫入雲端請確認已發布 Firestore 規則）');
       }
     }
 
     // ==================== 7. TAB NAVIGATION & TEACHER MODE ====================
     function switchTab(tab) {
+      if (tab === 'admin' && !isCurrentUserAdmin()) {
+        showToast('權限不足：「後台管理中心」僅限管理員檢視與修改管理');
+        tab = 'hub';
+      }
       activeTab = tab;
       ['hub', 'lab', 'ai', 'admin'].forEach(t => {
         const sec = document.getElementById(`tab-${t}`);
@@ -1500,6 +3406,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       const sk = skills.find(s => s.code === code) || skills[0];
       activeModeCode = sk.modes?.[0]?.code || 'A';
       activeStepIdx = 0;
+      logMemberActivity(`進入互動實作工作坊`, `選擇模組：${sk.code} ${sk.title}`).catch(() => {});
       switchTab('lab');
     }
 
@@ -1519,7 +3426,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       const countEl = document.getElementById('hub-skill-count');
       if (!grid) return;
 
-      const visible = skills.filter(s => s.status !== 'draft' || teacherMode);
+      const visible = skills.filter(s => s.status !== 'draft' || teacherMode || isCurrentUserAdmin());
       if (countEl) countEl.textContent = `共 ${visible.length} 個模組`;
 
       grid.innerHTML = visible.map(s => `
@@ -1598,7 +3505,6 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         document.getElementById('lab-teacher-notes').textContent = skill.teacherNotes || '（尚未設定教師備忘）';
       }
 
-      // Modes container (supports 3 or 4 modes cleanly)
       const modes = skill.modes || [{ code: 'A', label: 'A｜引導模式', desc: '逐步互動共創' }];
       if (!modes.some(m => m.code === activeModeCode)) activeModeCode = modes[0].code;
       const modesBox = document.getElementById('lab-modes-container');
@@ -1616,7 +3522,6 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         </button>
       `).join('');
 
-      // Steps
       const steps = skill.steps || [];
       document.getElementById('lab-steps-list').innerHTML = steps.map((st, idx) => `
         <button type="button" onclick="selectStep(${idx})" class="w-full text-left p-3 rounded-xl border transition ${
@@ -1632,7 +3537,6 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         </button>
       `).join('');
 
-      // Render Mermaid Workflow Diagram & KaTeX Formula Card for active skill
       const vizMeta = getSkillMermaidAndFormula(skill.code);
       const labMmdEl = document.getElementById('lab-mermaid-flow');
       if (labMmdEl) renderMermaidIntoElement(labMmdEl, vizMeta.mermaid);
@@ -1648,7 +3552,6 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         `;
       }
 
-      // Deliverables
       document.getElementById('lab-deliverables-list').innerHTML = (skill.deliverables || []).map(d => `
         <li class="flex items-start gap-2">
           <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5"></i>
@@ -1676,6 +3579,36 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     function selectStep(idx) {
       activeStepIdx = idx;
       renderLab();
+    }
+
+    function togglePd01Timer() {
+      if (pd01TimerRunning) {
+        clearInterval(pd01TimerInterval);
+        pd01TimerRunning = false;
+        renderLabCanvas();
+        return;
+      }
+      if (pd01TimerElapsed >= 300) pd01TimerElapsed = 0;
+      pd01TimerRunning = true;
+      pd01TimerInterval = setInterval(() => {
+        pd01TimerElapsed = Math.min(300, pd01TimerElapsed + 1);
+        if (pd01TimerElapsed >= 300) {
+          clearInterval(pd01TimerInterval);
+          pd01TimerRunning = false;
+          showToast('⏰ D 模式 5 分鐘時間盒演練完成！');
+        }
+        if (activeSkillCode === 'PD01' && activeTab === 'lab') {
+          renderLabCanvas();
+        }
+      }, 1000);
+      renderLabCanvas();
+    }
+
+    function resetPd01Timer() {
+      clearInterval(pd01TimerInterval);
+      pd01TimerRunning = false;
+      pd01TimerElapsed = 0;
+      renderLabCanvas();
     }
 
     function renderLabCanvas() {
@@ -1792,8 +3725,8 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         `;
       } else if (skill.code === 'PD01') {
         const selectedCase = PD01_CASES.find(c => c.id === labInputs.pd01_caseId) || PD01_CASES[0];
+        const remSec = Math.max(0, 300 - pd01TimerElapsed);
         container.innerHTML = `
-          <!-- 1. 6 Application Cases Grid -->
           <div class="space-y-2.5">
             <label class="font-bold text-[#0B1120] flex items-center gap-1.5">
               <i data-lucide="briefcase" class="w-4 h-4 text-teal-600"></i>
@@ -1821,7 +3754,6 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
             </div>
           </div>
 
-          <!-- 2. G1 Data Source & C-mode Shock Card -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block font-bold text-[#0B1120] mb-1">2. 資料來源類型（G1 來源閘門）</label>
@@ -1846,28 +3778,34 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
             </div>
           </div>
 
-          <!-- 3. Custom Industry / Role Context -->
           <div>
             <label class="block font-bold text-[#0B1120] mb-1">4. 產業別、企業角色與預測時間窗（選填）</label>
             <textarea rows="2" oninput="updateLabInput('pd01_roleContext', this.value)" placeholder="例如：連鎖手搖飲營運長，希望預測未來 4 週各門市熱銷品項備貨量，降低缺貨與鮮奶報廢率..." class="tony-input w-full px-3 py-2 text-xs">${escapeHtml(labInputs.pd01_roleContext)}</textarea>
           </div>
 
-          <!-- 4. D-Mode 5-Minute Timebox Visual Strip -->
-          <div class="rounded-xl bg-[#0B1120] text-white p-3.5 space-y-2 border border-teal-500/30">
-            <div class="flex items-center justify-between text-[11px]">
+          <div class="rounded-xl bg-[#0B1120] text-white p-3.5 space-y-2.5 border border-teal-500/30">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
               <span class="font-bold text-teal-300 flex items-center gap-1.5">
                 <i data-lucide="timer" class="w-3.5 h-3.5"></i>
-                D 模式 5 分鐘時間盒節奏（共 300 秒・五題快問快答一次結案）
+                D 模式 5 分鐘時間盒課堂計時器（剩餘 ${formatMMSS(remSec)}）
               </span>
-              <span class="font-mono-code text-[10px] text-[#E5C068]">${activeModeCode === 'D' ? '● 目前已啟用 D 模式' : '切換上方 D 模式適用'}</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="togglePd01Timer()" class="px-2.5 py-1 rounded-md text-[10.5px] font-bold ${pd01TimerRunning ? 'bg-amber-500 text-[#0B1120]' : 'bg-teal-500 text-[#0B1120]'}">
+                  ${pd01TimerRunning ? '暫停計時' : '啟動 5 分鐘計時'}
+                </button>
+                <button type="button" onclick="resetPd01Timer()" class="px-2 py-1 rounded-md bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-slate-200">重設</button>
+              </div>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
-              ${PD01_D_TIMEBOX.map(t => `
-                <div class="p-2 rounded-lg bg-white/10 border border-white/10">
-                  <div class="font-mono-code text-[10px] font-bold text-[#E5C068]">${t.stage} · ${t.sec}</div>
-                  <div class="text-[10px] text-slate-200 mt-0.5 leading-snug">${t.fb}</div>
-                </div>
-              `).join('')}
+              ${PD01_D_TIMEBOX.map(t => {
+                const isCurrent = pd01TimerElapsed >= t.startSec && pd01TimerElapsed < t.endSec;
+                return `
+                  <div class="p-2 rounded-lg border ${isCurrent && pd01TimerRunning ? 'bg-teal-500/30 border-teal-300' : 'bg-white/10 border-white/10'}">
+                    <div class="font-mono-code text-[10px] font-bold text-[#E5C068]">${t.stage} · ${t.sec}</div>
+                    <div class="text-[10px] text-slate-200 mt-0.5 leading-snug">${t.fb}</div>
+                  </div>
+                `;
+              }).join('')}
             </div>
           </div>
         `;
@@ -1980,7 +3918,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
       if (skill.code === 'PD01') {
         const c = PD01_CASES.find(x => x.id === labInputs.pd01_caseId) || PD01_CASES[0];
-        return `請正式啟動【${skill.title} v${skill.version}】Skill（先依治理規範完整顯示強制啟動宣言）。\n\n` +
+        return `請正式啟動【${skill.title} v${skill.version}】Skill（先依治理規範完整顯示啟動聲明）。\n\n` +
           `【本次實驗啟動設定】\n` +
           `- 執行模式：${modeObj.label}\n` +
           `- 應用主題：${c.title}（${c.scenario}）\n` +
@@ -2006,6 +3944,8 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     async function downloadSkillPackage(code) {
       const skill = skills.find(s => s.code === code) || skills[0];
       if (!skill) return;
+
+      logMemberActivity(`下載 Skill 技能包`, `${skill.code} v${skill.version}`).catch(() => {});
 
       if (skill.zipUrl) {
         const a = document.createElement('a');
@@ -2078,19 +4018,17 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     function saveUserApiKey() {
       const val = document.getElementById('apikey-input').value.trim();
       userGeminiApiKey = val;
-      try { localStorage.setItem('tony_gemini_api_key', val); } catch (_) {}
       updateApiKeyBadge();
       closeApiKeyModal();
-      showToast(val ? '已套用您的 Gemini API Key（僅存於本機瀏覽器）' : '已清除 API Key');
+      showToast(val ? '已套用您的 Gemini API Key' : '已清除 API Key');
     }
 
     function clearUserApiKey() {
       userGeminiApiKey = '';
       document.getElementById('apikey-input').value = '';
-      try { localStorage.removeItem('tony_gemini_api_key'); } catch (_) {}
       updateApiKeyBadge();
       closeApiKeyModal();
-      showToast('已清除本機 API Key');
+      showToast('已清除 API Key');
     }
 
     function updateApiKeyBadge() {
@@ -2137,7 +4075,6 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         else galleryBtnLbl.textContent = '依目前討論生圖';
       }
 
-      // Render skill-specific quick action buttons
       const qa = document.getElementById('ai-quick-actions');
       if (qa) {
         if (skill.code === 'PD01') {
@@ -2203,20 +4140,19 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
     async function callGeminiTextApi(payload) {
       const apiKey = userGeminiApiKey.trim();
-      if (!apiKey) {
-        return { ok: false, status: 401, error: '尚未設定自訂 API Key，請點擊右上角「設定自帶 API Key」填入後重試。' };
-      }
-
-      const candidateModels = activeAiModel === 'gemini-3.8-flash'
-        ? ['gemini-3.8-flash']
-        : [activeAiModel, 'gemini-3.8-flash'];
+      const candidateModels = activeAiModel === 'gemini-2.5-flash'
+        ? ['gemini-2.5-flash', 'gemini-3-flash-preview']
+        : [activeAiModel, 'gemini-2.5-flash'];
 
       let lastResult = null;
       for (const model of candidateModels) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const headers = { 'Content-Type': 'application/json' };
+        if (apiKey) headers['x-goog-api-key'] = apiKey;
+
         const resp = await fetchWithBackoff(url, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+          headers,
           body: JSON.stringify(payload)
         });
         const data = await resp.json().catch(() => ({}));
@@ -2226,7 +4162,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         lastResult = { ok: false, status: resp.status, modelUsed: model, error: data?.error?.message || `HTTP ${resp.status}` };
         if (resp.status !== 403 && resp.status !== 404) break;
       }
-      return lastResult;
+      return lastResult || { ok: false, status: 400, error: '連線失敗' };
     }
 
     async function sendAiMessage(customText = null) {
@@ -2321,20 +4257,17 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         return key;
       };
 
-      // 1. Mermaid fenced blocks (avoid literal triple backticks in HTML)
       const mmdBlockRe = new RegExp(CODE_FENCE + 'mermaid\\s*\\n([\\s\\S]*?)' + CODE_FENCE, 'gi');
       src = src.replace(mmdBlockRe, (_, code) => {
         return stash(`<div class="mermaid-box" data-mermaid-code="${encodeURIComponent(code.trim())}"></div>`);
       });
 
-      // 2. Display LaTeX $$...$$
       src = src.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => {
         return stash(`<div class="katex-block-box">${renderLatexSafe(expr, true)}</div>`);
       });
 
-      // 3. Inline LaTeX $...$ (avoid matching currency like $100)
-      src = src.replace(/(^|[^\\$])\$(?!\s)([^\n$]+?)(?<!\s)\$(?!\d)/g, (full, pre, expr) => {
-        if (/^\d[\d,.]*$/.test(expr.trim())) return full;
+      src = src.replace(/(^|[^\\$])\$([^\n$]+?)\$(?!\d)/g, (full, pre, expr) => {
+        if (!expr || /^\s|\s$/.test(expr) || /^\d[\d,.]*$/.test(expr.trim())) return full;
         return pre + stash(renderLatexSafe(expr, false));
       });
 
@@ -2371,8 +4304,8 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     function stripInlineMd(str) {
       let s = String(str || '');
       s = s.replace(/\$\$([\s\S]+?)\$\$/g, (_, e) => latexToReadableUnicode(e));
-      s = s.replace(/(^|[^\\$])\$(?!\s)([^\n$]+?)(?<!\s)\$(?!\d)/g, (full, pre, e) => {
-        if (/^\d[\d,.]*$/.test(e.trim())) return full;
+      s = s.replace(/(^|[^\\$])\$([^\n$]+?)\$(?!\d)/g, (full, pre, e) => {
+        if (!e || /^\s|\s$/.test(e) || /^\d[\d,.]*$/.test(e.trim())) return full;
         return pre + latexToReadableUnicode(e);
       });
       return s.replace(/\*\*(.+?)\*\*/g, '$1')
@@ -2391,8 +4324,8 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       };
 
       src = src.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => stash(`<div class="katex-block-box">${renderLatexSafe(expr, true)}</div>`));
-      src = src.replace(/(^|[^\\$])\$(?!\s)([^\n$]+?)(?<!\s)\$(?!\d)/g, (full, pre, expr) => {
-        if (/^\d[\d,.]*$/.test(expr.trim())) return full;
+      src = src.replace(/(^|[^\\$])\$([^\n$]+?)\$(?!\d)/g, (full, pre, expr) => {
+        if (!expr || /^\s|\s$/.test(expr) || /^\d[\d,.]*$/.test(expr.trim())) return full;
         return pre + stash(renderLatexSafe(expr, false));
       });
 
@@ -2416,7 +4349,6 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         const line = lines[i].trim();
         if (!line || line === '---' || line === '***') { i++; continue; }
 
-        // Fenced Mermaid diagram block
         if (line.toLowerCase().startsWith(CODE_FENCE + 'mermaid')) {
           i++;
           const mLines = [];
@@ -2429,7 +4361,6 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
           continue;
         }
 
-        // Display Math block $$...$$
         if (line.startsWith('$$')) {
           if (line.length > 4 && line.endsWith('$$')) {
             blocks.push({ type: 'math', expr: line.slice(2, -2).trim() });
@@ -2672,6 +4603,8 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       }
 
       const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+      logMemberActivity(`一鍵彙整顧問級報告`, `模組：${skill.code} ${skill.title}`).catch(() => {});
+
       const workshopPrompt = buildWorkshopPrompt();
       const chatContext = aiChatHistory.map(m => `${m.role === 'user' ? '學員' : '導師'}：${m.parts?.[0]?.text || ''}`).join('\n\n').slice(-6500);
       const btn = document.getElementById('btn-synthesize-proposal');
@@ -2702,9 +4635,9 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
       const synthesisInstruction = `你是頂尖設計創新、商業策略與預測性運作顧問。\n` +
         `請根據以下 Skill 規格、工作坊參數與共創對話，撰寫一份可直接提交給高層或課程評審的**完整正式定稿報告**。\n\n` +
-        `【強制品質門檻】\n` +
-        `1. 嚴禁只寫大綱或佔位文字；每個章節必須有具體推演、算式／表格、情境細節與可執行做法。\n` +
-        `2. 全文使用標準 Markdown（# 主標題、## 章節、### 子標題與標準 Markdown 表格），所有數據與假設明確標記 [FACT] 或 [ASSUMPTION]（PD01 另標記真實資料／合成教學資料／明示假設／未知）。\n` +
+        `【品質門檻】\n` +
+        `1. 每個章節必須有具體推演、算式／表格、情境細節與可執行做法，不可只列大綱。\n` +
+        `2. 全文使用標準 Markdown（# 主標題、## 章節、### 子標題與標準 Markdown 表格），所有數據與假設明確標記 [FACT] 或 [ASSUMPTION]。\n` +
         `3. 本次模組核心交付要求：${skillSpecificMandate}\n` +
         `4. 直接輸出報告正文，不要加上聊天開場白或結尾寒暄。\n\n` +
         `【Skill 完整規格】\n${skill.rawMd}`;
@@ -2754,6 +4687,8 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       }
 
       const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+      logMemberActivity(`生成 AI 視覺概念圖`, `模組：${skill.code}`).catch(() => {});
+
       const recentContext = aiChatHistory.slice(-4).map(m => m.parts?.[0]?.text || '').join('\n').slice(0, 1500);
       const canvasSnippet = aiCanvasContent.slice(0, 1200);
       const conceptContext = canvasSnippet || recentContext || skill.title;
@@ -2773,19 +4708,27 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       };
 
       const callImageModel = async (promptText) => {
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent`;
-        const response = await fetchWithBackoff(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: promptText }] }],
-            generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '16:9' } }
-          })
-        });
-        const result = await response.json().catch(() => ({}));
-        const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
-        if (!response.ok || !part) return { ok: false, status: response.status, error: result?.error?.message || '生圖失敗' };
-        return { ok: true, url: `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}` };
+        const imageModels = ['gemini-3.1-flash-image-preview', 'gemini-2.5-flash-image-preview', 'gemini-3.1-flash-image'];
+        for (const mName of imageModels) {
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${mName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const response = await fetchWithBackoff(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: promptText }] }],
+              generationConfig: { responseModalities: ['IMAGE'] }
+            })
+          });
+          const result = await response.json().catch(() => ({}));
+          const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+          if (response.ok && part) {
+            return { ok: true, url: `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}` };
+          }
+          if (response.status !== 404 && response.status !== 400) {
+            return { ok: false, status: response.status, error: result?.error?.message || '生圖失敗' };
+          }
+        }
+        return { ok: false, status: 400, error: '請確認 API Key 支援 Gemini Image 生圖模型' };
       };
 
       try {
@@ -2794,10 +4737,10 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
           setGalleryProgress('🧭 步驟 1/5：正在規劃 1 張外觀概念圖＋3 張室內分區圖與繁體中文圖說...');
 
           let shotPlan = [
-            { role: '外觀概念圖', title: `${st.name}｜門面外觀改造概念圖`, caption: `保留「${st.name}」原有台灣街景建築透視與結構，重新設計品牌招牌、暖色立面洗牆燈光與通透櫥窗陳列（概念設計示意）。`, englishPrompt: `Photorealistic architectural exterior renovation rendering of a Taiwanese storefront based on "${st.name}" (${st.desc}). Preserve authentic Taiwanese street perspective and facade structure while transforming signage, warm golden-hour lighting, and inviting window displays. Store concept: ${conceptContext}. No text overlays.` },
-            { role: '室內分區 01', title: '入口迎賓與主題策展展示區', caption: `踏入店內的第一視覺焦點，結合溫潤木質展示檯面、品牌故事牆與柔和重點軌道燈，讓顧客快速理解商店核心價值。`, englishPrompt: `Photorealistic interior architectural photography of Zone 1 (Entrance Welcome & Flagship Curated Display Area) inside a modern Taiwanese concept store. Warm wood and stone display counters, gallery spotlighting, cohesive brand atmosphere for: ${conceptContext}. No text overlays.` },
-            { role: '室內分區 02', title: '核心互動體驗與客製服務吧台區', caption: `串聯主要服務流程的互動核心區，配置開放式體驗中島、觸感材質樣品與親切的一對一交流吧台。`, englishPrompt: `Photorealistic interior architectural photography of Zone 2 (Core Interactive Experience & Custom Service Counter Area) inside the same Taiwanese concept store. Open interactive island bar, warm ambient pendant lamps, tactile craft materials for: ${conceptContext}. No text overlays.` },
-            { role: '室內分區 03', title: '沉浸休憩與社群交流亮點區', caption: `店內深處的慢節奏停留場域，以自然採光、軟質植栽與彈性座位打造深度交流與工作坊空間。`, englishPrompt: `Photorealistic interior architectural photography of Zone 3 (Immersive Lounge & Community Gathering Corner) inside the same Taiwanese concept store. Cozy seating alcoves, diffused daylight, warm timber accents for: ${conceptContext}. No text overlays.` }
+            { role: '外觀概念圖', title: `${st.name}｜門面外觀改造概念圖`, caption: `保留「${st.name}」原有台灣街景建築透視與結構，重新設計品牌招牌、暖色立面洗牆燈光與通透櫥窗陳列（概念設計示意）。`, englishPrompt: `Photorealistic architectural exterior renovation rendering of a Taiwanese storefront based on "${st.name}" (${st.desc}). Preserve authentic Taiwanese street perspective and facade structure while transforming signage, warm golden-hour lighting, and inviting window displays. Store concept: ${conceptContext}. 16:9 widescreen, no text overlays.` },
+            { role: '室內分區 01', title: '入口迎賓與主題策展展示區', caption: `踏入店內的第一視覺焦點，結合溫潤木質展示檯面、品牌故事牆與柔和重點軌道燈，讓顧客快速理解商店核心價值。`, englishPrompt: `Photorealistic interior architectural photography of Zone 1 (Entrance Welcome & Flagship Curated Display Area) inside a modern Taiwanese concept store. Warm wood and stone display counters, gallery spotlighting, cohesive brand atmosphere for: ${conceptContext}. 16:9 widescreen, no text overlays.` },
+            { role: '室內分區 02', title: '核心互動體驗與客製服務吧台區', caption: `串聯主要服務流程的互動核心區，配置開放式體驗中島、觸感材質樣品與親切的一對一交流吧台。`, englishPrompt: `Photorealistic interior architectural photography of Zone 2 (Core Interactive Experience & Custom Service Counter Area) inside the same Taiwanese concept store. Open interactive island bar, warm ambient pendant lamps, tactile craft materials for: ${conceptContext}. 16:9 widescreen, no text overlays.` },
+            { role: '室內分區 03', title: '沉浸休憩與社群交流亮點區', caption: `店內深處的慢節奏停留場域，以自然採光、軟質植栽與彈性座位打造深度交流與工作坊空間。`, englishPrompt: `Photorealistic interior architectural photography of Zone 3 (Immersive Lounge & Community Gathering Corner) inside the same Taiwanese concept store. Cozy seating alcoves, diffused daylight, warm timber accents for: ${conceptContext}. 16:9 widescreen, no text overlays.` }
           ];
 
           const planRes = await callGeminiTextApi({
@@ -2830,7 +4773,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
             const imgRes = await callImageModel(shot.englishPrompt);
             if (!imgRes.ok) {
               showToast(`第 ${i + 1} 張生圖未成功：${imgRes.error}`);
-              if ([400, 401, 403].includes(imgRes.status)) { openApiKeyModal(); break; }
+              if ([401, 403].includes(imgRes.status)) { openApiKeyModal(); break; }
             } else {
               newBatch.push({ role: shot.role, title: shot.title, caption: shot.caption, url: imgRes.url });
               aiGeneratedImages = [...newBatch];
@@ -2843,12 +4786,12 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
           setGalleryProgress('🎨 正在繪製 AI 概念主視覺與繁體中文圖說，請稍候約 10–15 秒...');
           const isPd01 = skill.code === 'PD01';
           const visualPrompt = isPd01
-            ? `Modern executive war-room and predictive operations concept illustration showing a business team collaborating around clean visual scenario planning screens in a bright contemporary office. Warm editorial photography style, navy and champagne gold accents, no legible text overlays. Context: ${conceptContext}`
-            : `High-resolution conceptual design illustration showing a reimagined everyday object/service in real-life usage context. Context: ${conceptContext}. Modern editorial product & service design visualization, warm natural lighting, no text overlays.`;
+            ? `Modern executive war-room and predictive operations concept illustration showing a business team collaborating around clean visual scenario planning screens in a bright contemporary office. Warm editorial photography style, navy and champagne gold accents, 16:9 widescreen, no legible text overlays. Context: ${conceptContext}`
+            : `High-resolution conceptual design illustration showing a reimagined everyday object/service in real-life usage context. Context: ${conceptContext}. Modern editorial product & service design visualization, warm natural lighting, 16:9 widescreen, no text overlays.`;
           const imgRes = await callImageModel(visualPrompt);
           if (!imgRes.ok) {
             showToast('生圖未成功，請確認已設定具生圖權限的 API Key');
-            if ([400, 401, 403].includes(imgRes.status)) openApiKeyModal();
+            if ([401, 403].includes(imgRes.status)) openApiKeyModal();
           } else {
             aiGeneratedImages.unshift({
               role: isPd01 ? '決策情境主視覺' : '概念主視覺',
@@ -2919,8 +4862,8 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       const { TextRun } = window.docx;
       let cleanText = String(text || '');
       cleanText = cleanText.replace(/\$\$([\s\S]+?)\$\$/g, (_, e) => latexToReadableUnicode(e));
-      cleanText = cleanText.replace(/(^|[^\\$])\$(?!\s)([^\n$]+?)(?<!\s)\$(?!\d)/g, (full, pre, e) => {
-        if (/^\d[\d,.]*$/.test(e.trim())) return full;
+      cleanText = cleanText.replace(/(^|[^\\$])\$([^\n$]+?)\$(?!\d)/g, (full, pre, e) => {
+        if (!e || /^\s|\s$/.test(e) || /^\d[\d,.]*$/.test(e.trim())) return full;
         return pre + latexToReadableUnicode(e);
       });
       const runs = [];
@@ -2944,6 +4887,8 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
       try {
         showToast('正在產生正式 Word (.docx) 文件...');
+        logMemberActivity(`匯出成果報告 Word (.docx)`, `模組：${activeSkillCode}`).catch(() => {});
+
         const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, ImageRun, Table, TableRow, TableCell, WidthType, BorderStyle, ShadingType, Header, Footer, PageNumber } = window.docx;
 
         const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
@@ -3120,6 +5065,8 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
       try {
         showToast('正在排版並匯出 A4 PDF 文件...');
+        logMemberActivity(`匯出成果報告 PDF (.pdf)`, `模組：${activeSkillCode}`).catch(() => {});
+
         const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
         const today = new Date().toISOString().slice(0, 10);
         const ymd = today.replace(/-/g, '');
@@ -3171,11 +5118,10 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
           ${pdfVisualsHtml}
           ${bodyHtml}
           <div style="margin-top:26px;padding-top:12px;border-top:1px solid #E5E1D8;font-size:10px;color:#64748B;text-align:center;">
-            TONY Studio｜Human Insight, AI Amplified.
+            © 2020 TonyStudio. 本學習平台由 TONY 楊文澤資深AI科技顧問設計. All Rights Reserved.
           </div>
         `;
 
-        // Render Mermaid SVG diagrams inside the PDF container before capture
         await renderMermaidContainers(container);
 
         const safeName = mainTitle.slice(0, 20).replace(/[\\/:*?"<>|]/g, '');
@@ -3200,6 +5146,8 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
       try {
         showToast('正在將整份報告轉換為 16:9 顧問級簡報 (.pptx)...');
+        logMemberActivity(`匯出顧問簡報 (.pptx)`, `模組：${activeSkillCode}`).catch(() => {});
+
         const pptx = new window.PptxGenJS();
         pptx.layout = 'LAYOUT_16x9';
 
@@ -3213,8 +5161,8 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         const toPptRuns = (text, fontSize = 11.5, color = '1E293B') => {
           let clean = String(text || '');
           clean = clean.replace(/\$\$([\s\S]+?)\$\$/g, (_, e) => latexToReadableUnicode(e));
-          clean = clean.replace(/(^|[^\\$])\$(?!\s)([^\n$]+?)(?<!\s)\$(?!\d)/g, (full, pre, e) => {
-            if (/^\d[\d,.]*$/.test(e.trim())) return full;
+          clean = clean.replace(/(^|[^\\$])\$([^\n$]+?)\$(?!\d)/g, (full, pre, e) => {
+            if (!e || /^\s|\s$/.test(e) || /^\d[\d,.]*$/.test(e.trim())) return full;
             return pre + latexToReadableUnicode(e);
           });
           const runs = [];
@@ -3390,8 +5338,18 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       }
     }
 
-    // ==================== 16. ADMIN CMS ====================
+    // ==================== 16. ADMIN CMS (RBAC ADMIN-ONLY) ====================
     function renderAdmin() {
+      const tabAdminSec = document.getElementById('tab-admin');
+      if (!isCurrentUserAdmin()) {
+        if (tabAdminSec) tabAdminSec.classList.add('hidden-tab');
+        const listEl = document.getElementById('admin-skill-list');
+        const gridEl = document.getElementById('admin-storefront-grid');
+        if (listEl) listEl.innerHTML = '';
+        if (gridEl) gridEl.innerHTML = '';
+        return;
+      }
+
       const listEl = document.getElementById('admin-skill-list');
       if (listEl) {
         listEl.innerHTML = skills.map(s => `
@@ -3425,9 +5383,14 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       if (window.lucide) window.lucide.createIcons();
     }
 
-    function selectAdminSkill(code) { editingSkillCode = code; renderAdmin(); }
+    function selectAdminSkill(code) {
+      if (!isCurrentUserAdmin()) return showToast('權限不足：僅限管理員操作後台管理中心');
+      editingSkillCode = code;
+      renderAdmin();
+    }
 
     function loadAdminSkillForm() {
+      if (!isCurrentUserAdmin()) return;
       const s = skills.find(x => x.code === editingSkillCode) || skills[0];
       if (!s) return;
       document.getElementById('ed-code').value = s.code;
@@ -3445,6 +5408,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     }
 
     async function saveAdminSkill() {
+      if (!isCurrentUserAdmin()) return showToast('權限不足：僅限管理員可修改與發布 Skill');
       const idx = skills.findIndex(x => x.code === editingSkillCode);
       if (idx === -1) return;
       const updated = {
@@ -3466,6 +5430,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     }
 
     function handleZipUpload(ev) {
+      if (!isCurrentUserAdmin()) return showToast('權限不足：僅限管理員可上傳 .zip 技能包');
       const file = ev.target.files?.[0];
       if (!file || !storage || !fbStorageRef || !fbUploadBytesResumable || !fbGetDownloadURL) return showToast('請確認 Firebase Storage 已連線');
       const idx = skills.findIndex(x => x.code === editingSkillCode);
@@ -3492,6 +5457,10 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     function renderAdminStorefronts() {
       const grid = document.getElementById('admin-storefront-grid');
       if (!grid) return;
+      if (!isCurrentUserAdmin()) {
+        grid.innerHTML = '';
+        return;
+      }
       grid.innerHTML = storefronts.map(st => {
         const imgSrc = st.imageUrl || storefrontFallbackSvg(st);
         return `
@@ -3519,6 +5488,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     }
 
     function handleStorefrontImageUpload(stId, ev) {
+      if (!isCurrentUserAdmin()) return showToast('權限不足：僅限管理員可上傳店面實景圖');
       const file = ev.target.files?.[0];
       if (!file || !storage || !db || !fbStorageRef || !fbUploadBytesResumable || !fbGetDownloadURL) return showToast('Firebase 尚未連線');
       showToast(`正在上傳店面 ${stId} 實景圖...`);
@@ -3541,18 +5511,24 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     }
 
     function exportManifestYaml() {
+      if (!isCurrentUserAdmin()) return showToast('權限不足：僅限管理員匯出 YAML');
       const s = skills.find(x => x.code === editingSkillCode) || skills[0];
       const yaml = `skill_code: "${s.code}"\nname: "${s.name}"\ntitle: "${s.title}"\nversion: "${s.version}"\nstage: "${s.stage}"\nstatus: "${s.status}"\nestimated_time: "${s.estimatedTime}"`;
       copyTextToClipboard(yaml, '已複製標準 Manifest YAML！');
     }
 
-    function openImportSkillModal() { document.getElementById('import-skill-modal').classList.remove('hidden'); }
+    function openImportSkillModal() {
+      if (!isCurrentUserAdmin()) return showToast('權限不足：僅限管理員可匯入或新增 Skill');
+      document.getElementById('import-skill-modal').classList.remove('hidden');
+    }
     function closeImportSkillModal() { document.getElementById('import-skill-modal').classList.add('hidden'); }
     function fillSampleImportSkill() {
+      if (!isCurrentUserAdmin()) return;
       document.getElementById('import-skill-textarea').value = `---\nskill_code: "M02"\nname: "service-journey-redesign"\ntitle: "服務旅程重塑師"\nversion: "1.0"\ndescription: 拆解顧客端到端服務接觸點，找出峰終體驗與高摩擦環節，設計可驗證的新服務藍圖。\n---\n# 服務旅程重塑師 v1.0`;
     }
 
     async function processImportSkill() {
+      if (!isCurrentUserAdmin()) return showToast('權限不足：僅限管理員可匯入或新增 Skill');
       const raw = document.getElementById('import-skill-textarea').value.trim();
       if (!raw) return showToast('請貼上 SKILL.md 內容');
       const getField = (k, def = '') => {
@@ -3590,16 +5566,20 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     }
 
     async function resetDefaultData() {
-      skills = structuredClone(DEFAULT_SKILLS);
-      storefronts = structuredClone(DEFAULT_STOREFRONTS);
-      changelog = structuredClone(DEFAULT_CHANGELOG);
+      if (!isCurrentUserAdmin()) return showToast('權限不足：僅限管理員可重設系統預設資料');
+      skills = deepClone(DEFAULT_SKILLS);
+      storefronts = deepClone(DEFAULT_STOREFRONTS);
+      changelog = deepClone(DEFAULT_CHANGELOG);
       editingSkillCode = 'M01';
       for (const s of skills) await persistSkillToCloud(s);
       renderAll();
       showToast('已重設並同步為 v1.6 最新三模組預設資料！');
     }
 
-    function openRulesModal() { document.getElementById('rules-modal').classList.remove('hidden'); }
+    function openRulesModal() {
+      if (!isCurrentUserAdmin()) return showToast('權限不足：僅限管理員可檢視雲端規則設定');
+      document.getElementById('rules-modal').classList.remove('hidden');
+    }
     function closeRulesModal() { document.getElementById('rules-modal').classList.add('hidden'); }
     function copyRulesText() { copyTextToClipboard(document.getElementById('rules-code-block').textContent, '已複製 Firebase 規則！'); }
 
@@ -3612,8 +5592,18 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
     // ==================== 17. EXPOSE HANDLERS TO WINDOW ====================
     Object.assign(window, {
+      // Auth Gate & SaaS Admin RBAC
+      switchAuthMode, syncRegIdentityStyle, togglePasswordVisibility,
+      handleEmailLogin, handleEmailRegister, resendVerificationEmailFromLogin,
+      handleForgotPassword, handleGoogleSignIn, submitGoogleOnboarding, handleMemberLogout,
+      openSaasAdminModal, closeSaasAdminModal, renderSaasMembersTable,
+      toggleMemberRole, openMemberHistoryModal, closeMemberHistoryModal,
+      requestDeleteMember, closeDeleteMemberModal, confirmDeleteMember,
+      exportMembersCsv, generateAdminAiAnalyticsReport, exportAdminAnalyticsWord,
+      // Core Platform & Workshop
       switchTab, openSkillInLab, toggleTeacherMode,
-      selectMode, selectStep, selectStorefront, selectPd01Case, pickRandomPd01Shock,
+      selectMode, selectStep, togglePd01Timer, resetPd01Timer,
+      selectStorefront, selectPd01Case, pickRandomPd01Shock,
       handleCustomPhotoUpload, clearCustomPhoto,
       pickRandomM10Topic, toggleM10Resource, updateLabInput, copyGeneratedPrompt, downloadSkillPackage,
       openApiKeyModal, closeApiKeyModal, saveUserApiKey, clearUserApiKey, setActiveAiModel,
@@ -3630,6 +5620,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     try {
       initMermaidOnce();
       renderAll();
+      if (window.lucide) window.lucide.createIcons();
     } catch (e) {
       console.error('Initial render error:', e);
     }
