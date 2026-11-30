@@ -195,6 +195,52 @@
       height: auto;
     }
 
+    /* AI 教練共創對話專屬排版與防擠壓表格樣式 */
+    .tony-chat-prose {
+      font-size: 13px;
+      line-height: 1.75;
+      color: #1E293B;
+      word-break: break-word;
+    }
+    .tony-chat-prose > *:first-child { margin-top: 0 !important; }
+    .tony-chat-prose > *:last-child { margin-bottom: 0 !important; }
+    .chat-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #DFD9CC;
+      border-radius: 10px;
+      margin: 10px 0;
+      background: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .chat-table-wrap table {
+      width: max-content;
+      min-width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .chat-table-wrap th {
+      background: #0B1120;
+      color: #E5C068;
+      font-weight: 700;
+      padding: 8px 12px;
+      border: 1px solid #334155;
+      white-space: nowrap;
+    }
+    .chat-table-wrap td {
+      padding: 8px 12px;
+      border: 1px solid #E5E1D8;
+      color: #1E293B;
+      vertical-align: top;
+      min-width: 96px;
+      max-width: 280px;
+    }
+    .chat-table-wrap tr:nth-child(even) td {
+      background: #FCFBF8;
+    }
+
     .auth-luxury-bg {
       background:
         radial-gradient(circle at 12% 18%, rgba(200, 155, 60, 0.16), transparent 38%),
@@ -2089,6 +2135,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         try {
           return window.katex.renderToString(cleaned, {
             displayMode,
+            output: 'html',
             throwOnError: false,
             strict: false,
             trust: false
@@ -2100,6 +2147,17 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       return displayMode
         ? `<code class="font-mono-code text-xs text-[#0B1120]">${escapeHtml(cleaned)}</code>`
         : `<code class="font-mono-code text-[11px] bg-[#F1EFE9] px-1 rounded">${escapeHtml(cleaned)}</code>`;
+    }
+
+    function isLikelyInlineMath(expr) {
+      const s = String(expr || '').trim();
+      if (!s || s.length > 160) return false;
+      // 排除純金額數字（如 $150、$1,200、$100-200）避免被誤判為數學公式產生亂碼
+      if (/^\d[\d,.\s~～\-–/]*([%元萬億台幣美金刀]|USD|TWD|NTD)?$/i.test(s)) return false;
+      // 若含中文字但未包在 \text{} / \mathrm{} 內，代表是一般文字夾雜金錢符號 $，不進入 KaTeX
+      const strippedTextCmd = s.replace(/\\(?:text|textbf|textit|mathrm)\{[^{}]*\}/g, '');
+      if (/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(strippedTextCmd)) return false;
+      return true;
     }
 
     function latexToReadableUnicode(expr) {
@@ -4574,18 +4632,21 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         const isUser = m.role === 'user';
         return `
           <div class="flex flex-col ${isUser ? 'items-end' : 'items-start'}">
-            <div class="max-w-[92%] rounded-2xl px-4 py-3 text-xs leading-relaxed ${
+            <div class="${
               isUser
-                ? 'bg-[#0B1120] text-white rounded-br-sm'
-                : 'bg-white border border-[#E5E1D8] text-[#1E293B] rounded-bl-sm shadow-sm'
+                ? 'max-w-[88%] bg-[#0B1120] text-white rounded-2xl rounded-br-sm px-4 py-3 text-xs leading-relaxed shadow-sm'
+                : 'w-full max-w-[97%] overflow-hidden bg-white border border-[#E5E1D8] text-[#1E293B] rounded-2xl rounded-bl-sm px-4 py-3.5 shadow-sm'
             }">
               ${!isUser ? `
-                <div class="flex items-center justify-between gap-3 mb-1.5 pb-1.5 border-b border-[#F1EFE9]">
-                  <span class="font-bold text-[#B48327] text-[11px] flex items-center gap-1"><i data-lucide="sparkles" class="w-3 h-3"></i>TONY AI 教練</span>
-                  <button type="button" onclick="appendToCanvas(${idx})" class="text-[10.5px] font-bold text-[#0B1120] bg-[#FBF5E6] hover:bg-[#EFE0B8] px-2 py-0.5 rounded-md border border-[#EFE0B8] transition">＋ 收入右側草稿</button>
+                <div class="flex items-center justify-between gap-3 mb-2.5 pb-2 border-b border-[#F1EFE9]">
+                  <span class="font-bold text-[#B48327] text-[11.5px] flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i>TONY AI 教練</span>
+                  <button type="button" onclick="appendToCanvas(${idx})" class="text-[10.5px] font-bold text-[#0B1120] bg-[#FBF5E6] hover:bg-[#EFE0B8] px-2.5 py-1 rounded-md border border-[#EFE0B8] transition shrink-0">＋ 收入右側草稿</button>
                 </div>
               ` : ''}
-              <div class="space-y-1.5 whitespace-pre-wrap">${isUser ? escapeHtml(txt) : formatChatMarkdown(txt)}</div>
+              ${isUser
+                ? `<div class="whitespace-pre-wrap break-words">${escapeHtml(txt)}</div>`
+                : `<div class="tony-chat-prose">${formatChatMarkdown(txt)}</div>`
+              }
             </div>
           </div>
         `;
@@ -4606,38 +4667,69 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     }
 
     function formatChatMarkdown(text) {
-      let src = String(text || '');
-      const tokens = [];
-      const stash = (html) => {
-        const key = `@@TOK_${tokens.length}@@`;
-        tokens.push({ key, html });
-        return key;
-      };
+      const cleaned = String(text || '')
+        .replace(/\uFFFD/g, '')
+        .replace(/\r\n/g, '\n')
+        .trim();
+      if (!cleaned) return '';
 
-      const mmdBlockRe = new RegExp(CODE_FENCE + 'mermaid\\s*\\n([\\s\\S]*?)' + CODE_FENCE, 'gi');
-      src = src.replace(mmdBlockRe, (_, code) => {
-        return stash(`<div class="mermaid-box" data-mermaid-code="${encodeURIComponent(code.trim())}"></div>`);
-      });
-
-      src = src.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => {
-        return stash(`<div class="katex-block-box">${renderLatexSafe(expr, true)}</div>`);
-      });
-
-      src = src.replace(/(^|[^\\$])\$([^\n$]+?)\$(?!\d)/g, (full, pre, expr) => {
-        if (!expr || /^\s|\s$/.test(expr) || /^\d[\d,.]*$/.test(expr.trim())) return full;
-        return pre + stash(renderLatexSafe(expr, false));
-      });
-
-      let html = escapeHtml(src)
-        .replace(/\[FACT(?:｜([^\]]+))?\]/g, (_, sub) => `<span class="badge-fact">[FACT${sub ? '｜' + sub : ''}]</span>`)
-        .replace(/\[ASSUMPTION(?:｜([^\]]+))?\]/g, (_, sub) => `<span class="badge-assumption">[ASSUMPTION${sub ? '｜' + sub : ''}]</span>`)
-        .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-[#0B1120]">$1</strong>')
-        .replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, '$1<em class="italic text-[#475569]">$2</em>')
-        .replace(/^### (.+)$/gm, '<div class="font-bold text-[#0B1120] text-[13px] pt-1">$1</div>')
-        .replace(/^## (.+)$/gm, '<div class="font-serif-display font-black text-[#0B1120] text-sm border-b border-[#E5E1D8] pb-0.5 pt-2">$1</div>');
-
-      tokens.forEach(t => { html = html.replace(t.key, t.html); });
-      return html;
+      const blocks = parseMarkdownBlocks(cleaned);
+      return blocks.map(block => {
+        if (block.type === 'h1') {
+          return `<div class="font-serif-display font-black text-[#0B1120] text-[15.5px] border-l-4 border-[#C89B3C] pl-2.5 py-0.5 mt-3 mb-2">${inlineMd(block.text)}</div>`;
+        }
+        if (block.type === 'h2') {
+          return `<div class="font-serif-display font-black text-[#0B1120] text-[14.5px] border-b border-[#E5E1D8] pb-1 mt-3.5 mb-2 flex items-center gap-1.5"><span class="w-1.5 h-3.5 rounded-sm bg-[#C89B3C] shrink-0"></span><span>${inlineMd(block.text)}</span></div>`;
+        }
+        if (block.type === 'h3') {
+          const isSub = (block.level || 3) >= 4;
+          return `<div class="font-bold ${isSub ? 'text-[#334155] text-[12.5px] mt-2.5 mb-1' : 'text-[#0B1120] text-[13.5px] mt-3 mb-1'}">${inlineMd(block.text)}</div>`;
+        }
+        if (block.type === 'hr') {
+          return `<hr class="my-3 border-t border-[#E5E1D8]" />`;
+        }
+        if (block.type === 'math') {
+          return `<div class="katex-block-box">${renderLatexSafe(block.expr, true)}</div>`;
+        }
+        if (block.type === 'mermaid') {
+          return `<div class="mermaid-box" data-mermaid-code="${encodeURIComponent(block.code)}"></div>`;
+        }
+        if (block.type === 'code') {
+          return `<pre class="font-mono-code text-[11.5px] leading-relaxed bg-[#0B1120] text-slate-100 p-3 rounded-xl overflow-x-auto whitespace-pre-wrap my-2.5 border border-[#C89B3C]/30">${escapeHtml(block.text)}</pre>`;
+        }
+        if (block.type === 'quote') {
+          const qHtml = String(block.text || '').split('\n').map(l => inlineMd(l)).join('<br />');
+          return `<blockquote class="border-l-4 border-[#C89B3C] bg-[#FBF5E6] px-3.5 py-2.5 rounded-r-xl text-[#6B4C11] my-2.5 text-[12.5px] leading-relaxed">${qHtml}</blockquote>`;
+        }
+        if (block.type === 'list') {
+          const rich = block.richItems || block.items.map((it, idx) => ({ indent: 0, ordered: false, marker: '•', num: idx + 1, text: it }));
+          return `<div class="space-y-1.5 my-2">${rich.map(item => {
+            const padLeft = Math.min(3, Math.floor((item.indent || 0) / 2)) * 14;
+            const badge = item.ordered
+              ? `<span class="font-mono-code font-bold text-[#B48327] shrink-0 min-w-[1.35rem]">${escapeHtml(item.marker)}</span>`
+              : `<span class="text-[#C89B3C] font-bold shrink-0 w-3.5 text-center">▪</span>`;
+            return `<div class="flex items-start gap-1.5 text-[#1E293B]" style="padding-left:${padLeft}px">${badge}<div class="flex-1 min-w-0 leading-relaxed">${inlineMd(item.text)}</div></div>`;
+          }).join('')}</div>`;
+        }
+        if (block.type === 'table') {
+          const aligns = block.aligns || [];
+          const headHtml = block.headers.map((h, cIdx) => {
+            const al = aligns[cIdx] || 'left';
+            return `<th style="text-align:${al}">${inlineMd(h)}</th>`;
+          }).join('');
+          const rowsHtml = block.rows.map(row => `
+            <tr>
+              ${row.map((c, cIdx) => {
+                const al = aligns[cIdx] || 'left';
+                return `<td style="text-align:${al}">${inlineMd(c)}</td>`;
+              }).join('')}
+            </tr>
+          `).join('');
+          return `<div class="chat-table-wrap"><table><thead><tr>${headHtml}</tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+        }
+        const paraHtml = String(block.text || '').split('\n').map(l => inlineMd(l)).join('<br />');
+        return `<p class="my-2 text-[#1E293B] leading-relaxed">${paraHtml}</p>`;
+      }).join('');
     }
 
     function clearAiChat() {
@@ -4659,20 +4751,23 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
     // ==================== 12. MARKDOWN PARSER & EDITORIAL PREVIEW ====================
     function stripInlineMd(str) {
-      let s = String(str || '');
+      let s = String(str || '').replace(/\uFFFD/g, '');
+      s = s.replace(/<br\s*\/?>/gi, ' / ');
       s = s.replace(/\$\$([\s\S]+?)\$\$/g, (_, e) => latexToReadableUnicode(e));
-      s = s.replace(/(^|[^\\$])\$([^\n$]+?)\$(?!\d)/g, (full, pre, e) => {
-        if (!e || /^\s|\s$/.test(e) || /^\d[\d,.]*$/.test(e.trim())) return full;
+      s = s.replace(/(^|[^\\$A-Za-z])\$([^\n$]+?)\$(?!\d)/g, (full, pre, e) => {
+        if (!isLikelyInlineMath(e)) return full;
         return pre + latexToReadableUnicode(e);
       });
-      return s.replace(/\*\*(.+?)\*\*/g, '$1')
-              .replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, '$1$2')
+      return s.replace(/\*\*\*(.+?)\*\*\*/g, '$1')
+              .replace(/\*\*(.+?)\*\*/g, '$1')
+              .replace(/(^|[\s(（「『【])\*([^*\n]+?)\*(?=$|[\s).,，。！？；：）」』】])/g, '$1$2')
+              .replace(/~~(.+?)~~/g, '$1')
               .replace(/`(.+?)`/g, '$1')
               .trim();
     }
 
     function inlineMd(str) {
-      let src = String(str || '');
+      let src = String(str || '').replace(/\uFFFD/g, '');
       const tokens = [];
       const stash = (html) => {
         const key = `@@INL_${tokens.length}@@`;
@@ -4680,47 +4775,132 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         return key;
       };
 
+      // 1. 先處理常見 HTML <br> 換行標籤（避免表格儲存格內出現 &lt;br&gt; 亂碼）
+      src = src.replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+      src = src.replace(/<br\s*\/?>/gi, () => stash('<br />'));
+
+      // 2. 先保護行內程式碼 `...`，避免內部符號被當成數學式或斜體
+      src = src.replace(/`([^`\n]+?)`/g, (_, code) => {
+        return stash(`<code class="font-mono-code text-[11.5px] bg-[#F1EFE9] text-[#0B1120] px-1.5 py-0.5 rounded border border-[#E5E1D8]">${escapeHtml(code)}</code>`);
+      });
+
+      // 3. 區塊與行內 LaTeX 公式（嚴格排除 $150 等金額字串）
       src = src.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => stash(`<div class="katex-block-box">${renderLatexSafe(expr, true)}</div>`));
-      src = src.replace(/(^|[^\\$])\$([^\n$]+?)\$(?!\d)/g, (full, pre, expr) => {
-        if (!expr || /^\s|\s$/.test(expr) || /^\d[\d,.]*$/.test(expr.trim())) return full;
+      src = src.replace(/(^|[^\\$A-Za-z])\$([^\n$]+?)\$(?!\d)/g, (full, pre, expr) => {
+        if (!isLikelyInlineMath(expr)) return full;
         return pre + stash(renderLatexSafe(expr, false));
       });
 
+      // 4. 安全轉義剩餘文字並渲染 Markdown 行內語法
       let html = escapeHtml(src)
         .replace(/\[FACT(?:｜([^\]]+))?\]/g, (_, sub) => `<span class="badge-fact">[FACT${sub ? '｜' + sub : ''}]</span>`)
         .replace(/\[ASSUMPTION(?:｜([^\]]+))?\]/g, (_, sub) => `<span class="badge-assumption">[ASSUMPTION${sub ? '｜' + sub : ''}]</span>`)
+        .replace(/\*\*\*(.+?)\*\*\*/g, '<strong class="font-bold italic text-[#0B1120]">$1</strong>')
         .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-[#0B1120]">$1</strong>')
-        .replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, '$1<em class="italic text-[#475569]">$2</em>')
-        .replace(/`(.+?)`/g, '<code class="font-mono-code text-[11px] bg-[#F1EFE9] px-1 rounded">$1</code>');
+        .replace(/(^|[\s(（「『【])\*([^*\s][^*\n]*?)\*(?=$|[\s).,，。！？；：）」』】])/g, '$1<em class="italic text-[#475569]">$2</em>')
+        .replace(/~~(.+?)~~/g, '<del class="text-[#94A3B8]">$1</del>')
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-[#2563EB] underline font-medium">$1</a>');
 
-      tokens.forEach(t => { html = html.replace(t.key, t.html); });
+      // 5. 使用函式型取代還原暫存 Token（避免公式 HTML 內含 $ 觸發 JS $1 亂碼）
+      for (let k = tokens.length - 1; k >= 0; k--) {
+        html = html.replace(tokens[k].key, () => tokens[k].html);
+      }
       return html;
     }
 
+    function isMdTableSepLine(str) {
+      const s = String(str || '').trim();
+      if (!s.includes('|') || !s.includes('-')) return false;
+      const cells = s.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+      return cells.length >= 2 && cells.every(c => /^:?-{2,}:?$/.test(c));
+    }
+
+    function parseMdTableRowCells(rowStr, expectedCols = 0) {
+      const s = String(rowStr || '').trim().replace(/^\|/, '').replace(/\|$/, '');
+      const rawParts = s.split(/(?<!\\)\|/).map(c => c.replace(/\\\|/g, '|').trim());
+      if (expectedCols > 0) {
+        while (rawParts.length < expectedCols) rawParts.push('');
+        return rawParts.slice(0, expectedCols);
+      }
+      return rawParts;
+    }
+
     function parseMarkdownBlocks(md) {
-      const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+      const rawLines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+      // 自動解開外層包覆的 ```markdown ... ``` 區塊，避免整段卡片變成純文字碼
+      const lines = [];
+      for (let idx = 0; idx < rawLines.length; idx++) {
+        const trimmed = rawLines[idx].trim();
+        if (/^`{3,}\s*(?:markdown|md)\s*$/i.test(trimmed)) {
+          idx++;
+          while (idx < rawLines.length && !rawLines[idx].trim().startsWith(CODE_FENCE)) {
+            lines.push(rawLines[idx]);
+            idx++;
+          }
+          continue;
+        }
+        lines.push(rawLines[idx]);
+      }
+
       const blocks = [];
       let i = 0;
 
-      while (i < lines.length) {
-        const line = lines[i].trim();
-        if (!line || line === '---' || line === '***') { i++; continue; }
+      const isTableStartAt = (pos) => {
+        if (pos + 1 >= lines.length) return false;
+        const cur = lines[pos].trim();
+        return cur.includes('|') && !isMdTableSepLine(cur) && isMdTableSepLine(lines[pos + 1].trim());
+      };
 
-        if (line.toLowerCase().startsWith(CODE_FENCE + 'mermaid')) {
+      const isSpecialBlockAt = (pos) => {
+        const t = lines[pos].trim();
+        if (!t) return true;
+        if (/^([-*_])\s*\1\s*\1[\s\-*_]*$/.test(t)) return true;
+        if (/^#{1,6}\s+/.test(t)) return true;
+        if (t.startsWith(CODE_FENCE)) return true;
+        if (t.startsWith('$$')) return true;
+        if (/^>\s?/.test(t)) return true;
+        if (isTableStartAt(pos)) return true;
+        if (/^[-*+•▪]\s+/.test(t) || /^\d+[.)]\s+/.test(t)) return true;
+        return false;
+      };
+
+      while (i < lines.length) {
+        const loopStart = i;
+        const rawLine = lines[i];
+        const line = rawLine.trim();
+
+        if (!line) { i++; continue; }
+
+        // 分隔線 --- / ***
+        if (/^([-*_])\s*\1\s*\1[\s\-*_]*$/.test(line)) {
+          blocks.push({ type: 'hr', text: '' });
           i++;
-          const mLines = [];
-          while (i < lines.length && !lines[i].trim().startsWith(CODE_FENCE)) {
-            mLines.push(lines[i]);
-            i++;
-          }
-          if (i < lines.length) i++;
-          blocks.push({ type: 'mermaid', code: mLines.join('\n').trim() });
           continue;
         }
 
+        // Mermaid 圖表或一般程式碼／卡片區塊 ```...```
+        if (line.startsWith(CODE_FENCE)) {
+          const fenceLang = line.slice(3).trim().toLowerCase();
+          i++;
+          const cLines = [];
+          while (i < lines.length && !lines[i].trim().startsWith(CODE_FENCE)) {
+            cLines.push(lines[i]);
+            i++;
+          }
+          if (i < lines.length) i++;
+          if (fenceLang.startsWith('mermaid')) {
+            blocks.push({ type: 'mermaid', code: cLines.join('\n').trim(), text: cLines.join('\n').trim() });
+          } else {
+            blocks.push({ type: 'code', lang: fenceLang, text: cLines.join('\n') });
+          }
+          continue;
+        }
+
+        // 區塊公式 $$...$$
         if (line.startsWith('$$')) {
           if (line.length > 4 && line.endsWith('$$')) {
-            blocks.push({ type: 'math', expr: line.slice(2, -2).trim() });
+            const expr = line.slice(2, -2).trim();
+            blocks.push({ type: 'math', expr, text: expr });
             i++;
             continue;
           }
@@ -4734,50 +4914,95 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
             mathLines.push(lines[i].trim().slice(0, -2));
             i++;
           }
-          blocks.push({ type: 'math', expr: mathLines.join('\n').trim() });
+          const expr = mathLines.join('\n').trim();
+          blocks.push({ type: 'math', expr, text: expr });
           continue;
         }
 
-        if (line.startsWith('# ')) { blocks.push({ type: 'h1', text: line.slice(2).trim() }); i++; continue; }
-        if (line.startsWith('## ')) { blocks.push({ type: 'h2', text: line.slice(3).trim() }); i++; continue; }
-        if (line.startsWith('### ')) { blocks.push({ type: 'h3', text: line.slice(4).trim() }); i++; continue; }
-        if (line.startsWith('> ')) {
-          const qLines = [];
-          while (i < lines.length && lines[i].trim().startsWith('> ')) { qLines.push(lines[i].trim().slice(2).trim()); i++; }
-          blocks.push({ type: 'quote', text: qLines.join(' ') });
+        // 標題 # ~ ######（保留無空白之 #Hashtag 作為一般段落）
+        const hMatch = line.match(/^(#{1,6})\s+(.+)$/);
+        if (hMatch) {
+          const lvl = hMatch[1].length;
+          const hText = hMatch[2].trim();
+          if (lvl === 1) blocks.push({ type: 'h1', text: hText });
+          else if (lvl === 2) blocks.push({ type: 'h2', text: hText });
+          else blocks.push({ type: 'h3', level: lvl, text: hText });
+          i++;
           continue;
         }
-        if (line.startsWith('|') && i + 1 < lines.length && /^\|[\s:|-]+\|?$/.test(lines[i + 1].trim())) {
-          const parseRow = (r) => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
-          const headers = parseRow(line);
+
+        // 引用區塊 >（支援空引用行 > 以維持換行結構）
+        if (/^>\s?/.test(line)) {
+          const qLines = [];
+          while (i < lines.length && /^>\s?/.test(lines[i].trim())) {
+            qLines.push(lines[i].trim().replace(/^>\s?/, ''));
+            i++;
+          }
+          blocks.push({ type: 'quote', text: qLines.join('\n').trim() });
+          continue;
+        }
+
+        // Markdown 表格（支援欄位對齊、無外框線表格與儲存格內 \| 轉義）
+        if (isTableStartAt(i)) {
+          const headers = parseMdTableRowCells(line);
+          const sepCells = parseMdTableRowCells(lines[i + 1], headers.length);
+          const aligns = sepCells.map(c => {
+            if (c.startsWith(':') && c.endsWith(':')) return 'center';
+            if (c.endsWith(':')) return 'right';
+            return 'left';
+          });
           i += 2;
           const rows = [];
-          while (i < lines.length && lines[i].trim().startsWith('|')) {
-            const cols = parseRow(lines[i]);
-            while (cols.length < headers.length) cols.push('');
-            rows.push(cols.slice(0, headers.length));
+          while (i < lines.length) {
+            const rTrim = lines[i].trim();
+            if (!rTrim || !rTrim.includes('|')) break;
+            if (isMdTableSepLine(rTrim)) { i++; continue; }
+            rows.push(parseMdTableRowCells(rTrim, headers.length));
             i++;
           }
-          blocks.push({ type: 'table', headers, rows });
+          blocks.push({ type: 'table', headers, aligns, rows });
           continue;
         }
-        if (/^[-*+]\s+/.test(line) || /^\d+\.\s+/.test(line)) {
+
+        // 清單（支援有序 1. / 1)、無序 - * + • ▪ 與多層縮排）
+        if (/^\s*(?:[-*+•▪]|\d+[.)])\s+/.test(rawLine)) {
           const items = [];
-          while (i < lines.length && (/^[-*+]\s+/.test(lines[i].trim()) || /^\d+\.\s+/.test(lines[i].trim()))) {
-            items.push(lines[i].trim().replace(/^([-*+]|\d+\.)\s+/, ''));
+          const richItems = [];
+          while (i < lines.length && /^\s*(?:[-*+•▪]|\d+[.)])\s+/.test(lines[i])) {
+            const m = lines[i].match(/^(\s*)([-*+•▪]|\d+[.)])\s+(.+)$/);
+            if (!m) break;
+            const indent = m[1].replace(/\t/g, '  ').length;
+            const marker = m[2];
+            const itemText = m[3].trim();
+            items.push(itemText);
+            richItems.push({
+              indent,
+              ordered: /^\d/.test(marker),
+              marker,
+              text: itemText
+            });
             i++;
           }
-          blocks.push({ type: 'list', items });
+          blocks.push({ type: 'list', items, richItems });
           continue;
         }
+
+        // 一般段落（保留段落內單行換行，避免選項與卡片欄位擠成一團）
         const pLines = [];
         while (i < lines.length) {
-          const t = lines[i].trim();
-          if (!t || t.startsWith('#') || t.startsWith('>') || t.startsWith('|') || t.startsWith('$$') || t.toLowerCase().startsWith(CODE_FENCE + 'mermaid') || /^[-*+]\s+/.test(t) || /^\d+\.\s+/.test(t) || t === '---') break;
-          pLines.push(t);
+          if (isSpecialBlockAt(i)) break;
+          pLines.push(lines[i].trim());
           i++;
         }
-        if (pLines.length) blocks.push({ type: 'p', text: pLines.join(' ') });
+        if (pLines.length) {
+          blocks.push({ type: 'p', text: pLines.join('\n') });
+        }
+
+        // 安全防護：確保指標一定前進，杜絕任何極端語法造成卡死
+        if (i === loopStart) {
+          blocks.push({ type: 'p', text: line });
+          i++;
+        }
       }
       return blocks;
     }
@@ -4806,6 +5031,9 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       const bodyBlocks = blocks.filter((b, idx) => !(idx === 0 && b.type === 'h1'));
 
       const bodyHtml = bodyBlocks.map(block => {
+        if (block.type === 'hr') {
+          return `<hr class="my-3 border-t border-[#E5E1D8]" />`;
+        }
         if (block.type === 'h1' || block.type === 'h2') {
           return `<h2 class="font-serif-display font-black text-[#0B1120] ${compact ? 'text-[13.5px]' : 'text-[16px]'} border-l-4 border-[#C89B3C] border-b border-[#E5E1D8] pl-2.5 pb-1 mt-4 mb-2">${inlineMd(block.text)}</h2>`;
         }
@@ -4818,22 +5046,27 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         if (block.type === 'mermaid') {
           return `<div class="mermaid-box" data-mermaid-code="${encodeURIComponent(block.code)}"></div>`;
         }
+        if (block.type === 'code') {
+          return `<pre class="font-mono-code text-[11px] bg-[#0B1120] text-slate-100 p-3 rounded-lg overflow-x-auto whitespace-pre-wrap my-2">${escapeHtml(block.text)}</pre>`;
+        }
         if (block.type === 'quote') {
-          return `<blockquote class="border-l-4 border-[#C89B3C] bg-[#FBF5E6] px-3 py-2 rounded-r-lg text-[#6B4C11] italic my-2">${inlineMd(block.text)}</blockquote>`;
+          const qHtml = String(block.text || '').split('\n').map(l => inlineMd(l)).join('<br />');
+          return `<blockquote class="border-l-4 border-[#C89B3C] bg-[#FBF5E6] px-3 py-2 rounded-r-lg text-[#6B4C11] italic my-2">${qHtml}</blockquote>`;
         }
         if (block.type === 'list') {
           return `<ul class="space-y-1 my-1.5 pl-4 list-disc marker:text-[#C89B3C]">${block.items.map(it => `<li class="text-[#334155]">${inlineMd(it)}</li>`).join('')}</ul>`;
         }
         if (block.type === 'table') {
-          const headHtml = block.headers.map(h => `<th class="px-2.5 py-1.5 text-left font-bold bg-[#0B1120] text-[#E5C068] border border-slate-700">${inlineMd(h)}</th>`).join('');
+          const headHtml = block.headers.map(h => `<th class="px-2.5 py-1.5 text-left font-bold bg-[#0B1120] text-[#E5C068] border border-slate-700 whitespace-nowrap">${inlineMd(h)}</th>`).join('');
           const rowsHtml = block.rows.map((row, rIdx) => `
             <tr class="${rIdx % 2 === 1 ? 'bg-[#F7F5F0]' : 'bg-white'}">
-              ${row.map(c => `<td class="px-2.5 py-1.5 border border-[#DFD9CC] align-top text-[#1E293B]">${inlineMd(c)}</td>`).join('')}
+              ${row.map(c => `<td class="px-2.5 py-1.5 border border-[#DFD9CC] align-top text-[#1E293B] min-w-[90px]">${inlineMd(c)}</td>`).join('')}
             </tr>
           `).join('');
-          return `<div class="overflow-x-auto my-2.5 rounded-lg border border-[#DFD9CC]"><table class="w-full border-collapse text-[11px]"><thead><tr>${headHtml}</tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+          return `<div class="overflow-x-auto my-2.5 rounded-lg border border-[#DFD9CC]"><table class="w-full min-w-max border-collapse text-[11px]"><thead><tr>${headHtml}</tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
         }
-        return `<p class="my-1.5 text-[#334155] text-justify">${inlineMd(block.text)}</p>`;
+        const pHtml = String(block.text || '').split('\n').map(l => inlineMd(l)).join('<br />');
+        return `<p class="my-1.5 text-[#334155] text-justify">${pHtml}</p>`;
       }).join('');
 
       let visualsHtml = '';
@@ -5407,24 +5640,32 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     // ==================== 15. EXPORTS: WORD, PDF, PPT ====================
     function makeDocxRichRuns(text, baseSize = 20, baseColor = '334155') {
       const { TextRun } = window.docx;
-      let cleanText = String(text || '');
+      let cleanText = String(text || '').replace(/\uFFFD/g, '');
+      cleanText = cleanText.replace(/<br\s*\/?>/gi, '\n');
       cleanText = cleanText.replace(/\$\$([\s\S]+?)\$\$/g, (_, e) => latexToReadableUnicode(e));
-      cleanText = cleanText.replace(/(^|[^\\$])\$([^\n$]+?)\$(?!\d)/g, (full, pre, e) => {
-        if (!e || /^\s|\s$/.test(e) || /^\d[\d,.]*$/.test(e.trim())) return full;
+      cleanText = cleanText.replace(/(^|[^\\$A-Za-z])\$([^\n$]+?)\$(?!\d)/g, (full, pre, e) => {
+        if (!isLikelyInlineMath(e)) return full;
         return pre + latexToReadableUnicode(e);
       });
+
+      const subLines = cleanText.split('\n');
       const runs = [];
-      const regex = /(\*\*[^*]+\*\*|\[FACT(?:｜[^\]]+)?\]|\[ASSUMPTION(?:｜[^\]]+)?\])/g;
-      let lastIdx = 0, m;
-      while ((m = regex.exec(cleanText)) !== null) {
-        if (m.index > lastIdx) runs.push(new TextRun({ text: cleanText.slice(lastIdx, m.index), size: baseSize, color: baseColor, font: 'Microsoft JhengHei' }));
-        const tok = m[0];
-        if (tok.startsWith('[FACT')) runs.push(new TextRun({ text: tok, bold: true, size: baseSize - 2, color: '047857', font: 'Consolas' }));
-        else if (tok.startsWith('[ASSUMPTION')) runs.push(new TextRun({ text: tok, bold: true, size: baseSize - 2, color: 'B45309', font: 'Consolas' }));
-        else runs.push(new TextRun({ text: tok.slice(2, -2), bold: true, size: baseSize, color: '0B1120', font: 'Microsoft JhengHei' }));
-        lastIdx = regex.lastIndex;
-      }
-      if (lastIdx < cleanText.length) runs.push(new TextRun({ text: cleanText.slice(lastIdx), size: baseSize, color: baseColor, font: 'Microsoft JhengHei' }));
+      subLines.forEach((lineStr, lineIdx) => {
+        if (lineIdx > 0) {
+          runs.push(new TextRun({ text: '', break: 1 }));
+        }
+        const regex = /(\*\*[^*]+\*\*|\[FACT(?:｜[^\]]+)?\]|\[ASSUMPTION(?:｜[^\]]+)?\])/g;
+        let lastIdx = 0, m;
+        while ((m = regex.exec(lineStr)) !== null) {
+          if (m.index > lastIdx) runs.push(new TextRun({ text: lineStr.slice(lastIdx, m.index), size: baseSize, color: baseColor, font: 'Microsoft JhengHei' }));
+          const tok = m[0];
+          if (tok.startsWith('[FACT')) runs.push(new TextRun({ text: tok, bold: true, size: baseSize - 2, color: '047857', font: 'Consolas' }));
+          else if (tok.startsWith('[ASSUMPTION')) runs.push(new TextRun({ text: tok, bold: true, size: baseSize - 2, color: 'B45309', font: 'Consolas' }));
+          else runs.push(new TextRun({ text: tok.slice(2, -2), bold: true, size: baseSize, color: '0B1120', font: 'Microsoft JhengHei' }));
+          lastIdx = regex.lastIndex;
+        }
+        if (lastIdx < lineStr.length) runs.push(new TextRun({ text: lineStr.slice(lastIdx), size: baseSize, color: baseColor, font: 'Microsoft JhengHei' }));
+      });
       return runs.length ? runs : [new TextRun({ text: cleanText || ' ', size: baseSize, color: baseColor, font: 'Microsoft JhengHei' })];
     }
 
@@ -5525,6 +5766,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
         let firstBody = true;
         bodyBlocks.forEach(b => {
+          if (b.type === 'hr') return;
           const breakPage = firstBody;
           firstBody = false;
 
@@ -5648,6 +5890,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         const bodyBlocks = blocks.filter((b, idx) => !(idx === 0 && b.type === 'h1'));
 
         const bodyHtml = bodyBlocks.map(block => {
+          if (block.type === 'hr') return `<hr style="border:0;border-top:1px solid #E5E1D8;margin:14px 0;" />`;
           if (block.type === 'h1' || block.type === 'h2') return `<h2 style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:900;color:#0B1120;border-left:4px solid #C89B3C;border-bottom:1px solid #E5E1D8;padding:2px 0 4px 10px;margin:20px 0 10px;page-break-after:avoid;">${inlineMd(block.text)}</h2>`;
           if (block.type === 'h3') return `<h3 style="font-size:13.5px;font-weight:700;color:#1E293B;margin:14px 0 6px;page-break-after:avoid;">${inlineMd(block.text)}</h3>`;
           if (block.type === 'math') return `<div style="background:#FCFBF8;border:1px solid #EFE0B8;border-left:3px solid #C89B3C;border-radius:8px;padding:10px 14px;margin:10px 0;text-align:center;page-break-inside:avoid;">${renderLatexSafe(block.expr, true)}</div>`;
@@ -5829,6 +6072,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
           };
 
           sec.blocks.forEach(b => {
+            if (b.type === 'hr') return;
             if (b.type === 'h3') {
               if (cursorY + 0.44 > MAX_Y) nextSlide();
               slide.addShape(pptx.ShapeType.rect, { x: 0.52, y: cursorY, w: 0.08, h: 0.28, fill: { color: 'C89B3C' } });
