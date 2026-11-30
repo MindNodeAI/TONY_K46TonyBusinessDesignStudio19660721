@@ -680,7 +680,7 @@
             </button>
             <button type="button" onclick="openSkillInLab('M-10')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition flex items-center gap-2">
               <i data-lucide="compass" class="w-4 h-4 text-[#E5C068]"></i>
-              M-10 已知事物再理解
+              M-10 已知事物再理解 v1.2.8
             </button>
             <button type="button" onclick="openSkillInLab('PD01')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-teal-500/20 hover:bg-teal-500/30 text-teal-200 border border-teal-400/40 transition flex items-center gap-2">
               <i data-lucide="activity" class="w-4 h-4 text-teal-300"></i>
@@ -927,13 +927,14 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Model Selector (Updated with valid Google AI Studio Gemini Models) -->
+          <!-- Model Selector -->
           <div class="flex items-center gap-1.5 bg-[#F1EFE9] border border-[#E5E1D8] rounded-xl px-2.5 py-1.5">
             <span class="text-[11px] font-bold text-[#64748B]">模型</span>
             <select id="ai-model-select" onchange="setActiveAiModel(this.value)" class="bg-transparent text-xs font-mono-code font-bold text-[#0B1120] focus:outline-none">
-              <option value="gemini-3-flash-preview" selected>gemini-3-flash-preview (最新極速推薦)</option>
-              <option value="gemini-2.5-flash">gemini-2.5-flash (正式穩定版)</option>
-              <option value="gemini-2.5-pro">gemini-2.5-pro (深度推理顧問版)</option>
+              <option value="gemini-4-hydrogen" selected>gemini-4-hydrogen (正式預設)</option>
+              <option value="gemini-3.8-flash">gemini-3.8-flash (正式穩定版)</option>
+              <option value="gemini-4-carbon">gemini-4-carbon</option>
+              <option value="gemini-4-neon">gemini-4-neon</option>
             </select>
           </div>
 
@@ -1012,10 +1013,16 @@
             </div>
 
             <!-- One-click Professional Proposal Synthesis CTA -->
-            <button type="button" id="btn-synthesize-proposal" onclick="generateProfessionalProposal()" class="tony-btn-gold w-full py-2.5 px-4 rounded-xl text-xs font-black flex items-center justify-center gap-2 shadow-sm">
-              <i data-lucide="wand-sparkles" class="w-4 h-4"></i>
-              <span id="btn-synthesize-label">一鍵彙整顧問級完整企劃書（含專業表格與視覺圖說）</span>
-            </button>
+            <div class="space-y-2">
+              <button type="button" id="btn-synthesize-proposal" onclick="generateProfessionalProposal()" class="tony-btn-gold w-full py-2.5 px-4 rounded-xl text-xs font-black flex items-center justify-center gap-2 shadow-sm">
+                <i data-lucide="wand-sparkles" class="w-4 h-4"></i>
+                <span id="btn-synthesize-label">一鍵彙整顧問級完整企劃書（含專業表格、視覺圖說、FB貼文與敘事文章）</span>
+              </button>
+              <button type="button" id="btn-generate-fb-narrative" onclick="generateFbNarrativeAppendix()" class="w-full py-2 px-3.5 rounded-xl bg-[#EFF6FF] hover:bg-blue-100 border border-blue-200 text-[#1D4ED8] text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="feather" class="w-3.5 h-3.5"></i>
+                <span>單獨生成／更新「FB 貼文新概念說明＋深度敘事文章」（自動納入 Word 檔）</span>
+              </button>
+            </div>
 
             <!-- Preview Container -->
             <div id="proposal-preview-pane" class="rounded-xl border border-[#E5E1D8] bg-white p-4 max-h-[380px] overflow-y-auto text-xs leading-relaxed"></div>
@@ -1621,7 +1628,26 @@ service cloud.firestore {
       reportTemplate: `# PD01 v1.1 最終成果 Word 報告模板\n\n## 封面\n標題、案例、學員／小組、日期、資料類型、TONY Studio。\n\n## 一頁式預測性運作決策摘要（獨立頁）\n商業問題／資料來源／五階段決策摘要／關鍵 KPI／風險／下一輪建議。\n\n## 01 SENSE 訊號卡\n事實、訊號、假設、缺口、資料驗證 G1–G2。\n\n## 02 PREDICT 預測卡\n預測對象、期間、方法、公式、基準、回測、誤差與限制 G3。\n\n## 03 SIMULATE 情境比較卡\n保守、基準、樂觀；需求、資源、成本、未滿足需求、敏感因子與選擇理由 G4–G5。\n\n## 04 ACT 行動卡\n採購／資源、角色、AI 授權、預警門檻、KPI、人工核准與回退。\n\n## 05 LEARN 學習卡\n實績或合成結果標記、APE/MAPE 適用條件、需求滿足率、預測／決策／執行誤差、下一輪措施。\n\n## 學習評分\n問題定義、證據品質、方法合理性、決策可執行性、回饋設計，各 0–4 分乘以5，附評分依據；不足證據標示未評分。\n\n頁尾：TONY Studio｜Human Insight, AI Amplified.`
     };
 
-    // ==================== 3. DEFAULT SKILLS (M01 v1.5 + M-10 v1.2.5 + PD01 v1.1.1) ====================
+    const M10_REF_FILES = {
+      startHere: `# START HERE｜M-10 已知事物再理解 v1.2.8\n\n歡迎使用 TONY STUDIO 原創技能包 **M-10 已知事物再理解 (v1.2.8)**。\n\n## 快速啟動步驟\n1. 將本技能包（或 \`SKILL.md\`）上傳至支援檔案讀取之 AI 助手，或直接使用平台內建「AI 互動實驗室」。\n2. 選擇模式：A 引導探索 / B 快速洞察 / C 應用轉化（完整三件套交付）。\n3. 視覺雙圖標準（v1.2.8 核心規範）：\n   - **圖一｜可獨立閱讀的情境圖**：不需依賴長文即可讀懂「原有默認理解 → 釋放資源 → 新價值主張與運作亮點」的完整敘事視覺圖。\n   - **圖二｜改造後的全景情境圖**：展現熟悉事物或場域經重新定義與改造後的 16:9 廣角全景真實體驗場景圖。`,
+      conceptWorkflow: `# Concept Package Workflow｜三件套與雙概念圖工作流 (v1.2.8)\n\n## 交付順序與一致性契約\n依序完成：**1. 概念定義鎖定 → 2. 雙概念圖（圖一＋圖二）→ 3. 細化 Word 企劃書 → 4. 口頭簡報 PPT**。\n\n## 雙概念圖規格（嚴禁以純方塊流程圖取代）\n1. **圖一｜可獨立閱讀的情境圖**\n   - 定位：單張即可獨立傳達新概念核心邏輯的視覺化情境資訊圖（Visual Storyboard / Self-contained Scenario Visual）。\n   - 必備元素：原有痛點／閒置狀態對照、被釋放的關鍵資源、重組後的核心體驗接觸點、使用者獲得的新價值，並搭配完整繁體中文獨立閱讀圖說。\n2. **圖二｜改造後的全景情境圖**\n   - 定位：呈現改造完成後整體場域、動線、時段氛圍與多角色互動的 16:9 廣角全景情境視覺圖（Transformed Panoramic Scenario Rendering）。\n   - 必備元素：真實空間尺度、服務接觸點細節、人物互動情境與環境光影，搭配繁體中文空間／場景導覽圖說。`,
+      perspectiveLenses: `# Perspective Lenses｜已知事物再理解透視鏡角庫\n\n1. **時間與時段鏡角**：尖離峰落差、等待空檔、打烊後時段、移動中的零碎時間。\n2. **空間與容量鏡角**：閒置坪效、垂直立面、移動載具內部、緩衝過渡區。\n3. **角色與接觸點鏡角**：自動化後釋放的人力溫度、高頻接觸卻低度服務的節點。\n4. **類別轉換鏡角**：從工具變媒介、從通道變目的地、從成本中心變體驗訂閱平台。\n5. **商業重組鏡角**：改變付費者（雙邊市場／第三方贊助）、計價單位（時間／成果／會員權）與合作生態。`,
+      manifestYaml: `skill_code: "M-10"\nname: "tony-reinterpret-known-things"\ntitle: "已知事物再理解"\nversion: "1.2.8"\nstandard: "TONY-Skill-Standard-v2.0"\nmodes_supported:\n  - "A-Guided"\n  - "B-Fast"\n  - "C-Expert"\nvisual_deliverables:\n  - "圖一｜可獨立閱讀的情境圖"\n  - "圖二｜改造後的全景情境圖"`,
+      openaiYaml: `name: tony-reinterpret-known-things\nversion: "1.2.8"\ndescription: "M-10 已知事物再理解：由既有理解與默認假設出發，重組閒置資源並產出雙概念圖（圖一可獨立閱讀情境圖＋圖二改造後全景情境圖）、Word 企劃書與 PPT 簡報。"`,
+      smokeTestJson: JSON.stringify({
+        skill_code: "M-10",
+        version: "1.2.8",
+        checks: [
+          "區分已知事實 [FACT] 與推論假設 [ASSUMPTION]",
+          "涵蓋功能延伸、類別轉換、商業重組三方向",
+          "產出圖一｜可獨立閱讀的情境圖（含完整圖說）",
+          "產出圖二｜改造後的全景情境圖（含完整圖說）",
+          "Word 企劃書與 PPT 簡報跨檔敘事一致"
+        ]
+      }, null, 2)
+    };
+
+    // ==================== 3. DEFAULT SKILLS (M01 v1.5 + M-10 v1.2.8 + PD01 v1.1.1) ====================
     const DEFAULT_SKILLS = [
       {
         code: "M01",
@@ -1694,8 +1720,8 @@ description: 引導學生利用 6 款台灣在地空店面照片或自備照片�
         code: "M-10",
         name: "tony-reinterpret-known-things",
         title: "已知事物再理解",
-        subtitle: "由既有理解與默認假設出發，找出自動化或變化所釋放的資源，透過功能延伸、類別轉換與商業重組創造新價值單位。",
-        version: "1.2.5",
+        subtitle: "由既有理解與默認假設出發，找出自動化或變化所釋放的資源，創造新價值單位並產出「圖一｜可獨立閱讀的情境圖＋圖二｜改造後的全景情境圖」與完整企劃。",
+        version: "1.2.8",
         standard: "TONY-Skill-Standard-v2.0",
         stage: "洞察破框",
         accentBar: "from-indigo-600 to-violet-600",
@@ -1704,11 +1730,11 @@ description: 引導學生利用 6 款台灣在地空店面照片或自備照片�
         estimatedTime: "60 分鐘",
         zipUrl: "",
         zipName: "",
-        teacherNotes: "【G1–G6 教學護欄】1. 引導學生不要停在原功能效率優化，務必檢查是否做到「資源釋放」與「類別轉換」。2. 強制區分已知事實 [FACT] 與推論假設 [ASSUMPTION]。3. C 模式需確保概念情境圖、Word 企劃書與 PPT 簡報三件套敘事完全一致。",
+        teacherNotes: "【G1–G6 教學護欄｜v1.2.8】1. 引導學生不要停在原功能效率優化，務必檢查是否做到「資源釋放」與「類別轉換」。2. 強制區分已知事實 [FACT] 與推論假設 [ASSUMPTION]。3. 視覺交付升級為雙圖規格：「圖一｜可獨立閱讀的情境圖」與「圖二｜改造後的全景情境圖」，確保雙圖、Word 企劃書與 PPT 簡報三件套敘事完全一致。",
         modes: [
           { code: "A", label: "A｜引導探索", desc: "一次提出一個聚焦問題，從原有理解走到新詮釋。" },
           { code: "B", label: "B｜快速洞察", desc: "提出 3–5 個有差異的詮釋，指出最值得發展的方向。" },
-          { code: "C", label: "C｜應用轉化", desc: "交付概念情境圖、細化 Word 企劃書與 PPT 簡報三件套。" }
+          { code: "C", label: "C｜應用轉化", desc: "交付雙概念圖（圖一＋圖二）、細化 Word 企劃書與 PPT 簡報三件套。" }
         ],
         steps: [
           { title: "1. 錨定熟悉事物", detail: "確認對象、典型用途與既有核心價值，用一句話定義多數人的默認理解。" },
@@ -1717,25 +1743,26 @@ description: 引導學生利用 6 款台灣在地空店面照片或自備照片�
           { title: "4. 三方向重組價值單位", detail: "從「功能延伸」「類別轉換」「商業重組」各發展至少一個實質差異概念。" },
           { title: "5. 拉開差異並收斂", detail: "以重新定義程度、使用者價值、資源運用與可驗證性四維度比較並推薦主概念。" },
           { title: "6. 轉成提案與低成本實驗", detail: "設計體驗流程、價值交換方式、成立條件與一個低成本 MVP 測試指標。" },
-          { title: "7. 製作三件套概念成果", detail: "依「概念定義 → 概念圖 → Word → PPT」產出跨檔一致的正式交付物。" }
+          { title: "7. 製作雙概念圖與三件套成果", detail: "依「概念定義 → 雙概念圖（圖一｜可獨立閱讀的情境圖 ＋ 圖二｜改造後的全景情境圖）→ Word → PPT」產出跨檔一致的正式交付物。" }
         ],
         deliverables: [
           "既有理解、默認限制與被釋放資源盤點",
           "功能延伸 / 類別轉換 / 商業重組三方向概念比較",
-          "概念情境主視覺圖（非流程圖取代）",
-          "細化 Word 企劃書（含 AI 治理、ESG、試辦原型與 KPI 定義）",
-          "10–15 頁口頭簡報 PPT（嵌入同一張概念情境圖）",
+          "圖一｜可獨立閱讀的情境圖（單張讀懂痛點轉化、資源重組與新價值主張）",
+          "圖二｜改造後的全景情境圖（16:9 廣角展現改造後整體空間動線與真實體驗場景）",
+          "細化 Word 企劃書（含雙概念圖說、AI 治理、ESG、FB 貼文與敘事文章、試辦原型與 KPI）",
+          "10–15 頁口頭簡報 PPT（完整嵌入圖一與圖二雙概念視覺）",
           "事實 [FACT] 與推論假設 [ASSUMPTION] 誠信檢核"
         ],
         rawMd: `---
 skill_code: "M-10"
 name: "tony-reinterpret-known-things"
 title: "已知事物再理解｜TONY 原創 Skill 共同工作契約"
-version: "1.2.5"
+version: "1.2.8"
 standard: "TONY-Skill-Standard-v2.0"
 modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
 ---
-# 已知事物再理解（M-10 v1.2.5）
+# 已知事物再理解（M-10 v1.2.8）
 
 ## 任務目標
 陪使用者重新理解熟悉的人、物、觀念、產業、流程或情境。由既有理解與默認假設出發，辨認變化或自動化釋放的時間、注意力、空間、人力、閒置資產、能力或連結，再將這些資源重新組合成不同用途、體驗、服務或商業模式。
@@ -1747,7 +1774,15 @@ modes_supported: ["A-Guided", "B-Fast", "C-Expert"]
 4. 重組用途與價值單位（功能延伸、類別轉換、商業重組）
 5. 拉開創意差異並收斂（3–5 個實質差異概念，至少一項跨產業類別）
 6. 轉成提案與低成本驗證實驗
-7. 製作三件套概念成果（概念情境圖、細化 Word 企劃書、PPT 簡報，含數位 AI 治理、ESG 設計與 KPI 定義）`
+7. 製作雙概念圖與三件套概念成果（概念圖雙圖規格、細化 Word 企劃書、PPT 簡報，含數位 AI 治理、ESG 設計與 KPI 定義）
+
+## 概念圖雙圖強制規範（v1.2.8 核心要求，嚴禁以純方塊流程圖取代）
+1. **圖一｜可獨立閱讀的情境圖**：
+   - 目標：讓觀者不看長篇企劃書，單看此圖與圖說即可完整讀懂「原本熟悉事物的閒置／限制 → 被釋放的資源 → 重新定義後的使用情境、核心服務節點與新價值交換」。
+   - 視覺表現：具清楚視覺分區、前後轉化對比線索、關鍵互動亮點與人物體驗動作之高質感敘事情境圖，附詳盡繁體中文獨立閱讀圖說。
+2. **圖二｜改造後的全景情境圖**：
+   - 目標：以 16:9 廣角全景視角，完整呈現熟悉事物／場域／載具經重新定義與改造後的真實運作全貌。
+   - 視覺表現：清楚交代改造後的整體空間配置、使用者動線、時段光影氛圍、服務接觸點與多角色真實互動細節，附繁體中文全景導覽圖說。`
       },
       {
         code: "PD01",
@@ -1827,6 +1862,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     ];
 
     const DEFAULT_CHANGELOG = [
+      { time: "2026-12-01", code: "M-10", version: "1.2.8", note: "升級 M-10 v1.2.8 雙概念圖規格：「圖一｜可獨立閱讀的情境圖」＋「圖二｜改造後的全景情境圖」，支援 AI 實驗室雙圖連貫生成與三件套匯出" },
       { time: "2026-11-29", code: "PD01", version: "1.1.1", note: "新增第三個核心模組「TONY AI 預測性運作五階段互動實驗室」（含 6 大案例、C 模式情境衝擊卡、D 模式 5 分鐘課堂計時器與 G1–G5 閘門）" },
       { time: "2026-11-29", code: "M01", version: "1.5", note: "新增「1 張外觀概念圖＋3 張室內分區圖（皆附繁體中文圖說）」完整生成與三件套嵌入" },
       { time: "2026-11-29", code: "M01", version: "1.4", note: "導入 6 款台灣在地特色空店面素材選擇器" },
@@ -1891,7 +1927,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
     // AI Lab State (In-memory session key for strict security & zero browser storage leak)
     let userGeminiApiKey = '';
-    let activeAiModel = 'gemini-3-flash-preview';
+    let activeAiModel = 'gemini-4-hydrogen';
     let aiChatHistory = [];
     let aiCanvasContent = '';
     let aiGeneratedImages = [];
@@ -2272,8 +2308,14 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
             const loaded = [];
             snap.forEach(d => loaded.push(d.data()));
             DEFAULT_SKILLS.forEach(defSkill => {
-              if (!loaded.some(s => s.code === defSkill.code)) {
+              const existingIdx = loaded.findIndex(s => s.code === defSkill.code);
+              if (existingIdx === -1) {
                 loaded.push(deepClone(defSkill));
+                if (isCurrentUserAdmin()) {
+                  fbSetDoc(fbDoc(db, 'tony_skills', defSkill.code), defSkill).catch(() => {});
+                }
+              } else if (defSkill.code === 'M-10' && String(loaded[existingIdx].version || '') < '1.2.8' && !loaded[existingIdx].zipUrl) {
+                loaded[existingIdx] = deepClone(defSkill);
                 if (isCurrentUserAdmin()) {
                   fbSetDoc(fbDoc(db, 'tony_skills', defSkill.code), defSkill).catch(() => {});
                 }
@@ -3913,7 +3955,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
           `- 觀察到的變化與預設限制：${labInputs.m10_change || '請協助盤點'}\n` +
           `- 關注被釋放的資源：${labInputs.m10_resources.join('、') || '全盤探索'}\n` +
           `- 探索方向：${labInputs.m10_direction}\n\n` +
-          `請依 7 步驟工作流與 G1–G6 護欄開始，明確區分 [FACT] 與 [ASSUMPTION]，最後收斂出可低成本驗證之主推概念與三件套成果（概念圖＋Word＋PPT）。`;
+          `請依 7 步驟工作流與 G1–G6 護欄開始，明確區分 [FACT] 與 [ASSUMPTION]，最後收斂出可低成本驗證之主推概念，並依 v1.2.8 規格規劃雙概念圖（「圖一｜可獨立閱讀的情境圖」與「圖二｜改造後的全景情境圖」）與三件套成果（概念圖＋Word＋PPT）。`;
       }
 
       if (skill.code === 'PD01') {
@@ -3992,6 +4034,20 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
           refFolder.file('report-template.md', PD01_REF_FILES.reportTemplate);
         }
 
+        if (skill.code === 'M-10') {
+          folder.file('START_HERE.md', M10_REF_FILES.startHere);
+          const refFolder = folder.folder('references');
+          refFolder.file('concept-package-workflow.md', M10_REF_FILES.conceptWorkflow);
+          refFolder.file('perspective-lenses.md', M10_REF_FILES.perspectiveLenses);
+          refFolder.file('tony-manifest.yaml', M10_REF_FILES.manifestYaml);
+          const agentsFolder = folder.folder('agents');
+          agentsFolder.file('openai.yaml', M10_REF_FILES.openaiYaml);
+          const testsFolder = folder.folder('tests');
+          testsFolder.file('smoke-test.json', M10_REF_FILES.smokeTestJson);
+          const assetsFolder = folder.folder('assets');
+          assetsFolder.file('README.txt', 'M-10 v1.2.8 Visual Assets & Dual Concept Diagram Specs');
+        }
+
         const blob = await zip.generateAsync({ type: 'blob' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -4063,14 +4119,16 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
       const synthLbl = document.getElementById('btn-synthesize-label');
       if (synthLbl) {
-        if (skill.code === 'PD01') synthLbl.textContent = '一鍵彙整 PD01 預測性運作成果報告（五卡＋百分制評分＋G1–G5）';
-        else if (skill.code === 'M01') synthLbl.textContent = '一鍵彙整顧問級完整企劃書（含專業表格與 4 張空間圖說）';
-        else synthLbl.textContent = '一鍵彙整顧問級完整企劃書（含專業表格與概念圖說）';
+        if (skill.code === 'PD01') synthLbl.textContent = '一鍵彙整 PD01 成果報告（五卡＋評分＋FB貼文與敘事文章）';
+        else if (skill.code === 'M01') synthLbl.textContent = '一鍵彙整顧問級完整企劃書（含 4 張空間圖說＋FB貼文與敘事文章）';
+        else if (skill.code === 'M-10') synthLbl.textContent = '一鍵彙整 M-10 完整企劃書（含圖一／圖二雙概念圖說＋FB貼文與敘事文章）';
+        else synthLbl.textContent = '一鍵彙整顧問級完整企劃書（含專業表格＋FB貼文與敘事文章）';
       }
 
       const galleryBtnLbl = document.getElementById('ai-gallery-gen-label');
       if (galleryBtnLbl) {
         if (skill.code === 'M01') galleryBtnLbl.textContent = '依討論生成 4 張空間圖組';
+        else if (skill.code === 'M-10') galleryBtnLbl.textContent = '生成雙概念圖（圖一＋圖二）';
         else if (skill.code === 'PD01') galleryBtnLbl.textContent = '生成決策儀表板概念圖';
         else galleryBtnLbl.textContent = '依目前討論生圖';
       }
@@ -4085,13 +4143,16 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
             <button type="button" onclick="sendAiMessage('請進入 LEARN 階段，採用虛擬結果演練，分離預測／決策／執行誤差並進行五維度百分制評分。')" class="px-2.5 py-1 rounded-lg bg-[#0B1120] hover:bg-[#1E293B] text-[#E5C068] text-[11px] font-bold transition">📊 進入結案與評分</button>
           `;
         } else {
+          const genBtnText = skill.code === 'M01'
+            ? '生成 1 外觀＋3 室內分區圖'
+            : (skill.code === 'M-10' ? '生成雙概念圖（圖一＋圖二）' : '生成 AI 視覺概念圖');
           qa.innerHTML = `
             <button type="button" onclick="sendAiMessage('我選擇方案 1，請幫我進入下一階段深化細節。')" class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E1D8] hover:border-[#C89B3C] text-[11px] font-bold text-[#334155] transition">✓ 選擇方案 1</button>
             <button type="button" onclick="sendAiMessage('我喜歡方案 2 和方案 3 的亮點，請幫我混搭成一個更獨特的新概念。')" class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E1D8] hover:border-[#C89B3C] text-[11px] font-bold text-[#334155] transition">✦ 混搭優化</button>
             <button type="button" onclick="sendAiMessage('這個方向很棒，請進入下一個步驟，並明確標示 [FACT] 與 [ASSUMPTION]。')" class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E1D8] hover:border-[#C89B3C] text-[11px] font-bold text-[#334155] transition">→ 進入下一階段</button>
             <button type="button" onclick="generateAiVisual()" class="px-2.5 py-1 rounded-lg bg-[#0B1120] hover:bg-[#1E293B] text-[#E5C068] text-[11px] font-bold flex items-center gap-1 transition">
               <i data-lucide="image-plus" class="w-3 h-3"></i>
-              <span>${skill.code === 'M01' ? '生成 1 外觀＋3 室內分區圖' : '生成 AI 視覺概念圖'}</span>
+              <span>${genBtnText}</span>
             </button>
           `;
         }
@@ -4140,13 +4201,13 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
     async function callGeminiTextApi(payload) {
       const apiKey = userGeminiApiKey.trim();
-      const candidateModels = activeAiModel === 'gemini-2.5-flash'
-        ? ['gemini-2.5-flash', 'gemini-3-flash-preview']
-        : [activeAiModel, 'gemini-2.5-flash'];
+      const candidateModels = activeAiModel === 'gemini-3.8-flash'
+        ? ['gemini-3.8-flash']
+        : [activeAiModel, 'gemini-3.8-flash'];
 
       let lastResult = null;
       for (const model of candidateModels) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
         const headers = { 'Content-Type': 'application/json' };
         if (apiKey) headers['x-goog-api-key'] = apiKey;
 
@@ -4483,6 +4544,8 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       if (aiGeneratedImages.length > 0) {
         const heroImg = aiGeneratedImages[0];
         const subImgs = aiGeneratedImages.slice(1);
+        const isSingleSubPanoramic = subImgs.length === 1;
+        const subGridCols = isSingleSubPanoramic ? '' : (compact ? '' : (subImgs.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'));
         visualsHtml = `
           <div class="mb-4 space-y-2.5">
             <div class="rounded-lg border border-[#E5E1D8] overflow-hidden bg-[#FCFBF8]">
@@ -4496,16 +4559,16 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
               </div>
             </div>
             ${subImgs.length > 0 ? `
-              <div class="grid grid-cols-1 ${compact ? '' : 'sm:grid-cols-3'} gap-2">
+              <div class="grid grid-cols-1 ${subGridCols} gap-2">
                 ${subImgs.map(img => `
                   <div class="rounded-lg border border-[#E5E1D8] overflow-hidden bg-[#FCFBF8]">
-                    <img src="${img.url}" alt="${escapeHtml(img.title || img.caption)}" class="w-full ${compact ? 'max-h-32' : 'h-32'} object-cover">
-                    <div class="p-2 bg-[#F7F5F0] border-t border-[#E5E1D8]">
-                      <div class="flex items-center gap-1 text-[9.5px] font-bold text-[#0B1120]">
-                        <span class="px-1.5 py-0.5 rounded bg-[#C89B3C] text-[#0B1120] shrink-0">${escapeHtml(img.role || '室內分區')}</span>
+                    <img src="${img.url}" alt="${escapeHtml(img.title || img.caption)}" class="w-full ${isSingleSubPanoramic ? (compact ? 'max-h-44' : 'max-h-72') : (compact ? 'max-h-32' : 'h-32')} object-cover">
+                    <div class="${isSingleSubPanoramic ? 'px-3 py-2' : 'p-2'} bg-[#F7F5F0] border-t border-[#E5E1D8]">
+                      <div class="flex items-center gap-1.5 ${isSingleSubPanoramic ? 'text-[10px]' : 'text-[9.5px]'} font-bold text-[#0B1120]">
+                        <span class="px-1.5 py-0.5 rounded bg-[#C89B3C] text-[#0B1120] shrink-0">${escapeHtml(img.role || '視覺分區')}</span>
                         <span class="truncate">${escapeHtml(img.title || '')}</span>
                       </div>
-                      <div class="text-[10px] text-[#475569] mt-1 leading-snug">${escapeHtml(img.caption)}</div>
+                      <div class="${isSingleSubPanoramic ? 'text-[10.5px] leading-relaxed' : 'text-[10px] leading-snug'} text-[#475569] mt-1">${escapeHtml(img.caption)}</div>
                     </div>
                   </div>
                 `).join('')}
@@ -4630,16 +4693,26 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
           `8. ## 決策品質學習評分（必用 Markdown 表格呈現五維度：問題定義、證據品質、方法合理性、決策可執行性、回饋設計，各 0–4 分乘以 5＝百分制，附學員回答證據；證據不足明確標示「暫無足夠證據」）\n` +
           `9. ## 改善行動表與資料限制（負責人、期限、驗收 KPI、觸發條件與資料使用界線）。`;
       } else {
-        skillSpecificMandate = `完整交付「執行摘要、既有理解與默認限制、被釋放資源盤點表、三大重組方向比較表、主推概念與端到端體驗流程、營運與收費模式、數位與 AI 治理、ESG 永續設計、低成本試辦原型、KPI 指標定義表、風險邊界與 [FACT]/[ASSUMPTION] 檢核表」。`;
+        skillSpecificMandate = `嚴格依照 M-10 v1.2.8 已知事物再理解三件套規範完整交付：\n` +
+          `1. 執行摘要、熟悉事物的既有默認理解與待檢驗假設限制\n` +
+          `2. 被釋放資源盤點表（時間注意力／空間設備／人力技能／可移動性與冷門時段／資料協作）\n` +
+          `3. 功能延伸、類別轉換、商業重組三大重組方向差異比較表與主推概念收斂理由\n` +
+          `4. 主推新概念端到端體驗流程、價值交換與收費商業模式\n` +
+          `5. 雙概念圖視覺規劃與繁體中文圖說專章（必須完整詳述「**圖一｜可獨立閱讀的情境圖**：如何單張傳達前後轉化、釋放資源與核心價值亮點」以及「**圖二｜改造後的全景情境圖**：改造後整體場域全貌、動線配置、時段光影與人物互動場景」）\n` +
+          `6. 數位與 AI 治理、ESG 永續設計、低成本試辦原型（MVP）、KPI 指標定義表、風險邊界與 [FACT]/[ASSUMPTION] 誠信檢核表。`;
       }
 
-      const synthesisInstruction = `你是頂尖設計創新、商業策略與預測性運作顧問。\n` +
+      const synthesisInstruction = `你是頂尖設計創新、商業策略與預測性運作顧問，同時也是極擅長社群傳播與品牌故事的總編輯。\n` +
         `請根據以下 Skill 規格、工作坊參數與共創對話，撰寫一份可直接提交給高層或課程評審的**完整正式定稿報告**。\n\n` +
         `【品質門檻】\n` +
         `1. 每個章節必須有具體推演、算式／表格、情境細節與可執行做法，不可只列大綱。\n` +
         `2. 全文使用標準 Markdown（# 主標題、## 章節、### 子標題與標準 Markdown 表格），所有數據與假設明確標記 [FACT] 或 [ASSUMPTION]。\n` +
         `3. 本次模組核心交付要求：${skillSpecificMandate}\n` +
-        `4. 直接輸出報告正文，不要加上聊天開場白或結尾寒暄。\n\n` +
+        `4. 【強制必含 Word 專章：FB 貼文新概念說明與深度敘事文章】請在報告最後完整撰寫獨立大章節「## Facebook 貼文新概念說明與深度敘事文章」，必須包含以下三個完整子單元：\n` +
+        `   - ### 一、FB 貼文新概念說明與社群溝通切角（說明如何將本次創新／決策新概念轉譯為大眾秒懂的價值主張、目標受眾痛點共鳴點、黃金前三行破題邏輯與視覺配圖建議）\n` +
+        `   - ### 二、Facebook 粉絲專頁首發貼文完稿（可直接複製發布的社群貼文：吸睛破題金句 Hook、舊習慣 vs 新概念情境對比、三大核心亮點、互動提問與行動呼籲 CTA，以及 8–10 個精準 Hashtags）\n` +
+        `   - ### 三、新概念深度敘事文章（800–1,200 字完整品牌故事與觀點敘事散文／專欄長文；請以具畫面感、人物細節、轉折衝突與未來生活想像的流暢段落撰寫，嚴禁以條列大綱敷衍）\n` +
+        `5. 直接輸出報告正文，不要加上聊天開場白或結尾寒暄。\n\n` +
         `【Skill 完整規格】\n${skill.rawMd}`;
 
       const visualContextSummary = aiGeneratedImages.length > 0
@@ -4673,6 +4746,106 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         btn.disabled = false;
         btn.innerHTML = origHtml;
         if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    function hasFbNarrativeSection(md) {
+      return /Facebook\s*貼文|FB\s*貼文|深度敘事文章|新概念說明與敘事/i.test(String(md || ''));
+    }
+
+    async function requestAiFbNarrativeMd(skill, sourceContext) {
+      const workshopPrompt = buildWorkshopPrompt();
+      const chatContext = aiChatHistory.map(m => `${m.role === 'user' ? '學員' : '導師'}：${m.parts?.[0]?.text || ''}`).join('\n\n').slice(-4500);
+      const sysPrompt = `你是 TONY STUDIO 首席品牌敘事總監與社群內容策略顧問。請針對學員目前的創新提案或商業決策內容，使用繁體中文撰寫專供納入正式 Word 企劃書的「Facebook 貼文新概念說明與深度敘事文章」完整專章。直接輸出標準 Markdown，不加任何寒暄。`;
+
+      const userPrompt = `【所屬課程模組】${skill.code} ${skill.title} v${skill.version}\n\n` +
+        `【工作坊啟動設定】\n${workshopPrompt}\n\n` +
+        `【現有報告文稿／共創對話脈絡】\n${sourceContext || chatContext || skill.subtitle}\n\n` +
+        `請嚴格依以下結構輸出完整內容（內容須具體深刻、可直接發布與印刷成冊）：\n` +
+        `## Facebook 貼文新概念說明與深度敘事文章\n` +
+        `### 一、FB 貼文新概念說明與社群溝通策略\n` +
+        `（包含：新概念核心定義與一句話轉譯、目標受眾生活痛點與心理洞察、社群傳播切角與視覺搭配建議，並以 Markdown 表格整理「受眾族群／溝通主張／預期共鳴行動」）\n\n` +
+        `### 二、Facebook 社群首發貼文完稿（新概念發表版）\n` +
+        `（請以引用區塊或清晰段落呈現完整 FB 貼文：含黃金前三行吸睛 Hook、情境痛點共鳴、新概念三大價值亮點、留言互動提問與明確 CTA，以及 8–10 個繁體中文精準 Hashtags）\n\n` +
+        `### 三、新概念深度敘事文章（品牌觀點與情境故事長文）\n` +
+        `（請撰寫一篇 800–1,200 字、具自訂吸睛文章副標、充滿場景細節、人物溫度、時代觀察與新概念價值轉折的完整敘事文章；必須以優美且具說服力的散文段落鋪陳，嚴禁只寫大綱或條列點）`;
+
+      return await callGeminiTextApi({
+        systemInstruction: { parts: [{ text: sysPrompt }] },
+        contents: [{ role: 'user', parts: [{ text: userPrompt }] }]
+      });
+    }
+
+    function buildFallbackFbNarrativeMd(skill, mainTitle, rawBody) {
+      const cleanExcerpt = stripInlineMd(String(rawBody || '').replace(/^#+\s+.+$/gm, '').replace(/\|/g, ' ')).slice(0, 260).trim() || skill.subtitle;
+      return `## Facebook 貼文新概念說明與深度敘事文章\n\n` +
+        `### 一、FB 貼文新概念說明與社群溝通策略\n\n` +
+        `本單元將「**${mainTitle}**」之核心創新邏輯，由內部策略語言轉譯為一般大眾與目標受眾在社群滑動間能瞬間產生共鳴的「生活場景新概念」[ASSUMPTION｜社群轉譯策略]。溝通重點聚焦於打破既有慣性框架，讓受眾一眼看見改變後的具體體驗價值。\n\n` +
+        `| 溝通維度 | 策略設定內容 | 預期社群轉換目標 |\n` +
+        `|---|---|---|\n` +
+        `| 新概念核心主張 | 以「${mainTitle}」重新定義日常體驗與商業運作效率 | 建立鮮明第一印象與記憶錨點 |\n` +
+        `| 黃金前三行 Hook | 從受眾最熟悉的日常卡點切入，拋出反直覺提問引發好奇 | 提升貼文展開率與停留秒數 |\n` +
+        `| 敘事信任支點 | 結合具體空間／情境描繪與可驗證的低成本試辦承諾 | 促成留言互動、收藏與轉發分享 |\n\n` +
+        `### 二、Facebook 社群首發貼文完稿（新概念發表版）\n\n` +
+        `> **【如果我們習以為常的日常，其實藏著另一種更美好的解法？✨】**\n>\n` +
+        `> 你是否也曾覺得，許多每天重複接觸的空間、服務與決策流程，明明時代已經變了，卻還停留在過去的默認做法？\n>\n` +
+        `> 今天想正式跟大家分享我們最新孵化的新概念提案——**《${mainTitle}》**！\n>\n` +
+        `> 過去我們總習慣在舊框架裡微調效率；這一次，我們決定回到真實的人性需求與場景脈絡：${cleanExcerpt}...\n>\n` +
+        `> 💡 **這個新概念想帶給你的三個改變：**\n` +
+        `> 1️⃣ **打破既有框架**：把原本被忽略的閒置資源與痛點，轉化為有感的新價值體驗。\n` +
+        `> 2️⃣ **場景溫度升級**：不只追求功能與數據，更讓每一次接觸都成為值得分享的故事。\n` +
+        `> 3️⃣ **小步快跑可驗證**：從最小可行原型出發，邀請真實使用者一起參與共創。\n>\n` +
+        `> 👇 **想聽聽你的真實想法**：如果這個新概念明天就出現在你的生活圈或工作場景裡，你最期待體驗哪一個部分？歡迎在底下留言告訴我們！\n>\n` +
+        `> #${mainTitle.replace(/\s+/g, '')} #TONY商業創新設計學院 #新概念提案 #體驗設計 #商業模式創新 #品牌敘事 #AI協作創新 #${skill.code}\n\n` +
+        `### 三、新概念深度敘事文章：在熟悉的世界裡，打開一扇未曾想像的門\n\n` +
+        `多數時候，真正的創新並不是憑空發明一個陌生名詞，而是在人們早已習以為常的街角、流程或數據背後，溫柔卻堅定地問出一句：「如果事情不必再照舊運作，它還能成為什麼模樣？」這正是《${mainTitle}》誕生時最核心的起點。\n\n` +
+        `回顧我們日常所處的商業與生活環境，許多規則其實源自過去技術或時空條件下的妥協。當外在環境悄然改變，人們卻往往因為慣性而繼續忍受那些微小的不便、冷漠的接觸點，或是缺乏彈性的決策方式。在本次《${skill.title}》的推演過程中，我們重新梳理了現場脈絡：${cleanExcerpt}。當我們願意暫時放下「本來就該如此」的成見，原本被視為限制的條件，反而成為重塑體驗最珍貴的養分。\n\n` +
+        `想像當一位使用者第一次走進《${mainTitle}》所描繪的新場景——沒有生硬冰冷的推銷術語，也沒有繁瑣令人卻步的操作門檻；取而代之的，是被細膩理解後的從容感與驚喜感。每一個動線轉折、每一項服務細節，乃至於背後支撐運作的數據與驗證機制，都是為了讓「人的洞察」與「系統的敏捷」彼此成就。\n\n` +
+        `一個好的新概念，從來不只是紙上的漂亮藍圖，而是一封寫給未來的邀請函。透過明確的階段性驗證與真實回饋循環，《${mainTitle}》將從小規模試點開始逐步扎根，讓每一次的互動與修正，都累積成更值得信賴的品牌資產與商業價值。當我們改變了看待事物的眼光，新的可能性，就已經在發生的路上。`;
+    }
+
+    async function generateFbNarrativeAppendix() {
+      if (aiIsLoading) return showToast('AI 正在處理中，請稍候...');
+      if (!userGeminiApiKey.trim()) {
+        showToast('請先填入您的 Google AI Studio API Key');
+        openApiKeyModal();
+        return;
+      }
+
+      const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+      const btn = document.getElementById('btn-generate-fb-narrative');
+      const origHtml = btn ? btn.innerHTML : '';
+      aiIsLoading = true;
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> 正在撰寫 FB 貼文新概念說明與深度敘事文章...`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      try {
+        logMemberActivity('生成 FB 貼文新概念說明與敘事文章', `模組：${skill.code}`).catch(() => {});
+        const baseContent = aiCanvasContent.replace(/\n*##\s*(?:Facebook|FB)\s*貼文新概念說明[\s\S]*$/i, '').trim();
+        const res = await requestAiFbNarrativeMd(skill, baseContent);
+        if (!res.ok) {
+          showToast(`生成失敗：${res.error}`);
+        } else {
+          const fbMd = res.result.candidates[0].content.parts[0].text.trim();
+          const combined = baseContent
+            ? `${baseContent}\n\n---\n\n${fbMd}`
+            : `# ${skill.code} ${skill.title}｜新概念提案與社群敘事企劃\n\n${fbMd}`;
+          syncCanvasText(combined);
+          setProposalViewMode('preview');
+          showToast('已生成「FB 貼文新概念說明＋深度敘事文章」並寫入報告！');
+        }
+      } catch (err) {
+        showToast(`連線失敗：${err.message}`);
+      } finally {
+        aiIsLoading = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+          if (window.lucide) window.lucide.createIcons();
+        }
       }
     }
 
@@ -4782,6 +4955,82 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
             }
           }
           if (newBatch.length > 0) showToast(`完成！已生成 ${newBatch.length} 張空間視覺圖與繁體中文圖說`);
+        } else if (skill.code === 'M-10') {
+          const targetObj = labInputs.m10_object || '熟悉日常事物與場域';
+          const targetChange = labInputs.m10_change || '自動化與使用習慣改變所釋放的閒置資源';
+          const releasedRes = (labInputs.m10_resources || []).join('、') || '時間、空間與接觸點資源';
+
+          setGalleryProgress('🧭 步驟 1/3：正在依 M-10 v1.2.8 規範規劃「圖一｜可獨立閱讀的情境圖」與「圖二｜改造後的全景情境圖」...');
+
+          let m10ShotPlan = [
+            {
+              role: '圖一｜可獨立閱讀的情境圖',
+              title: `${targetObj}｜資源釋放與新價值轉化獨立閱讀情境圖`,
+              caption: `單張即可獨立讀懂「${targetObj}」如何打破既有默認限制，將被釋放的「${releasedRes}」重組為全新服務接觸點、體驗動線與價值交換機制（概念情境視覺）。`,
+              englishPrompt: `High-craft editorial design concept storyboard and self-contained visual scenario illustration reinterpreting "${targetObj}" (context of change: ${targetChange}; released resources: ${releasedRes}). Clear visual storytelling showing the transformation from idle conventional state into an innovative multi-touchpoint user experience, clear spatial zones, human interaction moments, warm natural lighting, modern industrial & service design visualization, 16:9 widescreen, no garbled text overlays. Concept details: ${conceptContext}`
+            },
+            {
+              role: '圖二｜改造後的全景情境圖',
+              title: `${targetObj}｜重新定義改造後之全景體驗情境圖`,
+              caption: `以 16:9 廣角全景視角完整呈現「${targetObj}」改造後的真實運作全貌，清楚展現新空間機能分區、使用者互動動線、時段氛圍與新商業服務場景（改造後全景示意）。`,
+              englishPrompt: `Photorealistic wide-angle 16:9 panoramic architectural and service environment visualization of the fully transformed "${targetObj}" in active real-life operation. Wide establishing shot showing the complete spatial layout, multiple user touchpoints, natural human interactions, inviting warm lighting, sustainable material details, and cohesive brand atmosphere. Concept details: ${conceptContext}. No text overlays.`
+            }
+          ];
+
+          const planRes = await callGeminiTextApi({
+            contents: [{ role: 'user', parts: [{
+              text: `請依據 M-10 已知事物再理解 v1.2.8 雙概念圖規範，針對熟悉事物「${targetObj}」（變化與限制：${targetChange}；釋放資源：${releasedRes}）與以下討論脈絡，規劃剛好 2 張概念視覺圖：\n` +
+                `第 1 張固定為「圖一｜可獨立閱讀的情境圖」（不需看長文也能單張讀懂：原有狀態對照、被釋放資源、關鍵服務節點與新價值體驗的結構化敘事情境視覺，嚴禁畫成死板黑白方塊流程圖）。\n` +
+                `第 2 張固定為「圖二｜改造後的全景情境圖」（16:9 廣角寫實全景視角，完整呈現改造後的整體場域空間全貌、人物動線、時段氛圍與多觸點互動場景）。\n` +
+                `只回傳純 JSON 陣列：\n` +
+                `[{"role":"圖一｜可獨立閱讀的情境圖","title":"繁體中文標題","caption":"60-100字可獨立閱讀的繁體中文完整圖說","englishPrompt":"Detailed English visual prompt, 16:9 widescreen, no text overlays"},{"role":"圖二｜改造後的全景情境圖","title":"繁體中文標題","caption":"60-100字描述改造後全景空間動線與體驗亮點的繁體中文圖說","englishPrompt":"Detailed wide-angle panoramic English visual prompt, 16:9 widescreen, no text overlays"}]\n\n` +
+                `【討論與企劃脈絡】\n${conceptContext}`
+            }] }]
+          });
+
+          if (planRes.ok) {
+            const jsonMatch = (planRes.result?.candidates?.[0]?.content?.parts?.[0]?.text || '').match(/\[[\s\S]*\]/);
+            if (jsonMatch) {
+              try {
+                const parsed = JSON.parse(jsonMatch[0]);
+                if (Array.isArray(parsed) && parsed.length >= 2) {
+                  m10ShotPlan = [
+                    {
+                      role: '圖一｜可獨立閱讀的情境圖',
+                      title: String(parsed[0].title || m10ShotPlan[0].title).trim(),
+                      caption: String(parsed[0].caption || m10ShotPlan[0].caption).trim(),
+                      englishPrompt: String(parsed[0].englishPrompt || m10ShotPlan[0].englishPrompt).trim()
+                    },
+                    {
+                      role: '圖二｜改造後的全景情境圖',
+                      title: String(parsed[1].title || m10ShotPlan[1].title).trim(),
+                      caption: String(parsed[1].caption || m10ShotPlan[1].caption).trim(),
+                      englishPrompt: String(parsed[1].englishPrompt || m10ShotPlan[1].englishPrompt).trim()
+                    }
+                  ];
+                }
+              } catch (_) {}
+            }
+          }
+
+          const m10Batch = [];
+          for (let i = 0; i < m10ShotPlan.length; i++) {
+            const shot = m10ShotPlan[i];
+            setGalleryProgress(`🎨 步驟 ${i + 2}/3：正在繪製【${shot.role}】${shot.title}...`);
+            const imgRes = await callImageModel(shot.englishPrompt);
+            if (!imgRes.ok) {
+              showToast(`第 ${i + 1} 張概念圖未成功：${imgRes.error}`);
+              if ([401, 403].includes(imgRes.status)) { openApiKeyModal(); break; }
+            } else {
+              m10Batch.push({ role: shot.role, title: shot.title, caption: shot.caption, url: imgRes.url });
+              aiGeneratedImages = [...m10Batch];
+              renderAiVisualGallery();
+              renderProposalPreview();
+            }
+          }
+          if (m10Batch.length > 0) {
+            showToast(`完成！已依 M-10 v1.2.8 規範生成「圖一｜可獨立閱讀的情境圖」與「圖二｜改造後的全景情境圖」！`);
+          }
         } else {
           setGalleryProgress('🎨 正在繪製 AI 概念主視覺與繁體中文圖說，請稍候約 10–15 秒...');
           const isPd01 = skill.code === 'PD01';
@@ -4830,7 +5079,9 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
           <div class="p-6 rounded-xl border border-dashed border-[#D6D0C4] bg-[#F7F5F0] text-center text-xs text-[#64748B]">
             ${skill.code === 'M01'
               ? '尚未生成空間視覺圖。點擊上方「依討論生成 4 張空間圖組」即可繪製 1 張門面外觀＋3 張室內分區圖（附可編輯繁體中文圖說）！'
-              : '尚未生成視覺圖。如有需要可點擊上方按鈕生成概念主視覺並自動嵌入 Word / PDF / PPT。'}
+              : skill.code === 'M-10'
+                ? '尚未生成 M-10 v1.2.8 雙概念圖。點擊上方「生成雙概念圖（圖一＋圖二）」即可自動繪製【圖一｜可獨立閱讀的情境圖】與【圖二｜改造後的全景情境圖】（皆附可編輯繁體中文圖說，並自動嵌入 Word / PDF / PPT）！'
+                : '尚未生成視覺圖。如有需要可點擊上方按鈕生成概念主視覺並自動嵌入 Word / PDF / PPT。'}
           </div>
         `;
         return;
@@ -4886,12 +5137,34 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       if (!window.docx) return showToast('Word 引擎載入中，請稍候再試');
 
       try {
-        showToast('正在產生正式 Word (.docx) 文件...');
-        logMemberActivity(`匯出成果報告 Word (.docx)`, `模組：${activeSkillCode}`).catch(() => {});
+        const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+
+        // 確保匯出的 Word 檔必定包含「FB 貼文新概念說明及深度敘事文章」專章
+        if (!hasFbNarrativeSection(aiCanvasContent)) {
+          let fbAppendixMd = '';
+          if (userGeminiApiKey.trim() && !aiIsLoading) {
+            showToast('正在為 Word 檔自動撰寫「FB 貼文新概念說明與敘事文章」...');
+            try {
+              const aiRes = await requestAiFbNarrativeMd(skill, aiCanvasContent);
+              if (aiRes.ok && aiRes.result?.candidates?.[0]?.content?.parts?.[0]?.text) {
+                fbAppendixMd = aiRes.result.candidates[0].content.parts[0].text.trim();
+              }
+            } catch (_) {}
+          }
+          if (!fbAppendixMd) {
+            const preBlocks = parseMarkdownBlocks(aiCanvasContent);
+            const preH1 = preBlocks.find(b => b.type === 'h1');
+            const preTitle = preH1 ? stripInlineMd(preH1.text) : `${skill.code} ${skill.title} 創新提案`;
+            fbAppendixMd = buildFallbackFbNarrativeMd(skill, preTitle, aiCanvasContent);
+          }
+          syncCanvasText(`${aiCanvasContent.trim()}\n\n---\n\n${fbAppendixMd}`);
+        }
+
+        showToast('正在產生含 FB 貼文與敘事文章之正式 Word (.docx) 文件...');
+        logMemberActivity(`匯出成果報告 Word (.docx)`, `模組：${activeSkillCode}（含 FB 貼文與敘事文章）`).catch(() => {});
 
         const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, ImageRun, Table, TableRow, TableCell, WidthType, BorderStyle, ShadingType, Header, Footer, PageNumber } = window.docx;
 
-        const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
         const today = new Date().toISOString().slice(0, 10);
         const ymd = today.replace(/-/g, '');
         const blocks = parseMarkdownBlocks(aiCanvasContent);
@@ -4931,11 +5204,14 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         }
 
         if (aiGeneratedImages.length > 1) {
+          const gallerySectionTitle = skill.code === 'M-10'
+            ? ' AI 改造後全景情境圖與繁體中文導覽圖說'
+            : ' AI 室內分區空間視覺圖集與繁體中文圖說';
           children.push(new Paragraph({
             heading: HeadingLevel.HEADING_1, pageBreakBefore: true, spacing: { before: 120, after: 160 },
             border: { left: { style: BorderStyle.SINGLE, size: 18, color: 'C89B3C' }, bottom: { style: BorderStyle.SINGLE, size: 6, color: 'E5E1D8' } },
             indent: { left: 100 },
-            children: [new TextRun({ text: ' AI 室內分區空間視覺圖集與繁體中文圖說', bold: true, color: '0B1120', size: 30, font: 'Microsoft JhengHei' })]
+            children: [new TextRun({ text: gallerySectionTitle, bold: true, color: '0B1120', size: 30, font: 'Microsoft JhengHei' })]
           }));
           aiGeneratedImages.slice(1).forEach(subImg => {
             if (!subImg.url.startsWith('data:image/')) return;
@@ -4943,7 +5219,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
               const subBytes = dataUrlToUint8Array(subImg.url);
               const isJpg = subImg.url.startsWith('data:image/jpeg') || subImg.url.startsWith('data:image/jpg');
               children.push(
-                new Paragraph({ spacing: { before: 160, after: 80 }, children: [new TextRun({ text: `■ ${subImg.role || '室內分區'}｜${subImg.title || ''}`, bold: true, color: 'B48327', size: 22, font: 'Microsoft JhengHei' })] }),
+                new Paragraph({ spacing: { before: 160, after: 80 }, children: [new TextRun({ text: `■ ${subImg.role || '情境視覺'}｜${subImg.title || ''}`, bold: true, color: 'B48327', size: 22, font: 'Microsoft JhengHei' })] }),
                 new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [new ImageRun({ data: subBytes, type: isJpg ? 'jpg' : 'png', transformation: { width: 520, height: 292 } })] }),
                 new Paragraph({ spacing: { after: 200, line: 300 }, shading: { fill: 'F7F5F0', type: ShadingType.CLEAR, color: 'auto' }, border: { left: { style: BorderStyle.SINGLE, size: 12, color: 'C89B3C' } }, indent: { left: 140 }, children: [new TextRun({ text: `  圖說：${subImg.caption}`, color: '334155', size: 19, font: 'Microsoft JhengHei' })] })
               );
@@ -5234,7 +5510,9 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
         aiGeneratedImages.forEach((visImg, vIdx) => {
           if (!visImg.url || !visImg.url.startsWith('data:image/')) return;
-          const badge = vIdx === 0 ? '主視覺' : `分區 0${vIdx}`;
+          const badge = skill.code === 'M-10'
+            ? (vIdx === 0 ? '圖一｜情境' : `圖二｜全景`)
+            : (vIdx === 0 ? '主視覺' : `分區 0${vIdx}`);
           const imgSlide = createContentSlide(`${visImg.role || '概念主視覺'}｜${visImg.title || ''}`, badge);
           imgSlide.addImage({ data: visImg.url, x: 0.72, y: 0.98, w: 8.56, h: 3.36, sizing: { type: 'contain', w: 8.56, h: 3.36 } });
           imgSlide.addShape(pptx.ShapeType.rect, { x: 0.56, y: 4.42, w: 8.88, h: 0.68, fill: { color: 'FFFFFF' }, line: { color: 'EFE0B8', pt: 1 } });
@@ -5609,7 +5887,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       openApiKeyModal, closeApiKeyModal, saveUserApiKey, clearUserApiKey, setActiveAiModel,
       launchAiLabFromWorkshop, handleAiInputKeydown, sendAiMessage, clearAiChat, appendToCanvas,
       setProposalViewMode, syncCanvasText, openFullscreenEditor, closeFullscreenEditor, copyCanvasContent,
-      generateProfessionalProposal, generateAiVisual, updateImageCaption,
+      generateProfessionalProposal, generateFbNarrativeAppendix, generateAiVisual, updateImageCaption,
       exportProposalWord, exportProposalPdf, exportPresentationPptx,
       selectAdminSkill, saveAdminSkill, handleZipUpload, handleStorefrontImageUpload,
       exportManifestYaml, openImportSkillModal, closeImportSkillModal, fillSampleImportSkill, processImportSkill,
