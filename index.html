@@ -860,10 +860,19 @@
 
           <!-- Interactive Parameter Canvas -->
           <div class="tony-card p-5 space-y-4">
-            <h2 class="text-sm font-bold text-[#0B1120] flex items-center gap-2 border-b border-[#E5E1D8] pb-3">
-              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#C89B3C]"></i>
-              互動參數設定畫布（即時組裝 AI 啟動指令）
-            </h2>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E1D8] pb-3">
+              <h2 class="text-sm font-bold text-[#0B1120] flex items-center gap-2">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#C89B3C]"></i>
+                互動參數設定畫布（即時組裝 AI 啟動指令）
+              </h2>
+              <div class="flex items-center gap-2">
+                <span id="lab-ai-inspire-badge" class="text-[10.5px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-[#64748B] border border-[#E5E1D8]">內建題庫模式</span>
+                <button type="button" id="btn-lab-master-inspire" onclick="triggerLabAiInspiration()" class="px-2.5 py-1 rounded-lg bg-[#0B1120] hover:bg-[#1E293B] text-[#E5C068] border border-[#C89B3C]/50 text-[11px] font-bold flex items-center gap-1 shadow-sm transition">
+                  <i data-lucide="sparkles" class="w-3 h-3"></i>
+                  <span id="btn-lab-master-inspire-label">隨機抽題激發靈感</span>
+                </button>
+              </div>
+            </div>
             <div id="lab-canvas-container" class="space-y-5 text-xs"></div>
           </div>
         </div>
@@ -1878,6 +1887,31 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       { obj: "便利商店凌晨 2 點的座位區", change: "24 小時空調、照明與物流補貨已存在，但夜間內用座位使用率極低" }
     ];
 
+    const M01_RANDOM_INSPIRATIONS = [
+      "我熱愛收集台灣各地老屋氣味與獨立調香，想幫高壓科技業上班族打造下班後 25 分鐘的嗅覺減壓轉換站",
+      "我擅長發酵飲食與節氣康普茶，想解決都市外食族腸道負擔重又覺得養生飲品太苦澀老派的痛點",
+      "我喜歡修復老相機與銀鹽暗房沖印，想在數位焦慮時代打造一間『慢顯影記憶交換所』",
+      "我是睡眠科學與聲音設計愛好者，想解決都會區午後疲勞卻找不到體面安靜小睡 30 分鐘空間的問題",
+      "我熟悉台灣小農格外品蔬果與寵物鮮食營養，想為毛孩家庭打造人寵共食的街角永續風土餐桌"
+    ];
+
+    const PD01_RANDOM_CONTEXTS = [
+      "連鎖現烘咖啡品牌營運總監，需預測未來 4 週 45 間門市生豆與鮮奶備貨量，兼顧連假尖峰不缺貨與生鮮報廢率低於 3%",
+      "美妝保養電商 CRM 負責人，擁有 12 萬名去識別化會員購買紀錄，希望提升沉睡客 60 天內回購率並避免無差別發券侵蝕毛利",
+      "北部連鎖健身俱樂部區域經理，近兩季新會員續約率下滑 12%，需診斷各分館時段擁擠度與教練課轉換異常原因",
+      "台灣機能服飾品牌行銷長，雙 11 檔期擁有 300 萬行銷預算，需在短影音廣告、KOL 團購與舊客簡訊間配置最佳增量 ROI",
+      "中型製造業客服與業務支援部門主管，規劃 90 天導入生成式 AI 協助報價單初稿與客訴分類，需控管錯誤率與資安權限"
+    ];
+
+    const AI_CREATIVE_SEEDS = [
+      "台灣夜間城市生活與冷門時段", "高齡少子化下的跨世代共融", "通勤與移動載具的零碎時間",
+      "老街工藝與現代感官療癒跨界", "社區鄰里最後一哩路的閒置空間", "自動化與無人化後被釋放的人情溫度",
+      "訂閱制與共享經濟的逆向重組", "都市獨居族與毛孩陪伴經濟", "低碳循環材料與在地風土體驗",
+      "企業常見卻低效的日常服務接觸點", "校園／商辦離峰空間價值轉化", "等待時間的娛樂化與微學習轉化"
+    ];
+
+    let labInspirationLoading = false;
+
     // ==================== 4. STATE ====================
     function deepClone(obj) {
       return JSON.parse(JSON.stringify(obj));
@@ -2514,8 +2548,6 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
         await fbSendEmailVerification(cred.user);
         await withTimeout(fbSignOut(auth), 2000);
-        await fbSendEmailVerification(cred.user);
-        await fbSignOut(auth);
 
         suppressAuthGateAutoSwitch = false;
         switchAuthMode('login');
@@ -3657,6 +3689,28 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       const container = document.getElementById('lab-canvas-container');
       if (!container) return;
       const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+      const hasApiKey = Boolean(userGeminiApiKey.trim());
+
+      const headerBadge = document.getElementById('lab-ai-inspire-badge');
+      const masterBtn = document.getElementById('btn-lab-master-inspire');
+      const masterLbl = document.getElementById('btn-lab-master-inspire-label');
+      if (headerBadge) {
+        headerBadge.className = hasApiKey
+          ? 'text-[10.5px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-300 flex items-center gap-1'
+          : 'text-[10.5px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-[#64748B] border border-[#E5E1D8]';
+        headerBadge.innerHTML = hasApiKey
+          ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>AI 動態出題已啟用'
+          : '內建題庫模式（設定 API Key 可啟用 AI 出題）';
+      }
+      if (masterBtn && masterLbl) {
+        masterBtn.disabled = labInspirationLoading;
+        masterBtn.className = hasApiKey
+          ? 'tony-btn-gold px-3 py-1 rounded-lg text-[11px] font-black flex items-center gap-1 shadow-sm transition'
+          : 'px-2.5 py-1 rounded-lg bg-[#0B1120] hover:bg-[#1E293B] text-[#E5C068] border border-[#C89B3C]/50 text-[11px] font-bold flex items-center gap-1 shadow-sm transition';
+        masterLbl.textContent = labInspirationLoading
+          ? 'AI 靈感生成中...'
+          : (hasApiKey ? 'AI 隨機抽題激發靈感' : '隨機抽題激發靈感');
+      }
 
       if (skill.code === 'M01') {
         container.innerHTML = `
@@ -3725,18 +3779,24 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
           </div>
 
           <div>
-            <label class="block font-bold text-[#0B1120] mb-1">4. 個人興趣、專長或想解決的生活痛點（選填）</label>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <label class="font-bold text-[#0B1120]">4. 個人興趣、專長或想解決的生活痛點（選填）</label>
+              <button type="button" onclick="pickRandomM01Inspiration()" ${labInspirationLoading ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg ${hasApiKey ? 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:border-emerald-500' : 'bg-[#FBF5E6] border-[#EFE0B8] text-[#8A6116] hover:border-[#C89B3C]'} border text-[11px] font-bold flex items-center gap-1 transition">
+                <i data-lucide="${labInspirationLoading ? 'loader-2' : (hasApiKey ? 'sparkles' : 'shuffle')}" class="w-3 h-3 ${labInspirationLoading ? 'animate-spin' : ''}"></i>
+                <span>${labInspirationLoading ? 'AI 構思店面靈感中...' : (hasApiKey ? 'AI 結合店面隨機激發靈感' : '隨機抽題激發靈感')}</span>
+              </button>
+            </div>
             <textarea rows="2" oninput="updateLabInput('m01_interest', this.value)" placeholder="例如：我喜歡台灣茶與黑膠唱片，想幫都市上班族打造下班後 30 分鐘的感官放空基地..." class="tony-input w-full px-3 py-2 text-xs">${escapeHtml(labInputs.m01_interest)}</textarea>
           </div>
         `;
       } else if (skill.code === 'M-10') {
         const resOptions = ['時間與注意力', '身體空間與閒置容量', '人力、技能與接觸點', '可移動性與冷門時段', '資料、內容與協作能力'];
         container.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <label class="font-bold text-[#0B1120]">1. 要重新理解的熟悉事物 / 產業 / 情境</label>
-            <button type="button" onclick="pickRandomM10Topic()" class="px-2.5 py-1 rounded-lg bg-[#FBF5E6] border border-[#EFE0B8] text-[11px] font-bold text-[#8A6116] hover:border-[#C89B3C] flex items-center gap-1">
-              <i data-lucide="shuffle" class="w-3 h-3"></i>
-              隨機抽題激發靈感
+            <button type="button" onclick="pickRandomM10Topic()" ${labInspirationLoading ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg ${hasApiKey ? 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:border-emerald-500' : 'bg-[#FBF5E6] border-[#EFE0B8] text-[#8A6116] hover:border-[#C89B3C]'} border text-[11px] font-bold flex items-center gap-1 transition">
+              <i data-lucide="${labInspirationLoading ? 'loader-2' : (hasApiKey ? 'sparkles' : 'shuffle')}" class="w-3 h-3 ${labInspirationLoading ? 'animate-spin' : ''}"></i>
+              <span>${labInspirationLoading ? 'AI 正在破框出題中...' : (hasApiKey ? 'AI 隨機抽題激發靈感' : '隨機抽題激發靈感')}</span>
             </button>
           </div>
           <input type="text" value="${escapeHtml(labInputs.m10_object)}" oninput="updateLabInput('m10_object', this.value)" class="tony-input w-full px-3 py-2 text-xs" />
@@ -3810,18 +3870,25 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
             <div>
               <div class="flex items-center justify-between mb-1">
                 <label class="font-bold text-[#0B1120]">3. 情境衝擊卡（C 模式適用）</label>
-                <button type="button" onclick="pickRandomPd01Shock()" class="text-[10.5px] font-bold text-teal-700 hover:underline flex items-center gap-0.5">
-                  <i data-lucide="zap" class="w-3 h-3"></i>隨機抽卡
+                <button type="button" onclick="pickRandomPd01Shock()" ${labInspirationLoading ? 'disabled' : ''} class="text-[10.5px] font-bold ${hasApiKey ? 'text-emerald-700' : 'text-teal-700'} hover:underline flex items-center gap-0.5">
+                  <i data-lucide="${labInspirationLoading ? 'loader-2' : (hasApiKey ? 'sparkles' : 'zap')}" class="w-3 h-3 ${labInspirationLoading ? 'animate-spin' : ''}"></i>
+                  <span>${hasApiKey ? 'AI 動態抽衝擊卡' : '隨機抽卡'}</span>
                 </button>
               </div>
               <select onchange="updateLabInput('pd01_shock', this.value)" class="tony-input w-full px-3 py-2 text-xs">
-                ${PD01_SHOCKS.map(v => `<option value="${v}" ${labInputs.pd01_shock === v ? 'selected' : ''}>${v}</option>`).join('')}
+                ${PD01_SHOCKS.map(v => `<option value="${escapeHtml(v)}" ${labInputs.pd01_shock === v ? 'selected' : ''}>${escapeHtml(v)}</option>`).join('')}
               </select>
             </div>
           </div>
 
           <div>
-            <label class="block font-bold text-[#0B1120] mb-1">4. 產業別、企業角色與預測時間窗（選填）</label>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <label class="font-bold text-[#0B1120]">4. 產業別、企業角色與預測時間窗（選填）</label>
+              <button type="button" onclick="pickRandomPd01Context()" ${labInspirationLoading ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg ${hasApiKey ? 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:border-emerald-500' : 'bg-teal-50 border-teal-200 text-teal-800 hover:border-teal-400'} border text-[11px] font-bold flex items-center gap-1 transition">
+                <i data-lucide="${labInspirationLoading ? 'loader-2' : (hasApiKey ? 'sparkles' : 'shuffle')}" class="w-3 h-3 ${labInspirationLoading ? 'animate-spin' : ''}"></i>
+                <span>${labInspirationLoading ? 'AI 產生決策情境中...' : (hasApiKey ? 'AI 隨機產生企業決策情境' : '隨機抽題激發靈感')}</span>
+              </button>
+            </div>
             <textarea rows="2" oninput="updateLabInput('pd01_roleContext', this.value)" placeholder="例如：連鎖手搖飲營運長，希望預測未來 4 週各門市熱銷品項備貨量，降低缺貨與鮮奶報廢率..." class="tony-input w-full px-3 py-2 text-xs">${escapeHtml(labInputs.pd01_roleContext)}</textarea>
           </div>
 
@@ -3854,7 +3921,13 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       } else {
         container.innerHTML = `
           <div>
-            <label class="block font-bold text-[#0B1120] mb-1">輸入本次實作主題與期待成果</label>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <label class="font-bold text-[#0B1120]">輸入本次實作主題與期待成果</label>
+              <button type="button" onclick="pickRandomGenericInspiration()" ${labInspirationLoading ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg ${hasApiKey ? 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:border-emerald-500' : 'bg-[#FBF5E6] border-[#EFE0B8] text-[#8A6116]'} border text-[11px] font-bold flex items-center gap-1 transition">
+                <i data-lucide="${labInspirationLoading ? 'loader-2' : (hasApiKey ? 'sparkles' : 'shuffle')}" class="w-3 h-3 ${labInspirationLoading ? 'animate-spin' : ''}"></i>
+                <span>${labInspirationLoading ? 'AI 出題中...' : (hasApiKey ? 'AI 隨機抽題激發靈感' : '隨機填入範例主題')}</span>
+              </button>
+            </div>
             <textarea rows="3" oninput="updateLabInput('generic_topic', this.value)" placeholder="請描述您想套用 ${escapeHtml(skill.title)} 的專案主題或問題情境..." class="tony-input w-full px-3 py-2 text-xs">${escapeHtml(labInputs.generic_topic)}</textarea>
           </div>
         `;
@@ -3876,12 +3949,155 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       updateGeneratedPrompt();
     }
 
-    function pickRandomPd01Shock() {
+    async function triggerLabAiInspiration() {
+      const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+      if (!skill) return;
+      if (skill.code === 'M01') return pickRandomM01Inspiration();
+      if (skill.code === 'M-10') return pickRandomM10Topic();
+      if (skill.code === 'PD01') return pickRandomPd01Context(true);
+      return pickRandomGenericInspiration();
+    }
+
+    async function pickRandomM01Inspiration() {
+      if (labInspirationLoading) return;
+      const selectedStore = storefronts.find(p => p.id === labInputs.m01_storefrontId) || storefronts[0];
+
+      if (userGeminiApiKey.trim()) {
+        labInspirationLoading = true;
+        renderLabCanvas();
+        const seed = AI_CREATIVE_SEEDS[Math.floor(Math.random() * AI_CREATIVE_SEEDS.length)];
+        try {
+          const res = await callGeminiTextApi({
+            contents: [{ role: 'user', parts: [{
+              text: `你是 TONY STUDIO 未來商店創意導師。請結合台灣在地空間「${selectedStore.name}（${selectedStore.desc}）」與靈感鏡角「${seed}」，隨機發想一個令人眼睛一亮、不落俗套（避免陳腔濫調的純 AI 無人販賣機，強調生活感、五感體驗或跨界混搭）的創辦人興趣專長與想解決的現代人生活痛點，並避開與「${labInputs.m01_interest || '無'}」重複。\n只回傳純 JSON 物件：{"interest":"50-90字第一人稱繁體中文描述（例如：我熱愛...，觀察到...，想在這間店打造...）","intensity":"A 務實創業（強調 MVP 與成本回收） 或 B 未來創新（預設） 或 C 瘋狂想像（超現實世界觀＋可驗證原型）"}`
+            }] }],
+            generationConfig: { temperature: 1.0 }
+          });
+          if (res.ok) {
+            const raw = res.result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            const m = raw.match(/\{[\s\S]*\}/);
+            if (m) {
+              const parsed = JSON.parse(m[0]);
+              if (parsed.interest) {
+                labInputs.m01_interest = String(parsed.interest).trim();
+                const validIntensities = ['A 務實創業（強調 MVP 與成本回收）', 'B 未來創新（預設）', 'C 瘋狂想像（超現實世界觀＋可驗證原型）'];
+                if (validIntensities.includes(parsed.intensity)) {
+                  labInputs.m01_intensity = parsed.intensity;
+                }
+                logMemberActivity('AI 隨機抽題激發靈感', `M01｜${selectedStore.name}`).catch(() => {});
+                showToast(`✨ AI 已針對「${selectedStore.name}」激發全新商店痛點靈感！`);
+                return;
+              }
+            }
+          }
+        } catch (e) {
+          console.warn('M01 AI inspiration fallback:', e);
+        } finally {
+          labInspirationLoading = false;
+          renderLabCanvas();
+          updateGeneratedPrompt();
+        }
+      }
+
+      const pool = M01_RANDOM_INSPIRATIONS.filter(x => x !== labInputs.m01_interest);
+      labInputs.m01_interest = pool[Math.floor(Math.random() * pool.length)] || M01_RANDOM_INSPIRATIONS[0];
+      renderLabCanvas();
+      updateGeneratedPrompt();
+      showToast('已隨機抽出商店痛點靈感！（設定自帶 API Key 可啟用 AI 無限動態出題）');
+    }
+
+    async function pickRandomPd01Shock() {
+      if (labInspirationLoading) return;
+      const selectedCase = PD01_CASES.find(c => c.id === labInputs.pd01_caseId) || PD01_CASES[0];
+
+      if (userGeminiApiKey.trim()) {
+        labInspirationLoading = true;
+        renderLabCanvas();
+        try {
+          const res = await callGeminiTextApi({
+            contents: [{ role: 'user', parts: [{
+              text: `你是 TONY AI 預測性運作實驗室教練。請針對主題「${selectedCase.title}（${selectedCase.scenario}）」與企業情境「${labInputs.pd01_roleContext || selectedCase.scenario}」，動態設計一張具體、寫實且能考驗學員數據與風險應變的【情境衝擊卡】（避開與「${labInputs.pd01_shock}」相同的情境）。\n只回傳單行繁體中文文字（22–42字內），結尾固定加上「（AI 動態衝擊卡｜純教學假設）」，不要加引號或換行。`
+            }] }],
+            generationConfig: { temperature: 1.0 }
+          });
+          if (res.ok) {
+            let shockText = (res.result?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim().replace(/^["'「『]|["'」』]$/g, '').split('\n')[0].trim();
+            if (shockText) {
+              if (!shockText.includes('教學假設')) shockText += '（AI 動態衝擊卡｜純教學假設）';
+              if (!PD01_SHOCKS.includes(shockText)) PD01_SHOCKS.splice(1, 0, shockText);
+              labInputs.pd01_shock = shockText;
+              showToast(`⚡ AI 已動態生成情境衝擊卡：${shockText}`);
+              return;
+            }
+          }
+        } catch (e) {
+          console.warn('PD01 AI shock fallback:', e);
+        } finally {
+          labInspirationLoading = false;
+          renderLabCanvas();
+          updateGeneratedPrompt();
+        }
+      }
+
       const shocksOnly = PD01_SHOCKS.slice(1);
       labInputs.pd01_shock = shocksOnly[Math.floor(Math.random() * shocksOnly.length)];
       renderLabCanvas();
       updateGeneratedPrompt();
       showToast(`已抽出情境衝擊卡：${labInputs.pd01_shock}`);
+    }
+
+    async function pickRandomPd01Context(alsoDrawShock = false) {
+      if (labInspirationLoading) return;
+      const selectedCase = PD01_CASES.find(c => c.id === labInputs.pd01_caseId) || PD01_CASES[0];
+
+      if (userGeminiApiKey.trim()) {
+        labInspirationLoading = true;
+        renderLabCanvas();
+        const seed = AI_CREATIVE_SEEDS[Math.floor(Math.random() * AI_CREATIVE_SEEDS.length)];
+        try {
+          const res = await callGeminiTextApi({
+            contents: [{ role: 'user', parts: [{
+              text: `你是 TONY AI 預測性運作五階段實驗室顧問。請針對應用主題「${selectedCase.title}（${selectedCase.scenario}；核心 KPI：${selectedCase.kpi}）」，結合台灣真實商業環境（靈感切角：${seed}），隨機設計一組具體鮮明的企業決策者角色、預測時間窗與營運痛點情境，並附上一張對應的情境衝擊卡（避開與「${labInputs.pd01_roleContext || '無'}」重複）。\n只回傳純 JSON 物件：{"roleContext":"55-95字繁體中文描述（含產業別、職稱角色、預測時間窗與具體營運決策目標）","shock":"22-40字繁體中文突發變數，結尾標註（AI 動態衝擊卡｜純教學假設）"}`
+            }] }],
+            generationConfig: { temperature: 1.0 }
+          });
+          if (res.ok) {
+            const raw = res.result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            const m = raw.match(/\{[\s\S]*\}/);
+            if (m) {
+              const parsed = JSON.parse(m[0]);
+              if (parsed.roleContext) {
+                labInputs.pd01_roleContext = String(parsed.roleContext).trim();
+                if ((alsoDrawShock || activeModeCode === 'C') && parsed.shock) {
+                  let st = String(parsed.shock).trim();
+                  if (!st.includes('教學假設')) st += '（AI 動態衝擊卡｜純教學假設）';
+                  if (!PD01_SHOCKS.includes(st)) PD01_SHOCKS.splice(1, 0, st);
+                  labInputs.pd01_shock = st;
+                }
+                logMemberActivity('AI 隨機抽題激發靈感', `PD01｜${selectedCase.title}`).catch(() => {});
+                showToast(`✨ AI 已為「${selectedCase.title}」生成全新台灣企業決策情境！`);
+                return;
+              }
+            }
+          }
+        } catch (e) {
+          console.warn('PD01 AI context fallback:', e);
+        } finally {
+          labInspirationLoading = false;
+          renderLabCanvas();
+          updateGeneratedPrompt();
+        }
+      }
+
+      const pool = PD01_RANDOM_CONTEXTS.filter(x => x !== labInputs.pd01_roleContext);
+      labInputs.pd01_roleContext = pool[Math.floor(Math.random() * pool.length)] || PD01_RANDOM_CONTEXTS[0];
+      if (alsoDrawShock) {
+        const shocksOnly = PD01_SHOCKS.slice(1);
+        labInputs.pd01_shock = shocksOnly[Math.floor(Math.random() * shocksOnly.length)];
+      }
+      renderLabCanvas();
+      updateGeneratedPrompt();
+      showToast('已隨機抽出企業決策情境！（設定自帶 API Key 可啟用 AI 無限動態出題）');
     }
 
     function handleCustomPhotoUpload(ev) {
@@ -3906,13 +4122,92 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       updateGeneratedPrompt();
     }
 
-    function pickRandomM10Topic() {
-      const pick = M10_RANDOM_TOPICS[Math.floor(Math.random() * M10_RANDOM_TOPICS.length)];
+    async function pickRandomM10Topic() {
+      if (labInspirationLoading) return;
+      const validResOptions = ['時間與注意力', '身體空間與閒置容量', '人力、技能與接觸點', '可移動性與冷門時段', '資料、內容與協作能力'];
+
+      if (userGeminiApiKey.trim()) {
+        labInspirationLoading = true;
+        renderLabCanvas();
+        const seed = AI_CREATIVE_SEEDS[Math.floor(Math.random() * AI_CREATIVE_SEEDS.length)];
+        try {
+          const res = await callGeminiTextApi({
+            contents: [{ role: 'user', parts: [{
+              text: `你是 TONY 楊文澤老師原創【M-10 已知事物再理解】設計創新教練。請結合切角「${seed}」，隨機發想一個台灣日常生活、城市基礎設施、傳統商業或職場中「大家習以為常，但因自動化、數位化、少子高齡或作息改變而出現閒置資源與破框重組機會」的全新題目（請避開「${labInputs.m10_object || '無'}」及傳統菜市場、自駕公車、地下停車場、國小閒置教室、自助洗衣店、超商凌晨座位區等既有題目）。\n只回傳純 JSON 物件：\n{"obj":"12-24字具體熟悉事物或時空情境名稱","change":"40-75字描述正在發生的變化、人們默認的限制假設，以及空出了什麼閒置條件","resources":["從以下五項挑選最貼切的2到3項：時間與注意力、身體空間與閒置容量、人力、技能與接觸點、可移動性與冷門時段、資料、內容與協作能力"]}`
+            }] }],
+            generationConfig: { temperature: 1.05 }
+          });
+          if (res.ok) {
+            const raw = res.result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            const m = raw.match(/\{[\s\S]*\}/);
+            if (m) {
+              const parsed = JSON.parse(m[0]);
+              if (parsed.obj && parsed.change) {
+                labInputs.m10_object = String(parsed.obj).trim();
+                labInputs.m10_change = String(parsed.change).trim();
+                if (Array.isArray(parsed.resources)) {
+                  const matched = parsed.resources.filter(r => validResOptions.includes(r));
+                  if (matched.length > 0) labInputs.m10_resources = matched;
+                }
+                logMemberActivity('AI 隨機抽題激發靈感', `M-10｜${labInputs.m10_object}`).catch(() => {});
+                showToast(`✨ AI 破框抽題：${labInputs.m10_object}`);
+                return;
+              }
+            }
+          }
+        } catch (e) {
+          console.warn('M10 AI random topic fallback:', e);
+        } finally {
+          labInspirationLoading = false;
+          renderLabCanvas();
+          updateGeneratedPrompt();
+        }
+      }
+
+      const pool = M10_RANDOM_TOPICS.filter(t => t.obj !== labInputs.m10_object);
+      const pick = pool[Math.floor(Math.random() * pool.length)] || M10_RANDOM_TOPICS[0];
       labInputs.m10_object = pick.obj;
       labInputs.m10_change = pick.change;
       renderLabCanvas();
       updateGeneratedPrompt();
-      showToast(`已隨機抽題：${pick.obj}`);
+      showToast(`已隨機抽題：${pick.obj}（設定自帶 API Key 可啟用 AI 無限動態出題）`);
+    }
+
+    async function pickRandomGenericInspiration() {
+      if (labInspirationLoading) return;
+      const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+
+      if (userGeminiApiKey.trim()) {
+        labInspirationLoading = true;
+        renderLabCanvas();
+        const seed = AI_CREATIVE_SEEDS[Math.floor(Math.random() * AI_CREATIVE_SEEDS.length)];
+        try {
+          const res = await callGeminiTextApi({
+            contents: [{ role: 'user', parts: [{
+              text: `請針對課程模組「${skill.title}（${skill.subtitle}）」與切角「${seed}」，隨機發想一個具體、有痛點且適合課堂實作的台灣商業或服務創新題目情境（50–90字繁體中文，不加引號或前後寒暄）。`
+            }] }],
+            generationConfig: { temperature: 1.0 }
+          });
+          if (res.ok) {
+            const txt = (res.result?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+            if (txt) {
+              labInputs.generic_topic = txt;
+              showToast(`✨ AI 已為「${skill.title}」生成全新實作情境！`);
+              return;
+            }
+          }
+        } catch (_) {
+        } finally {
+          labInspirationLoading = false;
+          renderLabCanvas();
+          updateGeneratedPrompt();
+        }
+      }
+
+      labInputs.generic_topic = `針對台灣都會通勤族在日常服務接觸點中的等待與摩擦痛點，運用「${skill.title}」設計一套可在 30 天內低成本驗證的新體驗方案。`;
+      renderLabCanvas();
+      updateGeneratedPrompt();
+      showToast('已填入範例實作情境！（設定自帶 API Key 可啟用 AI 動態出題）');
     }
 
     function toggleM10Resource(res) {
@@ -4105,6 +4400,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
           : 'text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full';
         inline.textContent = hasKey ? `✓ API Key 就緒（${activeAiModel}）` : '尚未設定自帶 API Key';
       }
+      renderLabCanvas();
     }
 
     function setActiveAiModel(modelName) {
@@ -5881,9 +6177,10 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       // Core Platform & Workshop
       switchTab, openSkillInLab, toggleTeacherMode,
       selectMode, selectStep, togglePd01Timer, resetPd01Timer,
-      selectStorefront, selectPd01Case, pickRandomPd01Shock,
+      selectStorefront, selectPd01Case,
+      triggerLabAiInspiration, pickRandomM01Inspiration, pickRandomPd01Shock, pickRandomPd01Context,
       handleCustomPhotoUpload, clearCustomPhoto,
-      pickRandomM10Topic, toggleM10Resource, updateLabInput, copyGeneratedPrompt, downloadSkillPackage,
+      pickRandomM10Topic, pickRandomGenericInspiration, toggleM10Resource, updateLabInput, copyGeneratedPrompt, downloadSkillPackage,
       openApiKeyModal, closeApiKeyModal, saveUserApiKey, clearUserApiKey, setActiveAiModel,
       launchAiLabFromWorkshop, handleAiInputKeydown, sendAiMessage, clearAiChat, appendToCanvas,
       setProposalViewMode, syncCanvasText, openFullscreenEditor, closeFullscreenEditor, copyCanvasContent,
