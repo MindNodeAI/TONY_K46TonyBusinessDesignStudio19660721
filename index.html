@@ -646,6 +646,11 @@
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
           AI 互動實驗室
         </button>
+        <button type="button" id="nav-vault" onclick="switchTab('vault')" class="px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition nav-pill-idle">
+          <i data-lucide="folder-kanban" class="w-3.5 h-3.5"></i>
+          <span>雲端案例庫</span>
+          <span id="nav-vault-count" class="font-mono-code text-[10px] px-1.5 py-0.5 rounded-full bg-[#C89B3C]/20 text-[#8A6116]">0</span>
+        </button>
         <button type="button" id="nav-admin" onclick="switchTab('admin')" class="hidden-tab px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition nav-pill-idle">
           <i data-lucide="database" class="w-3.5 h-3.5"></i>
           後台管理中心
@@ -695,6 +700,7 @@
       <button type="button" id="mnav-hub" onclick="switchTab('hub')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold text-center whitespace-nowrap nav-pill-active">技能庫</button>
       <button type="button" id="mnav-lab" onclick="switchTab('lab')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold text-center whitespace-nowrap nav-pill-idle">工作坊</button>
       <button type="button" id="mnav-ai" onclick="switchTab('ai')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold text-center whitespace-nowrap nav-pill-idle">AI 實驗室</button>
+      <button type="button" id="mnav-vault" onclick="switchTab('vault')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold text-center whitespace-nowrap nav-pill-idle">雲端案例庫</button>
       <button type="button" id="mnav-admin" onclick="switchTab('admin')" class="hidden-tab flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold text-center whitespace-nowrap nav-pill-idle">後台管理</button>
     </div>
   </header>
@@ -946,10 +952,16 @@
                 <i data-lucide="sparkles" class="w-4 h-4"></i>
                 帶入參數，進入內建 AI 互動實驗室直接共創
               </button>
-              <button type="button" onclick="downloadSkillPackage(activeSkillCode)" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white flex items-center justify-center gap-2 transition">
-                <i data-lucide="package-open" class="w-4 h-4 text-[#E5C068]"></i>
-                <span id="lab-download-zip-label">下載完整技能包 (.zip)（外帶至 ChatGPT / Gemini）</span>
-              </button>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" onclick="openSaveCaseModal()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-bold text-emerald-200 flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="cloud-upload" class="w-4 h-4 text-emerald-300"></i>
+                  <span>儲存案例至雲端</span>
+                </button>
+                <button type="button" onclick="downloadSkillPackage(activeSkillCode)" class="w-full py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white flex items-center justify-center gap-1.5 transition">
+                  <i data-lucide="package-open" class="w-4 h-4 text-[#E5C068]"></i>
+                  <span id="lab-download-zip-label" class="truncate">下載完整技能包 (.zip)</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -999,9 +1011,38 @@
             載入工作坊參數啟動
           </button>
 
+          <button type="button" onclick="openSaveCaseModal()" class="tony-btn-gold px-3.5 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+            儲存案例至雲端
+          </button>
+
+          <button type="button" onclick="switchTab('vault')" class="px-3 py-2 rounded-xl bg-[#0B1120] hover:bg-[#1E293B] text-[#E5C068] text-xs font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="folder-kanban" class="w-3.5 h-3.5"></i>
+            雲端案例庫
+          </button>
+
           <button type="button" onclick="clearAiChat()" class="px-3 py-2 rounded-xl bg-white border border-[#E5E1D8] hover:border-red-300 hover:text-red-600 text-xs font-bold text-[#64748B] flex items-center gap-1 transition">
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             清空對話
+          </button>
+        </div>
+      </div>
+
+      <!-- Cloud Case Active Banner -->
+      <div class="rounded-xl bg-[#FCFBF8] border border-[#EFE0B8] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 text-[#334155]">
+          <i data-lucide="bookmark-check" class="w-4 h-4 text-[#C89B3C] shrink-0"></i>
+          <span>目前工作區案例狀態：</span>
+          <strong id="ai-active-case-badge" class="text-[#0B1120]">尚未存檔的新案例草稿</strong>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="openSaveCaseModal()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1 transition">
+            <i data-lucide="save" class="w-3 h-3"></i>
+            <span id="ai-quick-save-label">儲存／備份至雲端</span>
+          </button>
+          <button type="button" onclick="startNewBlankCase()" class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E1D8] hover:border-[#C89B3C] text-[#475569] text-[11px] font-bold flex items-center gap-1 transition">
+            <i data-lucide="file-plus" class="w-3 h-3"></i>
+            開新空白案例
           </button>
         </div>
       </div>
@@ -1123,6 +1164,91 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ==================== TAB 3.5: CLOUD CASE VAULT (雲端案例資產庫) ==================== -->
+    <section id="tab-vault" class="hidden-tab space-y-6">
+      <!-- Vault Hero Header -->
+      <div class="rounded-2xl bg-[#0B1120] text-white p-6 sm:p-8 border border-[#C89B3C]/40 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C89B3C]/20 border border-[#C89B3C]/40 text-[#E5C068] text-[11px] font-bold">
+            <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
+            Cloud Case Asset Vault｜企業與個人知識資產沉澱中心
+          </div>
+          <h1 class="font-serif-display text-2xl sm:text-3xl font-black text-white">雲端案例資產庫</h1>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            您每一次完成的破框洞察（M-10）、未來商店空間與行銷企劃（M01）及五階段預測性商業決策（PD01），包含參數設定、AI 教練對話、完整文稿與視覺概念圖，皆永久保存於雲端，可隨時檢索、回溯載入編修、匯出三件套或管理刪除。
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button type="button" onclick="openSaveCaseModal()" class="tony-btn-gold px-4 py-2.5 rounded-xl text-xs font-black flex items-center gap-2 shadow-lg">
+            <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+            將目前工作區存入雲端
+          </button>
+          <button type="button" onclick="startNewBlankCase(true)" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="plus-circle" class="w-4 h-4 text-[#E5C068]"></i>
+            開啟全新案例實作
+          </button>
+        </div>
+      </div>
+
+      <!-- Vault KPI Summary Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="tony-card p-4 bg-white">
+          <div class="text-[11px] font-bold text-[#64748B]">雲端已存案例總數</div>
+          <div id="vault-kpi-total" class="font-serif-display text-2xl font-black text-[#0B1120] mt-1">0</div>
+          <div class="text-[10.5px] text-emerald-700 font-bold mt-0.5">Firestore 即時同步</div>
+        </div>
+        <div class="tony-card p-4 bg-white">
+          <div class="text-[11px] font-bold text-[#64748B]">模組分布 (M01 / M-10 / PD01)</div>
+          <div id="vault-kpi-breakdown" class="font-serif-display text-2xl font-black text-[#B48327] mt-1">0 / 0 / 0</div>
+          <div class="text-[10.5px] text-[#64748B] mt-0.5">跨階段創新決策資產</div>
+        </div>
+        <div class="tony-card p-4 bg-white">
+          <div class="text-[11px] font-bold text-[#64748B]">累計企劃報告總字數</div>
+          <div id="vault-kpi-words" class="font-serif-display text-2xl font-black text-indigo-900 mt-1">0</div>
+          <div class="text-[10.5px] text-[#64748B] mt-0.5">可隨時匯出 Word / PDF / PPT</div>
+        </div>
+        <div class="tony-card p-4 bg-white">
+          <div class="text-[11px] font-bold text-[#64748B]">累計 AI 視覺概念圖數</div>
+          <div id="vault-kpi-visuals" class="font-serif-display text-2xl font-black text-teal-800 mt-1">0</div>
+          <div class="text-[10.5px] text-[#64748B] mt-0.5">含繁體中文圖說資產</div>
+        </div>
+      </div>
+
+      <!-- Search, Filter & Admin Scope Bar -->
+      <div class="tony-card p-4 sm:p-5 bg-white space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
+            <div class="relative flex-1 min-w-[220px]">
+              <i data-lucide="search" class="w-4 h-4 text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="vault-search-input" type="text" oninput="renderVault()" placeholder="搜尋案例名稱、標籤、關鍵字、單位或企劃內容..." class="tony-input w-full pl-9 pr-3 py-2 text-xs" />
+            </div>
+
+            <select id="vault-skill-filter" onchange="renderVault()" class="tony-input px-3 py-2 text-xs font-bold">
+              <option value="all">全部課程模組</option>
+              <option value="M01">M01 未來商店創造師</option>
+              <option value="M-10">M-10 已知事物再理解</option>
+              <option value="PD01">PD01 預測性運作實驗室</option>
+            </select>
+
+            <select id="vault-sort-select" onchange="renderVault()" class="tony-input px-3 py-2 text-xs font-bold">
+              <option value="updated_desc">最後更新（最新優先）</option>
+              <option value="created_desc">建立時間（最新優先）</option>
+              <option value="words_desc">報告字數（最多優先）</option>
+            </select>
+          </div>
+
+          <!-- Admin All-Academy Scope Switcher -->
+          <div id="vault-admin-scope-wrap" class="hidden items-center gap-1 p-1 rounded-xl bg-[#F1EFE9] border border-[#E5E1D8] text-xs font-bold">
+            <button type="button" id="vault-scope-mine" onclick="setVaultScope('mine')" class="px-3 py-1.5 rounded-lg nav-pill-active transition">我的案例資產</button>
+            <button type="button" id="vault-scope-all" onclick="setVaultScope('all')" class="px-3 py-1.5 rounded-lg nav-pill-idle transition">全院學員案例總庫 (Admin)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case Cards Grid -->
+      <div id="vault-cases-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
     <!-- ==================== TAB 4: ADMIN CMS (後台管理中心) ==================== -->
@@ -1477,6 +1603,100 @@
     </div>
   </div>
 
+  <!-- ==================== SAVE / EDIT CLOUD CASE MODAL ==================== -->
+  <div id="save-case-modal" class="hidden fixed inset-0 z-[60] bg-[#0B1120]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="tony-card max-w-lg w-full p-6 space-y-4 border-2 border-[#C89B3C]/60">
+      <div class="flex items-center justify-between border-b border-[#E5E1D8] pb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-[#0B1120] text-[#E5C068] flex items-center justify-center">
+            <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 id="save-case-modal-heading" class="font-serif-display text-lg font-black text-[#0B1120]">儲存案例至雲端資產庫</h3>
+            <p class="text-[11px] text-[#64748B]">完整保存工作坊參數、AI 共創對話、企劃報告全文與視覺概念圖</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeSaveCaseModal()" class="text-[#64748B] hover:text-[#0B1120]"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <form onsubmit="submitSaveCaseToCloud(event)" class="space-y-3.5 text-xs">
+        <div>
+          <label class="block font-bold text-[#0B1120] mb-1">案例資產名稱 <span class="text-red-500">*</span></label>
+          <input id="case-title-input" type="text" required placeholder="例如：大稻埕慢顯影茶屋｜未來商店整合企劃" class="tony-input w-full px-3.5 py-2.5 font-bold" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#0B1120] mb-1">分類標籤（以逗號分隔，方便日後檢索）</label>
+          <input id="case-tags-input" type="text" placeholder="例如：地方創生, 老街騎樓, 品牌體驗, 企業內訓示範" class="tony-input w-full px-3.5 py-2" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#0B1120] mb-1">案例備註 / 摘要說明（選填）</label>
+          <textarea id="case-notes-input" rows="2" placeholder="可記錄本案例的課堂組別、客戶背景或決策重點..." class="tony-input w-full px-3.5 py-2 resize-y"></textarea>
+        </div>
+
+        <div id="save-case-mode-selector" class="hidden p-3 rounded-xl bg-[#FBF5E6] border border-[#EFE0B8] space-y-1.5">
+          <div class="font-bold text-[#0B1120]">偵測到目前已載入既有雲端案例，請選擇儲存方式：</div>
+          <div class="flex flex-wrap gap-3 pt-0.5">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold text-[#0B1120]">
+              <input type="radio" name="case_save_target" value="overwrite" checked class="accent-[#0B1120]" />
+              <span>覆蓋更新原案例</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer font-bold text-[#334155]">
+              <input type="radio" name="case_save_target" value="new" class="accent-[#0B1120]" />
+              <span>另存為全新案例副本</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="save-case-snapshot-info" class="p-3 rounded-xl bg-[#F7F5F0] border border-[#E5E1D8] text-[11px] text-[#475569] font-mono-code"></div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeSaveCaseModal()" class="px-4 py-2 rounded-xl bg-[#F1EFE9] text-xs font-bold text-[#334155]">取消</button>
+          <button type="submit" id="btn-confirm-save-case" class="tony-btn-gold px-5 py-2.5 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-md">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>確認同步儲存至雲端</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CLOUD CASE QUICK PREVIEW MODAL ==================== -->
+  <div id="case-preview-modal" class="hidden fixed inset-0 z-[60] bg-[#0B1120]/80 backdrop-blur-sm p-3 sm:p-6 flex flex-col">
+    <div class="tony-card flex-1 flex flex-col overflow-hidden max-w-5xl w-full mx-auto border-2 border-[#C89B3C]/50 shadow-2xl">
+      <div class="px-5 py-3.5 bg-[#0B1120] text-white border-b border-[#C89B3C]/40 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div id="case-preview-title" class="font-serif-display text-base sm:text-lg font-black text-[#E5C068]">案例預覽</div>
+          <div id="case-preview-meta" class="text-[11px] text-slate-300 font-mono-code"></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-preview-load-case" class="tony-btn-gold px-3.5 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5">
+            <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+            載入至 AI 實驗室編修／匯出
+          </button>
+          <button type="button" onclick="closeCasePreviewModal()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold">關閉預覽</button>
+        </div>
+      </div>
+      <div id="case-preview-body" class="flex-1 overflow-y-auto p-5 sm:p-8 bg-white text-xs leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- ==================== DELETE CLOUD CASE CONFIRMATION MODAL ==================== -->
+  <div id="delete-case-modal" class="hidden fixed inset-0 z-[60] bg-[#0B1120]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="tony-card max-w-md w-full p-6 space-y-4 border-2 border-red-200">
+      <div class="flex items-center gap-2.5 text-red-700">
+        <i data-lucide="trash-2" class="w-6 h-6 shrink-0"></i>
+        <h3 class="font-serif-display text-lg font-black">確認刪除此雲端案例資產？</h3>
+      </div>
+      <p id="delete-case-desc" class="text-xs text-[#475569] leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeDeleteCaseModal()" class="px-4 py-2 rounded-xl bg-[#F1EFE9] text-xs font-bold text-[#334155]">取消保留</button>
+        <button type="button" onclick="confirmDeleteCase()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">確認永久刪除</button>
+      </div>
+    </div>
+  </div>
+
   <!-- API Key Modal -->
   <div id="apikey-modal" class="hidden fixed inset-0 z-50 bg-[#0B1120]/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="tony-card max-w-md w-full p-6 space-y-4">
@@ -1577,6 +1797,11 @@ service cloud.firestore {
       allow read: if isSignedIn();
       allow write: if isAdmin();
     }
+    match /tony_case_assets/{caseId} {
+      allow read: if isSignedIn() &amp;&amp; (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() &amp;&amp; request.resource.data.uid == request.auth.uid;
+      allow update, delete: if isSignedIn() &amp;&amp; (resource.data.uid == request.auth.uid || isAdmin());
+    }
   }
 }</pre>
       <div class="flex justify-end gap-2">
@@ -1614,6 +1839,10 @@ service cloud.firestore {
     let fbStorageRef = null;
     let fbUploadBytesResumable = null;
     let fbGetDownloadURL = null;
+    let fbUploadString = null;
+    let fbDeleteObject = null;
+    let fbQuery = null;
+    let fbWhere = null;
 
     // Firebase Auth & Member SaaS Handles
     const CREATOR_ADMIN_EMAIL = 'mindnodeai@gmail.com';
@@ -1641,6 +1870,19 @@ service cloud.firestore {
     let pendingUnverifiedCredentials = null;
     let pendingDeleteMemberUid = null;
     let adminAnalyticsReportMd = '';
+
+    // Cloud Case Asset Vault State
+    let currentLoadedCaseId = '';
+    let currentLoadedCaseTitle = '';
+    let currentLoadedCaseTags = '';
+    let currentLoadedCaseNotes = '';
+    let myCaseAssets = [];
+    let allAdminCaseAssets = [];
+    let vaultScopeMode = 'mine'; // 'mine' | 'all'
+    let myCaseAssetsUnsub = null;
+    let allCaseAssetsUnsub = null;
+    let pendingDeleteCaseId = null;
+    let editingMetaOnlyCaseId = null;
 
     // ==================== 2. STATIC REFERENCE DATA ====================
     const DEFAULT_STOREFRONTS = [
@@ -2302,9 +2544,13 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         fbDeleteDoc = fsMod.deleteDoc;
         fbCollection = fsMod.collection;
         fbOnSnapshot = fsMod.onSnapshot;
+        fbQuery = fsMod.query;
+        fbWhere = fsMod.where;
         fbStorageRef = stMod.ref;
         fbUploadBytesResumable = stMod.uploadBytesResumable;
         fbGetDownloadURL = stMod.getDownloadURL;
+        fbUploadString = stMod.uploadString;
+        fbDeleteObject = stMod.deleteObject;
 
         fbCreateUserWithEmailAndPassword = authMod.createUserWithEmailAndPassword;
         fbSignInWithEmailAndPassword = authMod.signInWithEmailAndPassword;
@@ -2394,6 +2640,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
     function startCloudContentListeners() {
       if (!db || !fbCollection || !fbOnSnapshot) return;
+      startCaseVaultListeners();
       if (!skillsListenerUnsub) {
         skillsListenerUnsub = fbOnSnapshot(fbCollection(db, 'tony_skills'), (snap) => {
           setFirebaseStatus('ok', 'Firebase 已連線');
@@ -2442,6 +2689,661 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     function stopCloudContentListeners() {
       if (skillsListenerUnsub) { skillsListenerUnsub(); skillsListenerUnsub = null; }
       if (storefrontsListenerUnsub) { storefrontsListenerUnsub(); storefrontsListenerUnsub = null; }
+      stopCaseVaultListeners();
+    }
+
+    // ==================== 6A-2. CLOUD CASE ASSET VAULT ENGINE ====================
+    function startCaseVaultListeners() {
+      if (!db || !fbCollection || !fbOnSnapshot || !currentAuthUser) return;
+
+      if (!myCaseAssetsUnsub && fbQuery && fbWhere) {
+        const qMine = fbQuery(fbCollection(db, 'tony_case_assets'), fbWhere('uid', '==', currentAuthUser.uid));
+        myCaseAssetsUnsub = fbOnSnapshot(qMine, (snap) => {
+          const list = [];
+          snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+          list.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+          myCaseAssets = list;
+          updateVaultBadgesAndUI();
+        }, (err) => {
+          console.warn('My case assets listener warning:', err);
+        });
+      }
+
+      if (isCurrentUserAdmin() && !allCaseAssetsUnsub) {
+        allCaseAssetsUnsub = fbOnSnapshot(fbCollection(db, 'tony_case_assets'), (snap) => {
+          const list = [];
+          snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+          list.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+          allAdminCaseAssets = list;
+          updateVaultBadgesAndUI();
+        }, (err) => {
+          console.warn('Admin all case assets listener warning:', err);
+        });
+      }
+    }
+
+    function stopCaseVaultListeners() {
+      if (myCaseAssetsUnsub) { myCaseAssetsUnsub(); myCaseAssetsUnsub = null; }
+      if (allCaseAssetsUnsub) { allCaseAssetsUnsub(); allCaseAssetsUnsub = null; }
+      myCaseAssets = [];
+      allAdminCaseAssets = [];
+      currentLoadedCaseId = '';
+      currentLoadedCaseTitle = '';
+      currentLoadedCaseTags = '';
+      currentLoadedCaseNotes = '';
+    }
+
+    function updateVaultBadgesAndUI() {
+      const countBadge = document.getElementById('nav-vault-count');
+      const activeSource = (vaultScopeMode === 'all' && isCurrentUserAdmin()) ? allAdminCaseAssets : myCaseAssets;
+      if (countBadge) countBadge.textContent = String(myCaseAssets.length);
+      updateActiveCaseStatusBanner();
+      if (activeTab === 'vault') renderVault();
+    }
+
+    function updateActiveCaseStatusBanner() {
+      const badge = document.getElementById('ai-active-case-badge');
+      const saveLbl = document.getElementById('ai-quick-save-label');
+      if (badge) {
+        if (currentLoadedCaseId && currentLoadedCaseTitle) {
+          badge.innerHTML = `<span class="text-emerald-700">☁️ 已連結雲端案例：</span>${escapeHtml(currentLoadedCaseTitle)}`;
+        } else {
+          badge.textContent = '尚未存檔的新案例草稿';
+        }
+      }
+      if (saveLbl) {
+        saveLbl.textContent = currentLoadedCaseId ? '更新雲端案例' : '儲存／備份至雲端';
+      }
+    }
+
+    function deriveDefaultCaseTitle() {
+      if (currentLoadedCaseTitle) return currentLoadedCaseTitle;
+      const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+      const blocks = parseMarkdownBlocks(aiCanvasContent);
+      const h1 = blocks.find(b => b.type === 'h1');
+      if (h1 && stripInlineMd(h1.text)) return stripInlineMd(h1.text).slice(0, 60);
+      if (skill.code === 'M01') {
+        const st = storefronts.find(p => p.id === labInputs.m01_storefrontId) || storefronts[0];
+        return `M01 ${st.name}｜未來商店企劃案`;
+      }
+      if (skill.code === 'M-10') {
+        return `M-10 ${labInputs.m10_object || '已知事物再理解'}｜破框提案`;
+      }
+      if (skill.code === 'PD01') {
+        const c = PD01_CASES.find(x => x.id === labInputs.pd01_caseId) || PD01_CASES[0];
+        return `PD01 ${c.title}｜預測性運作決策案`;
+      }
+      return `${skill.code} ${skill.title} 實作案例`;
+    }
+
+    async function compressDataUrlForCloud(dataUrl, maxWidth = 880, quality = 0.74) {
+      if (!dataUrl || !dataUrl.startsWith('data:image/')) return dataUrl;
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const ratio = Math.min(1, maxWidth / Math.max(1, img.width));
+            const w = Math.max(1, Math.round(img.width * ratio));
+            const h = Math.max(1, Math.round(img.height * ratio));
+            const cvs = document.createElement('canvas');
+            cvs.width = w;
+            cvs.height = h;
+            const ctx = cvs.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(cvs.toDataURL('image/jpeg', quality));
+          } catch (_) {
+            resolve(dataUrl);
+          }
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    async function ensureUrlAsDataUrl(url) {
+      if (!url || url.startsWith('data:image/')) return url;
+      try {
+        const resp = await fetch(url);
+        if (!resp.ok) return url;
+        const blob = await resp.blob();
+        return await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve(reader.result || url);
+          reader.onerror = () => resolve(url);
+          reader.readAsDataURL(blob);
+        });
+      } catch (_) {
+        return url;
+      }
+    }
+
+    function openSaveCaseModal(editMetaCaseId = null) {
+      if (!currentAuthUser || !db) return showToast('請先登入會員後再儲存雲端案例');
+      editingMetaOnlyCaseId = editMetaCaseId;
+
+      const heading = document.getElementById('save-case-modal-heading');
+      const titleInp = document.getElementById('case-title-input');
+      const tagsInp = document.getElementById('case-tags-input');
+      const notesInp = document.getElementById('case-notes-input');
+      const modeBox = document.getElementById('save-case-mode-selector');
+      const snapInfo = document.getElementById('save-case-snapshot-info');
+
+      if (editMetaCaseId) {
+        const sourceList = isCurrentUserAdmin() ? [...allAdminCaseAssets, ...myCaseAssets] : myCaseAssets;
+        const target = sourceList.find(c => c.id === editMetaCaseId);
+        if (!target) return;
+        if (heading) heading.textContent = '編輯雲端案例名稱、標籤與備註';
+        titleInp.value = target.title || '';
+        tagsInp.value = target.tags || '';
+        notesInp.value = target.notes || '';
+        modeBox?.classList.add('hidden');
+        snapInfo.textContent = `模組：${target.skillCode} v${target.skillVersion || ''} ｜ 字數：${target.wordCount || 0} 字 ｜ 視覺圖：${(target.visuals || []).length} 張`;
+      } else {
+        const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+        if (heading) heading.textContent = '儲存案例至雲端資產庫';
+        titleInp.value = deriveDefaultCaseTitle();
+        tagsInp.value = currentLoadedCaseTags || `${skill.code}, ${skill.stage || '創新實作'}`;
+        notesInp.value = currentLoadedCaseNotes || '';
+        if (currentLoadedCaseId) {
+          modeBox?.classList.remove('hidden');
+          const overwriteRadio = document.querySelector('input[name="case_save_target"][value="overwrite"]');
+          if (overwriteRadio) overwriteRadio.checked = true;
+        } else {
+          modeBox?.classList.add('hidden');
+        }
+        const wordCnt = aiCanvasContent.replace(/\s+/g, '').length;
+        snapInfo.textContent = `即將封存：模組 ${skill.code} v${skill.version} ｜ 共創對話 ${aiChatHistory.length} 則 ｜ 企劃報告 ${wordCnt} 字 ｜ AI 視覺圖 ${aiGeneratedImages.length} 張`;
+      }
+
+      document.getElementById('save-case-modal')?.classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeSaveCaseModal() {
+      editingMetaOnlyCaseId = null;
+      document.getElementById('save-case-modal')?.classList.add('hidden');
+    }
+
+    async function submitSaveCaseToCloud(ev) {
+      ev.preventDefault();
+      if (!currentAuthUser || !db || !fbSetDoc || !fbDoc) return showToast('雲端資料庫尚未就緒');
+
+      const title = document.getElementById('case-title-input').value.trim();
+      const tags = document.getElementById('case-tags-input').value.trim();
+      const notes = document.getElementById('case-notes-input').value.trim();
+      if (!title) return showToast('請輸入案例資產名稱');
+
+      const btn = document.getElementById('btn-confirm-save-case');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> 正在同步寫入雲端資產庫...`;
+      if (window.lucide) window.lucide.createIcons();
+
+      try {
+        const nowIso = new Date().toISOString();
+
+        // Metadata-only quick edit from Vault card
+        if (editingMetaOnlyCaseId) {
+          await fbSetDoc(fbDoc(db, 'tony_case_assets', editingMetaOnlyCaseId), {
+            title,
+            tags,
+            notes,
+            updatedAt: nowIso
+          }, { merge: true });
+          if (currentLoadedCaseId === editingMetaOnlyCaseId) {
+            currentLoadedCaseTitle = title;
+            currentLoadedCaseTags = tags;
+            currentLoadedCaseNotes = notes;
+            updateActiveCaseStatusBanner();
+          }
+          closeSaveCaseModal();
+          showToast(`已更新雲端案例「${title}」資訊！`);
+          return;
+        }
+
+        const saveMode = document.querySelector('input[name="case_save_target"]:checked')?.value || 'overwrite';
+        const isOverwrite = Boolean(currentLoadedCaseId && saveMode === 'overwrite');
+        const caseId = isOverwrite
+          ? currentLoadedCaseId
+          : `case_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+
+        const skill = skills.find(s => s.code === activeSkillCode) || skills[0];
+
+        // Process visuals: upload to Firebase Storage if possible, with automatic compressed base64 fallback so Firestore 1MB limit is never exceeded
+        const cloudVisuals = [];
+        for (let i = 0; i < aiGeneratedImages.length; i++) {
+          const vis = aiGeneratedImages[i];
+          let finalUrl = vis.url || '';
+          let storagePath = vis.storagePath || '';
+
+          if (finalUrl.startsWith('data:image/')) {
+            const compressedDataUrl = await compressDataUrlForCloud(finalUrl, 960, 0.78);
+            let uploadedToStorage = false;
+            if (storage && fbStorageRef && fbUploadString && fbGetDownloadURL) {
+              try {
+                storagePath = `case_assets/${currentAuthUser.uid}/${caseId}/visual_${i + 1}_${Date.now()}.jpg`;
+                const sRef = fbStorageRef(storage, storagePath);
+                const uploadSnap = await withTimeout(fbUploadString(sRef, compressedDataUrl, 'data_url'), 6000, null);
+                if (uploadSnap && uploadSnap.ref) {
+                  const dlUrl = await withTimeout(fbGetDownloadURL(uploadSnap.ref), 4000, '');
+                  if (dlUrl) {
+                    finalUrl = dlUrl;
+                    uploadedToStorage = true;
+                  }
+                }
+              } catch (_) {}
+            }
+            if (!uploadedToStorage) {
+              finalUrl = await compressDataUrlForCloud(finalUrl, 760, 0.68);
+              storagePath = '';
+            }
+          }
+
+          cloudVisuals.push({
+            role: vis.role || `視覺 ${i + 1}`,
+            title: vis.title || '',
+            caption: vis.caption || '',
+            url: finalUrl,
+            storagePath
+          });
+        }
+
+        // Sanitize custom photo preview if present in labInputs
+        const safeInputs = deepClone(labInputs);
+        if (safeInputs.m01_photoPreviewUrl && safeInputs.m01_photoPreviewUrl.startsWith('data:image/')) {
+          safeInputs.m01_photoPreviewUrl = await compressDataUrlForCloud(safeInputs.m01_photoPreviewUrl, 640, 0.68);
+        }
+
+        const plainExcerpt = stripInlineMd(
+          (aiCanvasContent || notes || buildWorkshopPrompt())
+            .replace(/^#+\s+.+$/gm, '')
+            .replace(/\|/g, ' ')
+            .replace(/\s+/g, ' ')
+        ).slice(0, 180).trim();
+
+        const existingCase = myCaseAssets.find(c => c.id === caseId) || allAdminCaseAssets.find(c => c.id === caseId);
+        const wordCount = aiCanvasContent.replace(/\s+/g, '').length;
+
+        const payload = {
+          id: caseId,
+          uid: existingCase?.uid || currentAuthUser.uid,
+          ownerName: existingCase?.ownerName || currentMemberProfile?.realName || currentAuthUser.displayName || '學員',
+          ownerEmail: existingCase?.ownerEmail || (currentAuthUser.email || '').toLowerCase(),
+          ownerOrg: existingCase?.ownerOrg || currentMemberProfile?.orgName || '',
+          skillCode: skill.code,
+          skillTitle: skill.title,
+          skillVersion: skill.version,
+          modeCode: activeModeCode,
+          title,
+          tags,
+          notes,
+          summary: notes || plainExcerpt || skill.subtitle,
+          labInputsJson: JSON.stringify(safeInputs),
+          chatHistoryJson: JSON.stringify(aiChatHistory.slice(-60)),
+          canvasContent: aiCanvasContent,
+          visuals: cloudVisuals,
+          wordCount,
+          chatCount: aiChatHistory.length,
+          visualCount: cloudVisuals.length,
+          createdAt: isOverwrite && existingCase?.createdAt ? existingCase.createdAt : nowIso,
+          updatedAt: nowIso
+        };
+
+        await fbSetDoc(fbDoc(db, 'tony_case_assets', caseId), payload);
+
+        currentLoadedCaseId = caseId;
+        currentLoadedCaseTitle = title;
+        currentLoadedCaseTags = tags;
+        currentLoadedCaseNotes = notes;
+        updateActiveCaseStatusBanner();
+
+        logMemberActivity(isOverwrite ? '更新雲端案例資產' : '新增儲存雲端案例資產', `${skill.code}｜${title}`).catch(() => {});
+        closeSaveCaseModal();
+        showToast(`☁️ 案例「${title}」已安全儲存至雲端資產庫！`);
+      } catch (err) {
+        console.error('Save case error:', err);
+        showToast(`雲端儲存失敗：${err.message || '請確認已發布最新 Firestore 規則'}`);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    function startNewBlankCase(goToWorkshop = false) {
+      currentLoadedCaseId = '';
+      currentLoadedCaseTitle = '';
+      currentLoadedCaseTags = '';
+      currentLoadedCaseNotes = '';
+      aiChatHistory = [];
+      aiCanvasContent = '';
+      aiGeneratedImages = [];
+      syncCanvasText('');
+      renderChatMessages(false);
+      renderAiVisualGallery();
+      updateActiveCaseStatusBanner();
+      if (goToWorkshop) {
+        switchTab('lab');
+      }
+      showToast('已開啟空白新案例工作區！');
+    }
+
+    function setVaultScope(scope) {
+      if (scope === 'all' && !isCurrentUserAdmin()) return;
+      vaultScopeMode = scope;
+      const bMine = document.getElementById('vault-scope-mine');
+      const bAll = document.getElementById('vault-scope-all');
+      if (bMine && bAll) {
+        bMine.classList.toggle('nav-pill-active', scope === 'mine');
+        bMine.classList.toggle('nav-pill-idle', scope !== 'mine');
+        bAll.classList.toggle('nav-pill-active', scope === 'all');
+        bAll.classList.toggle('nav-pill-idle', scope !== 'all');
+      }
+      renderVault();
+    }
+
+    function getVaultSourceCases() {
+      if (vaultScopeMode === 'all' && isCurrentUserAdmin()) {
+        return allAdminCaseAssets;
+      }
+      return myCaseAssets;
+    }
+
+    function renderVault() {
+      const grid = document.getElementById('vault-cases-grid');
+      if (!grid) return;
+
+      const adminWrap = document.getElementById('vault-admin-scope-wrap');
+      if (adminWrap) {
+        const isAdmin = isCurrentUserAdmin();
+        adminWrap.classList.toggle('hidden', !isAdmin);
+        adminWrap.classList.toggle('flex', isAdmin);
+        if (isAdmin && !allCaseAssetsUnsub) startCaseVaultListeners();
+      }
+
+      const sourceList = getVaultSourceCases();
+
+      // Update KPIs
+      const m01Cnt = sourceList.filter(c => c.skillCode === 'M01').length;
+      const m10Cnt = sourceList.filter(c => c.skillCode === 'M-10').length;
+      const pd01Cnt = sourceList.filter(c => c.skillCode === 'PD01').length;
+      const totalWords = sourceList.reduce((s, c) => s + Number(c.wordCount || 0), 0);
+      const totalVis = sourceList.reduce((s, c) => s + Number(c.visualCount || (c.visuals || []).length || 0), 0);
+
+      const elTotal = document.getElementById('vault-kpi-total');
+      const elBreak = document.getElementById('vault-kpi-breakdown');
+      const elWords = document.getElementById('vault-kpi-words');
+      const elVis = document.getElementById('vault-kpi-visuals');
+      if (elTotal) elTotal.textContent = String(sourceList.length);
+      if (elBreak) elBreak.textContent = `${m01Cnt} / ${m10Cnt} / ${pd01Cnt}`;
+      if (elWords) elWords.textContent = totalWords.toLocaleString();
+      if (elVis) elVis.textContent = String(totalVis);
+
+      const kw = (document.getElementById('vault-search-input')?.value || '').trim().toLowerCase();
+      const skillFilter = document.getElementById('vault-skill-filter')?.value || 'all';
+      const sortMode = document.getElementById('vault-sort-select')?.value || 'updated_desc';
+
+      const filtered = sourceList.filter(c => {
+        if (skillFilter !== 'all' && c.skillCode !== skillFilter) return false;
+        if (kw) {
+          const hay = `${c.title || ''} ${c.tags || ''} ${c.notes || ''} ${c.summary || ''} ${c.ownerName || ''} ${c.ownerOrg || ''} ${c.ownerEmail || ''} ${c.canvasContent || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortMode === 'created_desc') return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+        if (sortMode === 'words_desc') return Number(b.wordCount || 0) - Number(a.wordCount || 0);
+        return String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''));
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="md:col-span-2 lg:col-span-3 tony-card p-10 text-center space-y-3 bg-white">
+            <div class="w-12 h-12 rounded-2xl bg-[#FBF5E6] border border-[#EFE0B8] text-[#B48327] flex items-center justify-center mx-auto">
+              <i data-lucide="folder-open" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif-display text-base font-black text-[#0B1120]">目前尚無符合條件的雲端案例資產</h3>
+            <p class="text-xs text-[#64748B] max-w-md mx-auto leading-relaxed">
+              前往「互動實作工作坊」或「AI 互動實驗室」完成構思後，點擊<strong>「儲存案例至雲端」</strong>，您的企劃報告、對話紀錄與視覺概念圖就會永久保存在這裡！
+            </p>
+            <div class="pt-1">
+              <button type="button" onclick="switchTab('lab')" class="tony-btn-primary px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5">
+                <i data-lucide="wand-2" class="w-3.5 h-3.5 text-[#E5C068]"></i>
+                前往實作工作坊建立第一個案例
+              </button>
+            </div>
+          </div>
+        `;
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => {
+        const coverImg = (c.visuals && c.visuals[0] && c.visuals[0].url) ? c.visuals[0].url : '';
+        const tagList = String(c.tags || '').split(/[,，]/).map(t => t.trim()).filter(Boolean).slice(0, 4);
+        const isLoaded = currentLoadedCaseId === c.id;
+        const skillColor = c.skillCode === 'M-10'
+          ? 'bg-indigo-950 text-indigo-200'
+          : (c.skillCode === 'PD01' ? 'bg-teal-900 text-teal-200' : 'bg-[#0B1120] text-[#E5C068]');
+
+        return `
+          <article class="tony-card tony-card-hover overflow-hidden flex flex-col bg-white ${isLoaded ? 'ring-2 ring-[#C89B3C] border-[#C89B3C]' : ''}">
+            <div class="relative aspect-video bg-[#0B1120] overflow-hidden border-b border-[#E5E1D8]">
+              ${coverImg
+                ? `<img src="${coverImg}" alt="${escapeHtml(c.title)}" class="w-full h-full object-cover" />`
+                : `
+                  <div class="w-full h-full flex flex-col items-center justify-center p-5 text-center bg-gradient-to-br from-[#0B1120] via-[#1E293B] to-[#0B1120]">
+                    <span class="font-mono-code text-[11px] font-bold text-[#E5C068] tracking-widest uppercase">${escapeHtml(c.skillCode || 'CASE')} · CLOUD ASSET</span>
+                    <div class="font-serif-display text-sm font-black text-white mt-1.5 line-clamp-2">${escapeHtml(c.title || '未命名案例')}</div>
+                  </div>
+                `
+              }
+              <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                <span class="font-mono-code text-[10.5px] font-bold px-2 py-0.5 rounded shadow ${skillColor}">${escapeHtml(c.skillCode || 'M01')}</span>
+                ${isLoaded ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white shadow">目前編輯中</span>' : ''}
+              </div>
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/70 text-white font-mono-code text-[10px]">
+                ${escapeHtml(formatDisplayDateTime(c.updatedAt))}
+              </span>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3.5">
+              <div class="space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-serif-display font-black text-[15px] text-[#0B1120] leading-snug line-clamp-2">${escapeHtml(c.title || '未命名案例')}</h3>
+                </div>
+
+                ${vaultScopeMode === 'all' ? `
+                  <div class="text-[11px] font-bold text-[#8A6116] bg-[#FBF5E6] border border-[#EFE0B8] px-2 py-1 rounded-lg truncate">
+                    👤 ${escapeHtml(c.ownerName || '學員')}（${escapeHtml(c.ownerOrg || c.ownerEmail || '')}）
+                  </div>
+                ` : ''}
+
+                <p class="text-xs text-[#475569] line-clamp-2 leading-relaxed">${escapeHtml(c.summary || '尚無摘要說明')}</p>
+
+                ${tagList.length > 0 ? `
+                  <div class="flex flex-wrap gap-1 pt-0.5">
+                    ${tagList.map(t => `<span class="px-2 py-0.5 rounded-full bg-[#F7F5F0] border border-[#E5E1D8] text-[10px] font-bold text-[#475569]">#${escapeHtml(t)}</span>`).join('')}
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="space-y-2.5 pt-2.5 border-t border-[#E5E1D8]">
+                <div class="flex items-center justify-between text-[11px] font-mono-code text-[#64748B]">
+                  <span>📝 ${Number(c.wordCount || 0).toLocaleString()} 字</span>
+                  <span>💬 ${Number(c.chatCount || 0)} 對話</span>
+                  <span>🎨 ${Number(c.visualCount || (c.visuals || []).length || 0)} 視覺圖</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" onclick="loadCaseFromVault('${escapeHtml(c.id)}')" class="col-span-2 tony-btn-primary py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                    <i data-lucide="folder-open" class="w-3.5 h-3.5 text-[#E5C068]"></i>
+                    載入至 AI 實驗室繼續共創／匯出三件套
+                  </button>
+                  <button type="button" onclick="openCasePreviewModal('${escapeHtml(c.id)}')" class="py-1.5 px-2.5 rounded-lg bg-[#F7F5F0] hover:bg-[#E5E1D8] text-[#0B1120] text-[11px] font-bold flex items-center justify-center gap-1 transition">
+                    <i data-lucide="eye" class="w-3.5 h-3.5 text-[#B48327]"></i>
+                    快速預覽
+                  </button>
+                  <div class="grid grid-cols-2 gap-1">
+                    <button type="button" onclick="openSaveCaseModal('${escapeHtml(c.id)}')" title="編輯名稱與標籤" class="py-1.5 px-2 rounded-lg bg-[#FBF5E6] hover:bg-[#EFE0B8] text-[#8A6116] border border-[#EFE0B8] text-[11px] font-bold flex items-center justify-center">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" onclick="requestDeleteCase('${escapeHtml(c.id)}')" title="刪除此案例" class="py-1.5 px-2 rounded-lg bg-red-50 hover:bg-red-600 hover:text-white text-red-600 border border-red-200 text-[11px] font-bold flex items-center justify-center transition">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    async function loadCaseFromVault(caseId) {
+      const pool = isCurrentUserAdmin() ? [...allAdminCaseAssets, ...myCaseAssets] : myCaseAssets;
+      const target = pool.find(c => c.id === caseId);
+      if (!target) return showToast('找不到該筆雲端案例資料');
+
+      closeCasePreviewModal();
+      showToast(`正在從雲端載入案例「${target.title}」...`);
+
+      activeSkillCode = skills.some(s => s.code === target.skillCode) ? target.skillCode : skills[0].code;
+      activeModeCode = target.modeCode || 'A';
+      activeStepIdx = 0;
+
+      if (target.labInputsJson) {
+        try {
+          const parsedInputs = JSON.parse(target.labInputsJson);
+          labInputs = { ...labInputs, ...parsedInputs };
+        } catch (_) {}
+      }
+
+      aiChatHistory = [];
+      if (target.chatHistoryJson) {
+        try {
+          const parsedChat = JSON.parse(target.chatHistoryJson);
+          if (Array.isArray(parsedChat)) aiChatHistory = parsedChat;
+        } catch (_) {}
+      }
+
+      aiCanvasContent = target.canvasContent || '';
+
+      // Convert any Storage URLs back to dataURLs in background so Word / PPT exports embed images seamlessly
+      const rawVis = Array.isArray(target.visuals) ? target.visuals : [];
+      aiGeneratedImages = [];
+      for (const v of rawVis) {
+        const readyUrl = await ensureUrlAsDataUrl(v.url || '');
+        aiGeneratedImages.push({
+          role: v.role || '概念視覺',
+          title: v.title || '',
+          caption: v.caption || '',
+          url: readyUrl,
+          storagePath: v.storagePath || ''
+        });
+      }
+
+      currentLoadedCaseId = target.id;
+      currentLoadedCaseTitle = target.title || '';
+      currentLoadedCaseTags = target.tags || '';
+      currentLoadedCaseNotes = target.notes || '';
+
+      syncCanvasText(aiCanvasContent);
+      switchTab('ai');
+      renderChatMessages(false);
+      renderAiVisualGallery();
+      updateActiveCaseStatusBanner();
+      logMemberActivity('載入雲端案例資產', `${target.skillCode}｜${target.title}`).catch(() => {});
+      showToast(`✅ 已載入案例「${target.title}」，可繼續共創或直接匯出 Word / PDF / PPT！`);
+    }
+
+    function openCasePreviewModal(caseId) {
+      const pool = isCurrentUserAdmin() ? [...allAdminCaseAssets, ...myCaseAssets] : myCaseAssets;
+      const target = pool.find(c => c.id === caseId);
+      if (!target) return;
+
+      document.getElementById('case-preview-title').textContent = `${target.skillCode}｜${target.title || '未命名案例'}`;
+      document.getElementById('case-preview-meta').textContent = `建立者：${target.ownerName || '學員'} ｜ 最後更新：${formatDisplayDateTime(target.updatedAt)} ｜ 字數：${target.wordCount || 0} 字`;
+
+      const loadBtn = document.getElementById('btn-preview-load-case');
+      if (loadBtn) {
+        loadBtn.onclick = () => loadCaseFromVault(target.id);
+      }
+
+      // Temporarily render document HTML with this case's visuals & markdown
+      const prevSkill = activeSkillCode;
+      const prevImgs = aiGeneratedImages;
+      activeSkillCode = skills.some(s => s.code === target.skillCode) ? target.skillCode : prevSkill;
+      aiGeneratedImages = Array.isArray(target.visuals) ? target.visuals : [];
+
+      const bodyEl = document.getElementById('case-preview-body');
+      const mdToRender = target.canvasContent?.trim()
+        ? target.canvasContent
+        : `# ${target.title}\n\n> **案例摘要備註**：${target.summary || '本案例尚未生成正式報告正文，點擊右上角「載入至 AI 實驗室」即可一鍵彙整完整報告。'}`;
+      bodyEl.innerHTML = buildEditorialDocumentHtml(mdToRender, false);
+
+      activeSkillCode = prevSkill;
+      aiGeneratedImages = prevImgs;
+
+      document.getElementById('case-preview-modal')?.classList.remove('hidden');
+      renderMermaidContainers(bodyEl);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeCasePreviewModal() {
+      document.getElementById('case-preview-modal')?.classList.add('hidden');
+    }
+
+    function requestDeleteCase(caseId) {
+      const pool = isCurrentUserAdmin() ? [...allAdminCaseAssets, ...myCaseAssets] : myCaseAssets;
+      const target = pool.find(c => c.id === caseId);
+      if (!target) return;
+      pendingDeleteCaseId = caseId;
+      document.getElementById('delete-case-desc').textContent = `您即將從雲端永久刪除案例「${target.title || '未命名案例'}」（模組：${target.skillCode}，最後更新：${formatDisplayDateTime(target.updatedAt)}）。刪除後將無法復原，確定要刪除嗎？`;
+      document.getElementById('delete-case-modal')?.classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeDeleteCaseModal() {
+      pendingDeleteCaseId = null;
+      document.getElementById('delete-case-modal')?.classList.add('hidden');
+    }
+
+    async function confirmDeleteCase() {
+      if (!pendingDeleteCaseId || !db || !fbDeleteDoc) return;
+      const pool = isCurrentUserAdmin() ? [...allAdminCaseAssets, ...myCaseAssets] : myCaseAssets;
+      const target = pool.find(c => c.id === pendingDeleteCaseId);
+      const deletingId = pendingDeleteCaseId;
+
+      try {
+        if (target && Array.isArray(target.visuals) && storage && fbStorageRef && fbDeleteObject) {
+          for (const vis of target.visuals) {
+            if (vis.storagePath) {
+              await fbDeleteObject(fbStorageRef(storage, vis.storagePath)).catch(() => {});
+            }
+          }
+        }
+        await fbDeleteDoc(fbDoc(db, 'tony_case_assets', deletingId));
+        if (currentLoadedCaseId === deletingId) {
+          currentLoadedCaseId = '';
+          currentLoadedCaseTitle = '';
+          currentLoadedCaseTags = '';
+          currentLoadedCaseNotes = '';
+          updateActiveCaseStatusBanner();
+        }
+        logMemberActivity('刪除雲端案例資產', `${target?.skillCode || ''}｜${target?.title || deletingId}`).catch(() => {});
+        showToast(`已永久刪除雲端案例：${target?.title || ''}`);
+      } catch (err) {
+        showToast(`刪除案例失敗：${err.message}`);
+      } finally {
+        closeDeleteCaseModal();
+      }
     }
 
     // ==================== 6B. AUTH GATE, DOUBLE OPT-IN & RBAC ENGINE ====================
@@ -3512,7 +4414,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         tab = 'hub';
       }
       activeTab = tab;
-      ['hub', 'lab', 'ai', 'admin'].forEach(t => {
+      ['hub', 'lab', 'ai', 'vault', 'admin'].forEach(t => {
         const sec = document.getElementById(`tab-${t}`);
         const dBtn = document.getElementById(`nav-${t}`);
         const mBtn = document.getElementById(`mnav-${t}`);
@@ -3529,6 +4431,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       if (tab === 'hub') renderHub();
       if (tab === 'lab') renderLab();
       if (tab === 'ai') renderAiLab();
+      if (tab === 'vault') renderVault();
       if (tab === 'admin') renderAdmin();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (window.lucide) window.lucide.createIcons();
@@ -6408,6 +7311,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       renderHub();
       renderLab();
       renderAiLab();
+      renderVault();
       renderAdmin();
     }
 
@@ -6421,6 +7325,11 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       toggleMemberRole, openMemberHistoryModal, closeMemberHistoryModal,
       requestDeleteMember, closeDeleteMemberModal, confirmDeleteMember,
       exportMembersCsv, generateAdminAiAnalyticsReport, exportAdminAnalyticsWord,
+      // Cloud Case Asset Vault
+      openSaveCaseModal, closeSaveCaseModal, submitSaveCaseToCloud,
+      startNewBlankCase, setVaultScope, renderVault,
+      loadCaseFromVault, openCasePreviewModal, closeCasePreviewModal,
+      requestDeleteCase, closeDeleteCaseModal, confirmDeleteCase,
       // Core Platform & Workshop
       switchTab, openSkillInLab, toggleTeacherMode,
       selectMode, selectStep, togglePd01Timer, resetPd01Timer,
