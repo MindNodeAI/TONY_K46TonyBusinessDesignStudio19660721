@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- TONY商業創新設計學院｜TONY STUDIO 設計創新 Skill 互動課程平台 v1.6 -->
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
@@ -737,18 +738,18 @@
       </div>
 
       <!-- Recommended 3-Stage Learning Path -->
-      <div class="tony-card p-5 sm:p-6 bg-[#FCFBF8] space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-[#B48327]">推薦課堂串聯路徑｜Innovation to Predictive Operations</div>
-            <h2 class="font-serif-display text-lg font-black text-[#0B1120]">三階段完成「破框發想 → 商業落地 → 數據決策運作」</h2>
+      <div class="tony-card p-5 bg-[#FCFBF8] space-y-4">
+        <div class="flex flex-col min-[1150px]:flex-row min-[1150px]:items-center justify-between gap-3">
+          <div class="space-y-0.5 shrink-0">
+            <div class="text-[10.5px] font-bold uppercase tracking-wider text-[#B48327] sm:whitespace-nowrap">推薦課堂串聯路徑｜Innovation to Predictive Operations</div>
+            <h2 class="font-serif-display text-[15.5px] xl:text-base font-black text-[#0B1120] sm:whitespace-nowrap">三階段完成「破框發想 → 商業落地 → 數據決策運作」</h2>
           </div>
-          <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-            <span class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200">1. M-10 已知事物再理解（破框洞察）</span>
-            <i data-lucide="arrow-right" class="w-4 h-4 text-[#C89B3C]"></i>
-            <span class="px-3 py-1.5 rounded-lg bg-[#FBF5E6] text-[#8A6116] border border-[#EFE0B8]">2. M01 未來商店創造師（空間＋行銷）</span>
-            <i data-lucide="arrow-right" class="w-4 h-4 text-[#C89B3C]"></i>
-            <span class="px-3 py-1.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200">3. PD01 預測性運作實驗室（決策驗證）</span>
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-1 xl:gap-1.5 text-[11px] xl:text-[11.5px] font-bold shrink-0 overflow-x-auto">
+            <span onclick="openSkillInLab('M-10')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200 whitespace-nowrap cursor-pointer hover:brightness-95 transition">1. M-10 已知事物再理解（破框洞察）</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#C89B3C] shrink-0"></i>
+            <span onclick="openSkillInLab('M01')" class="px-2.5 py-1.5 rounded-lg bg-[#FBF5E6] text-[#8A6116] border border-[#EFE0B8] whitespace-nowrap cursor-pointer hover:brightness-95 transition">2. M01 未來商店創造師（空間＋行銷）</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#C89B3C] shrink-0"></i>
+            <span onclick="openSkillInLab('PD01')" class="px-2.5 py-1.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 whitespace-nowrap cursor-pointer hover:brightness-95 transition">3. PD01 預測性運作實驗室（決策驗證）</span>
           </div>
         </div>
         <!-- Mermaid 3-Stage Visual Architecture -->
@@ -1684,7 +1685,7 @@ service cloud.firestore {
     };
 
     const M10_REF_FILES = {
-      startHere: `# START HERE｜M-10 已知事物再理解 v1.2.8\n\n歡迎使用 TONY STUDIO 原創技能包 **M-10 已知事物再理解 (v1.2.8)**。\n\n## 快速啟動步驟\n1. 將本技能包（或 \`SKILL.md\`）上傳至支援檔案讀取之 AI 助手，或直接使用平台內建「AI 互動實驗室」。\n2. 選擇模式：A 引導探索 / B 快速洞察 / C 應用轉化（完整三件套交付）。\n3. 視覺雙圖標準（v1.2.8 核心規範）：\n   - **圖一｜可獨立閱讀的情境圖**：不需依賴長文即可讀懂「原有默認理解 → 釋放資源 → 新價值主張與運作亮點」的完整敘事視覺圖。\n   - **圖二｜改造後的全景情境圖**：展現熟悉事物或場域經重新定義與改造後的 16:9 廣角全景真實體驗場景圖。`,
+      startHere: `# START HERE｜M-10 已知事物再理解 v1.2.8\n\n歡迎使用 TONY STUDIO 原創技能包 **M-10 已知事物再理解 (v1.2.8)**。\n\n## 快速啟動步驟\n1. 將本技能包（或「SKILL.md」）上傳至支援檔案讀取之 AI 助手，或直接使用平台內建「AI 互動實驗室」。\n2. 選擇模式：A 引導探索 / B 快速洞察 / C 應用轉化（完整三件套交付）。\n3. 視覺雙圖標準（v1.2.8 核心規範）：\n   - **圖一｜可獨立閱讀的情境圖**：不需依賴長文即可讀懂「原有默認理解 → 釋放資源 → 新價值主張與運作亮點」的完整敘事視覺圖。\n   - **圖二｜改造後的全景情境圖**：展現熟悉事物或場域經重新定義與改造後的 16:9 廣角全景真實體驗場景圖。`,
       conceptWorkflow: `# Concept Package Workflow｜三件套與雙概念圖工作流 (v1.2.8)\n\n## 交付順序與一致性契約\n依序完成：**1. 概念定義鎖定 → 2. 雙概念圖（圖一＋圖二）→ 3. 細化 Word 企劃書 → 4. 口頭簡報 PPT**。\n\n## 雙概念圖規格（嚴禁以純方塊流程圖取代）\n1. **圖一｜可獨立閱讀的情境圖**\n   - 定位：單張即可獨立傳達新概念核心邏輯的視覺化情境資訊圖（Visual Storyboard / Self-contained Scenario Visual）。\n   - 必備元素：原有痛點／閒置狀態對照、被釋放的關鍵資源、重組後的核心體驗接觸點、使用者獲得的新價值，並搭配完整繁體中文獨立閱讀圖說。\n2. **圖二｜改造後的全景情境圖**\n   - 定位：呈現改造完成後整體場域、動線、時段氛圍與多角色互動的 16:9 廣角全景情境視覺圖（Transformed Panoramic Scenario Rendering）。\n   - 必備元素：真實空間尺度、服務接觸點細節、人物互動情境與環境光影，搭配繁體中文空間／場景導覽圖說。`,
       perspectiveLenses: `# Perspective Lenses｜已知事物再理解透視鏡角庫\n\n1. **時間與時段鏡角**：尖離峰落差、等待空檔、打烊後時段、移動中的零碎時間。\n2. **空間與容量鏡角**：閒置坪效、垂直立面、移動載具內部、緩衝過渡區。\n3. **角色與接觸點鏡角**：自動化後釋放的人力溫度、高頻接觸卻低度服務的節點。\n4. **類別轉換鏡角**：從工具變媒介、從通道變目的地、從成本中心變體驗訂閱平台。\n5. **商業重組鏡角**：改變付費者（雙邊市場／第三方贊助）、計價單位（時間／成果／會員權）與合作生態。`,
       manifestYaml: `skill_code: "M-10"\nname: "tony-reinterpret-known-things"\ntitle: "已知事物再理解"\nversion: "1.2.8"\nstandard: "TONY-Skill-Standard-v2.0"\nmodes_supported:\n  - "A-Guided"\n  - "B-Fast"\n  - "C-Expert"\nvisual_deliverables:\n  - "圖一｜可獨立閱讀的情境圖"\n  - "圖二｜改造後的全景情境圖"`,
@@ -2153,7 +2154,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       const s = String(expr || '').trim();
       if (!s || s.length > 160) return false;
       // 排除純金額數字（如 $150、$1,200、$100-200）避免被誤判為數學公式產生亂碼
-      if (/^\d[\d,.\s~～\-–/]*([%元萬億台幣美金刀]|USD|TWD|NTD)?$/i.test(s)) return false;
+      if (/^\d[\d,.\s~～\-–\/]*([%元萬億台幣美金刀]|USD|TWD|NTD)?$/i.test(s)) return false;
       // 若含中文字但未包在 \text{} / \mathrm{} 內，代表是一般文字夾雜金錢符號 $，不進入 KaTeX
       const strippedTextCmd = s.replace(/\\(?:text|textbf|textit|mathrm)\{[^{}]*\}/g, '');
       if (/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(strippedTextCmd)) return false;
@@ -2228,7 +2229,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
   style S1 fill:#0B1120,color:#E5C068,stroke:#C89B3C
   style S5 fill:#0B1120,color:#E5C068,stroke:#C89B3C`,
           formulaTitle: 'M01 未來商店單位經濟檢核公式（LaTeX）',
-          latex: String.raw`\text{預估月營收} = \text{進店人流} \times \text{轉換率} \times \text{平均客單價} \times \text{回購頻次}`,
+          latex: '\\text{預估月營收} = \\text{進店人流} \\times \\text{轉換率} \\times \\text{平均客單價} \\times \\text{回購頻次}',
           note: '搭配 05 五項商品定價與 09 整合行銷企劃書，檢核創作假設與營收合理性。'
         };
       }
@@ -2242,7 +2243,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
   style A fill:#312E81,color:#FFFFFF,stroke:#818CF8
   style E fill:#0B1120,color:#E5C068,stroke:#C89B3C`,
           formulaTitle: 'M-10 已知事物再理解價值重組方程式（LaTeX）',
-          latex: String.raw`\text{新價值單位} = \text{被釋放資源 } (R_{\text{released}}) \times \big(\text{功能延伸} \oplus \text{類別轉換} \oplus \text{商業重組}\big)`,
+          latex: '\\text{新價值單位} = \\text{被釋放資源 } (R_{\\text{released}}) \\times \\big(\\text{功能延伸} \\oplus \\text{類別轉換} \\oplus \\text{商業重組}\\big)',
           note: '強制區分已知事實 [FACT] 與推論假設 [ASSUMPTION]，避免只做表面效率微調。'
         };
       }
@@ -2257,7 +2258,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
   style P1 fill:#0F766E,color:#FFFFFF,stroke:#2DD4BF
   style P5 fill:#0B1120,color:#E5C068,stroke:#C89B3C`,
           formulaTitle: 'PD01 預測誤差與五維度百分制評分公式（LaTeX）',
-          latex: String.raw`\text{MAE} = \frac{1}{n}\sum_{t=1}^{n}|A_t - F_t|,\quad \text{MAPE} = \frac{100\%}{n}\sum_{t=1}^{n}\left|\frac{A_t - F_t}{A_t}\right|\ (A_t \neq 0),\quad \text{總分} = 5 \times \sum_{i=1}^{5} S_i`,
+          latex: '\\text{MAE} = \\frac{1}{n}\\sum_{t=1}^{n}|A_t - F_t|,\\quad \\text{MAPE} = \\frac{100\\%}{n}\\sum_{t=1}^{n}\\left|\\frac{A_t - F_t}{A_t}\\right|\\ (A_t \\neq 0),\\quad \\text{總分} = 5 \\times \\sum_{i=1}^{5} S_i',
           note: 'G3 閘門規定：實際值 A_t = 0 時不適用 MAPE；五維度各 0–4 分乘以 5 換算百分制。'
         };
       }
@@ -2265,7 +2266,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         mermaid: `flowchart LR
   G1["1. 定義情境"] --> G2["2. 創意發想"] --> G3["3. 落地交付"]`,
         formulaTitle: '設計創新價值驗證公式（LaTeX）',
-        latex: String.raw`\text{創新落地力} = \text{使用者價值} \times \text{商業可行性} \times \text{可驗證指標}`,
+        latex: '\\text{創新落地力} = \\text{使用者價值} \\times \\text{商業可行性} \\times \\text{可驗證指標}',
         note: '可於後台自訂專屬流程與評量指標。'
       };
     }
@@ -4762,7 +4763,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
               .replace(/\*\*(.+?)\*\*/g, '$1')
               .replace(/(^|[\s(（「『【])\*([^*\n]+?)\*(?=$|[\s).,，。！？；：）」』】])/g, '$1$2')
               .replace(/~~(.+?)~~/g, '$1')
-              .replace(/`(.+?)`/g, '$1')
+              .replace(/\x60(.+?)\x60/g, '$1')
               .trim();
     }
 
@@ -4779,8 +4780,8 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       src = src.replace(/&lt;br\s*\/?&gt;/gi, '<br>');
       src = src.replace(/<br\s*\/?>/gi, () => stash('<br />'));
 
-      // 2. 先保護行內程式碼 `...`，避免內部符號被當成數學式或斜體
-      src = src.replace(/`([^`\n]+?)`/g, (_, code) => {
+      // 2. 先保護行內程式碼，避免內部符號被當成數學式或斜體
+      src = src.replace(/\x60([^\x60\n]+?)\x60/g, (_, code) => {
         return stash(`<code class="font-mono-code text-[11.5px] bg-[#F1EFE9] text-[#0B1120] px-1.5 py-0.5 rounded border border-[#E5E1D8]">${escapeHtml(code)}</code>`);
       });
 
@@ -4817,7 +4818,8 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
     function parseMdTableRowCells(rowStr, expectedCols = 0) {
       const s = String(rowStr || '').trim().replace(/^\|/, '').replace(/\|$/, '');
-      const rawParts = s.split(/(?<!\\)\|/).map(c => c.replace(/\\\|/g, '|').trim());
+      const ESC_PIPE = '\uE000';
+      const rawParts = s.split('\\|').join(ESC_PIPE).split('|').map(c => c.split(ESC_PIPE).join('|').trim());
       if (expectedCols > 0) {
         while (rawParts.length < expectedCols) rawParts.push('');
         return rawParts.slice(0, expectedCols);
@@ -4827,11 +4829,12 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
     function parseMarkdownBlocks(md) {
       const rawLines = String(md || '').replace(/\r\n/g, '\n').split('\n');
-      // 自動解開外層包覆的 ```markdown ... ``` 區塊，避免整段卡片變成純文字碼
+      // 自動解開外層包覆的 markdown 圍欄區塊，避免整段卡片變成純文字碼
       const lines = [];
+      const mdFenceRegex = /^\x60{3,}\s*(?:markdown|md)\s*$/i;
       for (let idx = 0; idx < rawLines.length; idx++) {
         const trimmed = rawLines[idx].trim();
-        if (/^`{3,}\s*(?:markdown|md)\s*$/i.test(trimmed)) {
+        if (mdFenceRegex.test(trimmed)) {
           idx++;
           while (idx < rawLines.length && !rawLines[idx].trim().startsWith(CODE_FENCE)) {
             lines.push(rawLines[idx]);
@@ -4878,7 +4881,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
           continue;
         }
 
-        // Mermaid 圖表或一般程式碼／卡片區塊 ```...```
+        // Mermaid 圖表或一般程式碼／卡片圍欄區塊
         if (line.startsWith(CODE_FENCE)) {
           const fenceLang = line.slice(3).trim().toLowerCase();
           i++;
@@ -6447,3 +6450,4 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
   </script>
 </body>
 </html>
+<!-- End of TONY STUDIO SaaS Platform -->
