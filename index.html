@@ -709,49 +709,64 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
     <!-- ==================== REAL-TIME TOKEN & TWD COST MONITOR BAR ==================== -->
-    <div id="global-token-monitor-bar" class="mb-6 rounded-2xl bg-[#0B1120] text-white px-4 py-3 border border-[#C89B3C]/40 shadow-md space-y-2.5">
-      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 text-xs">
-        <!-- Left: Title + Rate Spec + Synced Thinking Level Selector -->
-        <div class="flex flex-wrap items-center gap-2.5">
-          <div class="flex items-center gap-1.5 font-bold text-[#E5C068]">
-            <i data-lucide="coins" class="w-4 h-4 text-[#C89B3C]"></i>
-            <span>即時 Token 與台幣費用監控</span>
+    <div id="global-token-monitor-bar" class="mb-5 rounded-2xl bg-[#0B1120] text-white px-4 py-2.5 border border-[#C89B3C]/40 shadow-md space-y-2">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 text-xs">
+        <!-- Left: Dual-Model Switcher + Thinking Level + Dynamic Pricing Note -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1.5 font-bold text-[#E5C068] shrink-0">
+            <i data-lucide="coins" class="w-3.5 h-3.5 text-[#C89B3C]"></i>
+            <span>API 費用監控</span>
           </div>
-          <span class="font-mono-code text-[10.5px] text-slate-300 bg-white/10 px-2 py-0.5 rounded border border-white/10">
-            費率：輸入 $1.50/1M · 思考+輸出 $7.50/1M · 1 USD = 32.5 TWD
-          </span>
+
+          <!-- Global Dual-Model Selector (Synced with localStorage) -->
           <div class="flex items-center gap-1.5 bg-white/10 border border-[#C89B3C]/50 rounded-lg px-2 py-1">
-            <span class="text-[10.5px] font-bold text-[#E5C068]">思考層級</span>
+            <span class="text-[10.5px] font-bold text-[#E5C068] whitespace-nowrap">模型</span>
+            <select id="global-model-select" onchange="setActiveAiModel(this.value)" class="bg-[#0B1120] text-white text-[11px] font-mono-code font-bold rounded px-1 py-0.5 focus:outline-none">
+              <option value="gemini-3.8-flash">gemini-3.8-flash（省錢首選｜2026/12/31 前半價）</option>
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen（深度推理｜複雜分析專用）</option>
+            </select>
+          </div>
+
+          <!-- Global Thinking Level Selector (Applied strictly to gemini-4-hydrogen) -->
+          <div id="global-thinking-wrap" class="flex items-center gap-1.5 bg-white/10 border border-white/20 rounded-lg px-2 py-1">
+            <span class="text-[10.5px] font-bold text-[#E5C068] whitespace-nowrap">思考層級</span>
             <select id="global-thinking-select" onchange="setThinkingLevelMode(this.value)" class="bg-[#0B1120] text-white text-[11px] font-mono-code font-bold rounded px-1 py-0.5 focus:outline-none">
               <option value="AUTO" selected>自動分級 (推薦省錢)</option>
               <option value="LOW">LOW (極速最省)</option>
               <option value="MEDIUM">MEDIUM (均衡)</option>
               <option value="HIGH">HIGH (深度推理)</option>
             </select>
+            <span id="global-thinking-compat-hint" class="text-[10px] font-mono-code text-slate-300 hidden sm:inline"></span>
           </div>
         </div>
 
-        <!-- Right: Last Call + Session Cumulative Breakdown -->
+        <!-- Right: Compact Current Call + Session Cumulative Breakdown -->
         <div class="flex flex-wrap items-center gap-2 font-mono-code text-[11px]">
-          <div id="token-last-call-box" class="px-2.5 py-1.5 rounded-lg bg-[#111827] border border-slate-700 text-slate-200 flex flex-wrap items-center gap-1.5">
+          <div id="token-last-call-box" class="px-2.5 py-1 rounded-lg bg-[#111827] border border-slate-700 text-slate-200 flex flex-wrap items-center gap-1.5">
             <span class="text-[#94A3B8]">本次：尚無呼叫</span>
           </div>
-          <div id="token-session-total-box" class="px-2.5 py-1.5 rounded-lg bg-[#FBF5E6]/10 border border-[#C89B3C]/40 text-[#E5C068] flex flex-wrap items-center gap-1.5">
-            <span>累計 (0次)：輸入 0 · 思考 0 · 輸出 0 ｜ 預估 NT$ 0.0000</span>
+          <div id="token-session-total-box" class="px-2.5 py-1 rounded-lg bg-[#FBF5E6]/10 border border-[#C89B3C]/40 text-[#E5C068] flex flex-wrap items-center gap-1.5">
+            <span>累計 (0次)：輸入 0 / 思考 0 / 輸出 0 ｜ NT$ 0.0000</span>
           </div>
-          <button type="button" onclick="resetTokenUsageStats()" title="歸零本工作階段累計統計" class="px-2 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-slate-300 transition">
+          <button type="button" onclick="resetTokenUsageStats()" title="歸零本工作階段累計統計" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10.5px] font-bold text-slate-300 transition">
             歸零
           </button>
         </div>
       </div>
 
-      <!-- Diagnostic Banner for MAX_TOKENS or Parse Errors (No Silent Retries) -->
+      <!-- Subtle Dynamic Pricing & 2027/01/01 Adjustment Footnote -->
+      <div id="model-rate-spec-badge" class="text-[10.5px] font-mono-code text-slate-300 flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/10">
+        <span>目前計費標準（gemini-3.8-flash 2026/12/31 前半價優惠）：輸入 $0.75 / 1M · 輸出+思考 $3.75 / 1M（1 USD = 32.5 TWD）</span>
+        <span class="text-amber-300/90">註：gemini-3.8-flash 自 2027/01/01 起調整為與 gemini-4-hydrogen 同價（輸入 $1.50 / 1M · 輸出+思考 $7.50 / 1M）</span>
+      </div>
+
+      <!-- Diagnostic Banner for MAX_TOKENS or JSON Parse Errors (Zero Silent Retries) -->
       <div id="api-diagnostic-banner" class="hidden rounded-xl bg-red-950/90 border border-red-400/60 px-3.5 py-2.5 text-xs text-red-100">
         <div class="flex items-start justify-between gap-3">
           <div class="space-y-1 flex-1 min-w-0">
             <div id="api-diagnostic-title" class="font-bold text-red-200 flex items-center gap-1.5">
               <i data-lucide="alert-octagon" class="w-4 h-4 text-red-400 shrink-0"></i>
-              <span>API 回傳診斷通知（已阻擋背景重試以防止重複扣費）</span>
+              <span>API 透明診斷通知（已停止背景自動重試以防止燒雙倍錢）</span>
             </div>
             <div id="api-diagnostic-detail" class="font-mono-code text-[11px] text-red-100 break-all leading-relaxed"></div>
           </div>
@@ -1047,20 +1062,18 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Model Selector -->
+          <!-- Dual-Model Selector (Synced with localStorage) -->
           <div class="flex items-center gap-1.5 bg-[#F1EFE9] border border-[#E5E1D8] rounded-xl px-2.5 py-1.5">
-            <span class="text-[11px] font-bold text-[#64748B]">模型</span>
-            <select id="ai-model-select" onchange="setActiveAiModel(this.value)" class="bg-transparent text-xs font-mono-code font-bold text-[#0B1120] focus:outline-none">
-              <option value="gemini-4-hydrogen" selected>gemini-4-hydrogen (正式預設)</option>
-              <option value="gemini-3.8-flash">gemini-3.8-flash (正式穩定版)</option>
-              <option value="gemini-4-carbon">gemini-4-carbon</option>
-              <option value="gemini-4-neon">gemini-4-neon</option>
+            <span class="text-[11px] font-bold text-[#64748B] whitespace-nowrap">模型</span>
+            <select id="ai-model-select" onchange="setActiveAiModel(this.value)" class="bg-transparent text-xs font-mono-code font-bold text-[#0B1120] focus:outline-none max-w-[260px] sm:max-w-none truncate">
+              <option value="gemini-3.8-flash">gemini-3.8-flash（省錢首選｜2026/12/31 前半價）</option>
+              <option value="gemini-4-hydrogen">gemini-4-hydrogen（深度推理｜複雜分析專用）</option>
             </select>
           </div>
 
-          <!-- Thinking Level Selector -->
-          <div class="flex items-center gap-1.5 bg-[#FBF5E6] border border-[#EFE0B8] rounded-xl px-2.5 py-1.5" title="控制 gemini-4-hydrogen 思考深度，避免預設 HIGH 狂燒 Token">
-            <span class="text-[11px] font-bold text-[#8A6116]">思考層級</span>
+          <!-- Thinking Level Selector (Applied only when gemini-4-hydrogen is selected) -->
+          <div id="ai-thinking-wrap" class="flex items-center gap-1.5 bg-[#FBF5E6] border border-[#EFE0B8] rounded-xl px-2.5 py-1.5" title="僅在選擇 gemini-4-hydrogen 時傳送 thinkingConfig.thinkingLevel；切換至 3.8-flash 時自動略過以確保相容性">
+            <span class="text-[11px] font-bold text-[#8A6116] whitespace-nowrap">思考層級</span>
             <select id="ai-thinking-select" onchange="setThinkingLevelMode(this.value)" class="bg-transparent text-xs font-mono-code font-bold text-[#0B1120] focus:outline-none">
               <option value="AUTO" selected>自動分級 (推薦省錢)</option>
               <option value="LOW">LOW (極速最省)</option>
@@ -2316,22 +2329,62 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     let pd01TimerRunning = false;
     let pd01TimerInterval = null;
 
-    // AI Lab State (In-memory session key for strict security & zero browser storage leak)
+    // Dual-Model & Smart Thinking Persistence (localStorage synced)
+    const ALLOWED_GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-4-hydrogen'];
+    const ALLOWED_THINKING_MODES = ['AUTO', 'LOW', 'MEDIUM', 'HIGH'];
+    const STORAGE_KEY_MODEL = 'tony_selected_gemini_model';
+    const STORAGE_KEY_THINKING = 'tony_selected_thinking_mode';
+
+    function loadSavedModelPreference() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_MODEL);
+        if (saved && ALLOWED_GEMINI_MODELS.includes(saved)) return saved;
+      } catch (_) {}
+      return 'gemini-3.8-flash';
+    }
+
+    function loadSavedThinkingPreference() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_THINKING);
+        if (saved && ALLOWED_THINKING_MODES.includes(saved)) return saved;
+      } catch (_) {}
+      return 'AUTO';
+    }
+
     let userGeminiApiKey = '';
-    let activeAiModel = 'gemini-4-hydrogen';
-    let activeThinkingMode = 'AUTO'; // 'AUTO' | 'LOW' | 'MEDIUM' | 'HIGH'
+    let activeAiModel = loadSavedModelPreference();
+    let activeThinkingMode = loadSavedThinkingPreference();
     let aiChatHistory = [];
     let aiCanvasContent = '';
     let aiGeneratedImages = [];
     let aiIsLoading = false;
     let proposalViewMode = 'preview';
 
-    // Real-time Token & TWD Cost Monitor State (Input $1.50/1M, Output+Thought $7.50/1M, 1 USD = 32.5 TWD)
-    const GEMINI_PRICING = {
-      inputUsdPer1M: 1.50,
-      outputAndThoughtUsdPer1M: 7.50,
-      usdToTwd: 32.5
-    };
+    // Real-time Token & TWD Cost Monitor State (1 USD = 32.5 TWD; 3.8-flash half-price before 2026/12/31 23:59:59)
+    const USD_TO_TWD_RATE = 32.5;
+    const FLASH_38_PROMO_DEADLINE_TS = new Date('2026-12-31T23:59:59+08:00').getTime();
+
+    function getModelPricingSpec(modelName) {
+      const isFlash38 = modelName === 'gemini-3.8-flash';
+      const inPromoWindow = Date.now() <= FLASH_38_PROMO_DEADLINE_TS;
+      if (isFlash38 && inPromoWindow) {
+        return {
+          model: 'gemini-3.8-flash',
+          inputUsdPer1M: 0.75,
+          outputAndThoughtUsdPer1M: 3.75,
+          usdToTwd: USD_TO_TWD_RATE,
+          isPromo: true
+        };
+      }
+      return {
+        model: modelName || 'gemini-4-hydrogen',
+        inputUsdPer1M: 1.50,
+        outputAndThoughtUsdPer1M: 7.50,
+        usdToTwd: USD_TO_TWD_RATE,
+        isPromo: false
+      };
+    }
+
     let tokenUsageStats = {
       calls: 0,
       totalPrompt: 0,
@@ -5033,21 +5086,21 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
             generationConfig: { temperature: 1.0 }
           }, { taskCategory: 'light', tokenTier: 'general', taskLabel: 'M01 店面靈感抽題' });
           if (res.finishReason === 'MAX_TOKENS') {
-            reportApiFormatOrTruncation('M01 店面靈感抽題', res, '輸出達 MAX_TOKENS 截斷（不重試）');
+            reportApiFormatOrTruncation('M01 店面靈感抽題', res, 'MAX_TOKENS_TRUNCATED（輸出達上限被截斷，未進行背景重試）');
             return;
           }
           if (res.ok) {
             const raw = res.text || '';
             const m = raw.match(/\{[\s\S]*\}/);
             if (!m) {
-              reportApiFormatOrTruncation('M01 店面靈感抽題', res, 'JSON 格式解析失敗（未找到 JSON 區塊，不重試）');
+              reportApiFormatOrTruncation('M01 店面靈感抽題', res, 'Missing JSON object in response');
               return;
             }
             let parsed = null;
             try {
               parsed = JSON.parse(m[0]);
             } catch (parseErr) {
-              reportApiFormatOrTruncation('M01 店面靈感抽題', res, `JSON.parse 失敗：${parseErr.message}（不重試）`);
+              reportApiFormatOrTruncation('M01 店面靈感抽題', res, parseErr.message);
               return;
             }
             if (parsed && parsed.interest) {
@@ -5060,7 +5113,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
               showToast(`✨ AI 已針對「${selectedStore.name}」激發全新商店痛點靈感！`);
               return;
             }
-            reportApiFormatOrTruncation('M01 店面靈感抽題', res, 'JSON 缺少必要欄位 interest（不重試）');
+            reportApiFormatOrTruncation('M01 店面靈感抽題', res, 'Missing required field "interest" in JSON');
             return;
           }
         } catch (e) {
@@ -5141,21 +5194,21 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
             generationConfig: { temperature: 1.0 }
           }, { taskCategory: 'light', tokenTier: 'general', taskLabel: 'PD01 企業情境抽題' });
           if (res.finishReason === 'MAX_TOKENS') {
-            reportApiFormatOrTruncation('PD01 企業情境抽題', res, '輸出達 MAX_TOKENS 截斷（不重試）');
+            reportApiFormatOrTruncation('PD01 企業情境抽題', res, 'MAX_TOKENS_TRUNCATED（輸出達上限被截斷，未進行背景重試）');
             return;
           }
           if (res.ok) {
             const raw = res.text || '';
             const m = raw.match(/\{[\s\S]*\}/);
             if (!m) {
-              reportApiFormatOrTruncation('PD01 企業情境抽題', res, 'JSON 格式解析失敗（未找到 JSON 區塊，不重試）');
+              reportApiFormatOrTruncation('PD01 企業情境抽題', res, 'Missing JSON object in response');
               return;
             }
             let parsed = null;
             try {
               parsed = JSON.parse(m[0]);
             } catch (parseErr) {
-              reportApiFormatOrTruncation('PD01 企業情境抽題', res, `JSON.parse 失敗：${parseErr.message}（不重試）`);
+              reportApiFormatOrTruncation('PD01 企業情境抽題', res, parseErr.message);
               return;
             }
             if (parsed && parsed.roleContext) {
@@ -5170,7 +5223,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
               showToast(`✨ AI 已為「${selectedCase.title}」生成全新台灣企業決策情境！`);
               return;
             }
-            reportApiFormatOrTruncation('PD01 企業情境抽題', res, 'JSON 缺少必要欄位 roleContext（不重試）');
+            reportApiFormatOrTruncation('PD01 企業情境抽題', res, 'Missing required field "roleContext" in JSON');
             return;
           }
         } catch (e) {
@@ -5231,21 +5284,21 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
             generationConfig: { temperature: 1.05 }
           }, { taskCategory: 'light', tokenTier: 'general', taskLabel: 'M-10 破框主題抽題' });
           if (res.finishReason === 'MAX_TOKENS') {
-            reportApiFormatOrTruncation('M-10 破框主題抽題', res, '輸出達 MAX_TOKENS 截斷（不重試）');
+            reportApiFormatOrTruncation('M-10 破框主題抽題', res, 'MAX_TOKENS_TRUNCATED（輸出達上限被截斷，未進行背景重試）');
             return;
           }
           if (res.ok) {
             const raw = res.text || '';
             const m = raw.match(/\{[\s\S]*\}/);
             if (!m) {
-              reportApiFormatOrTruncation('M-10 破框主題抽題', res, 'JSON 格式解析失敗（未找到 JSON 區塊，不重試）');
+              reportApiFormatOrTruncation('M-10 破框主題抽題', res, 'Missing JSON object in response');
               return;
             }
             let parsed = null;
             try {
               parsed = JSON.parse(m[0]);
             } catch (parseErr) {
-              reportApiFormatOrTruncation('M-10 破框主題抽題', res, `JSON.parse 失敗：${parseErr.message}（不重試）`);
+              reportApiFormatOrTruncation('M-10 破框主題抽題', res, parseErr.message);
               return;
             }
             if (parsed && parsed.obj && parsed.change) {
@@ -5259,7 +5312,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
               showToast(`✨ AI 破框抽題：${labInputs.m10_object}`);
               return;
             }
-            reportApiFormatOrTruncation('M-10 破框主題抽題', res, 'JSON 缺少必要欄位 obj/change（不重試）');
+            reportApiFormatOrTruncation('M-10 破框主題抽題', res, 'Missing required fields "obj" or "change" in JSON');
             return;
           }
         } catch (e) {
@@ -5517,38 +5570,99 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     }
 
     function setActiveAiModel(modelName) {
-      activeAiModel = modelName;
+      activeAiModel = ALLOWED_GEMINI_MODELS.includes(modelName) ? modelName : 'gemini-3.8-flash';
+      try { localStorage.setItem(STORAGE_KEY_MODEL, activeAiModel); } catch (_) {}
+
+      const selAi = document.getElementById('ai-model-select');
+      const selGlobal = document.getElementById('global-model-select');
+      if (selAi && selAi.value !== activeAiModel) selAi.value = activeAiModel;
+      if (selGlobal && selGlobal.value !== activeAiModel) selGlobal.value = activeAiModel;
+
+      syncModelAndThinkingControlsUI();
       updateApiKeyBadge();
-      showToast(`已切換文字模型為 ${modelName}`);
+      renderTokenUsageMonitor();
+
+      const shortNote = activeAiModel === 'gemini-3.8-flash'
+        ? 'gemini-3.8-flash（省錢首選｜2026/12/31 前半價，自動略過 thinkingConfig）'
+        : 'gemini-4-hydrogen（深度推理專用，已啟用 thinkingLevel 智慧分級）';
+      showToast(`已切換模型為 ${shortNote}`);
     }
 
     function setThinkingLevelMode(mode) {
-      const allowed = ['AUTO', 'LOW', 'MEDIUM', 'HIGH'];
-      activeThinkingMode = allowed.includes(mode) ? mode : 'AUTO';
+      activeThinkingMode = ALLOWED_THINKING_MODES.includes(mode) ? mode : 'AUTO';
+      try { localStorage.setItem(STORAGE_KEY_THINKING, activeThinkingMode); } catch (_) {}
+
       const selAi = document.getElementById('ai-thinking-select');
       const selGlobal = document.getElementById('global-thinking-select');
       if (selAi && selAi.value !== activeThinkingMode) selAi.value = activeThinkingMode;
       if (selGlobal && selGlobal.value !== activeThinkingMode) selGlobal.value = activeThinkingMode;
+
+      syncModelAndThinkingControlsUI();
+
       const labelMap = {
-        AUTO: '自動分級 (依任務智慧切換 LOW / MEDIUM / HIGH)',
-        LOW: 'LOW (極速最省 Token)',
-        MEDIUM: 'MEDIUM (均衡品質與成本)',
-        HIGH: 'HIGH (高風險深度推理)'
+        AUTO: '自動分級 (推薦省錢：輕量 LOW / 一般報告 MEDIUM / 深度稽核 HIGH)',
+        LOW: 'LOW (極速最省)',
+        MEDIUM: 'MEDIUM (均衡)',
+        HIGH: 'HIGH (深度推理)'
       };
-      showToast(`思考層級已設為：${labelMap[activeThinkingMode]}`);
+      if (activeAiModel !== 'gemini-4-hydrogen') {
+        showToast(`已記憶思考層級「${activeThinkingMode}」（目前為 ${activeAiModel}，API 不帶入 thinkingConfig 以確保相容）`);
+      } else {
+        showToast(`gemini-4-hydrogen 思考層級已設為：${labelMap[activeThinkingMode]}`);
+      }
+    }
+
+    function syncModelAndThinkingControlsUI() {
+      const selAiModel = document.getElementById('ai-model-select');
+      const selGlobalModel = document.getElementById('global-model-select');
+      if (selAiModel && selAiModel.value !== activeAiModel) selAiModel.value = activeAiModel;
+      if (selGlobalModel && selGlobalModel.value !== activeAiModel) selGlobalModel.value = activeAiModel;
+
+      const selAiThink = document.getElementById('ai-thinking-select');
+      const selGlobalThink = document.getElementById('global-thinking-select');
+      if (selAiThink && selAiThink.value !== activeThinkingMode) selAiThink.value = activeThinkingMode;
+      if (selGlobalThink && selGlobalThink.value !== activeThinkingMode) selGlobalThink.value = activeThinkingMode;
+
+      const isHydrogen = activeAiModel === 'gemini-4-hydrogen';
+      const compatHint = document.getElementById('global-thinking-compat-hint');
+      const aiThinkWrap = document.getElementById('ai-thinking-wrap');
+      const globalThinkWrap = document.getElementById('global-thinking-wrap');
+
+      if (compatHint) {
+        compatHint.textContent = isHydrogen ? '(已生效)' : '(僅 4-hydrogen 套用)';
+      }
+      if (aiThinkWrap) {
+        aiThinkWrap.classList.toggle('opacity-65', !isHydrogen);
+      }
+      if (globalThinkWrap) {
+        globalThinkWrap.classList.toggle('opacity-75', !isHydrogen);
+      }
+
+      const rateBadge = document.getElementById('model-rate-spec-badge');
+      if (rateBadge) {
+        const spec = getModelPricingSpec(activeAiModel);
+        if (activeAiModel === 'gemini-3.8-flash') {
+          rateBadge.innerHTML = spec.isPromo
+            ? `<span>目前計費（<strong>gemini-3.8-flash</strong> 2026/12/31 前半價優惠）：輸入 <strong>$0.75 / 1M</strong> · 輸出+思考 <strong>$3.75 / 1M</strong>（1 USD = 32.5 TWD）</span><span class="text-amber-300/90">附註：2027/01/01 起調整為與 4-hydrogen 同價（$1.50 / $7.50）</span>`
+            : `<span>目前計費（<strong>gemini-3.8-flash</strong> 2027/01/01 起正式費率）：輸入 <strong>$1.50 / 1M</strong> · 輸出+思考 <strong>$7.50 / 1M</strong>（1 USD = 32.5 TWD）</span>`;
+        } else {
+          rateBadge.innerHTML = `<span>目前計費（<strong>gemini-4-hydrogen</strong> 官方費率）：輸入 <strong>$1.50 / 1M</strong> · 輸出+思考 <strong>$7.50 / 1M</strong>（1 USD = 32.5 TWD）</span><span class="text-emerald-300/90">省錢提示：一般對話與草稿可切換至 gemini-3.8-flash 享 2026/12/31 前半價</span>`;
+        }
+      }
     }
 
     function isHighRiskDeepAuditText(str) {
-      return /G1[–\-~至]G5|資料驗證閘門|法務審查|合規審查|深度稽核|風險稽核|高風險稽核|分離預測[／/]決策[／/]執行|五維度百分制評分/i.test(String(str || ''));
+      return /G1[–\-~至]G5|資料驗證閘門|法務審查|合規審查|深度稽核|風險稽核|高風險稽核|跨表推理|複雜推理|分離預測[／/]決策[／/]執行|五維度百分制評分/i.test(String(str || ''));
     }
 
     function resolveThinkingAndTokenConfig(options = {}, promptPreview = '') {
-      const VALID_GEMINI4_LEVELS = ['LOW', 'MEDIUM', 'HIGH', 'XHIGH'];
+      // 嚴格僅允許 gemini-4-hydrogen 支援之合法層級，絕不使用舊版 thinkingBudget 或 "MINIMAL"
+      const VALID_HYDROGEN_LEVELS = ['LOW', 'MEDIUM', 'HIGH'];
       const taskCategory = options.taskCategory || 'light'; // 'light' | 'report' | 'deep_audit'
-      const tokenTier = options.tokenTier || 'chat'; // 'chat' | 'general' | 'long_report'
+      const tokenTier = options.tokenTier || 'chat'; // 'chat' (8192) | 'general' (16384) | 'long_report' (32768)
 
       let level = 'LOW';
-      if (activeThinkingMode !== 'AUTO' && VALID_GEMINI4_LEVELS.includes(activeThinkingMode)) {
+      if (activeThinkingMode !== 'AUTO' && VALID_HYDROGEN_LEVELS.includes(activeThinkingMode)) {
         level = activeThinkingMode;
       } else {
         if (taskCategory === 'deep_audit' || isHighRiskDeepAuditText(promptPreview)) {
@@ -5565,11 +5679,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         general: 16384,
         long_report: 32768
       };
-      let maxOutputTokens = maxTokensMap[tokenTier] || 8192;
-      // 若使用者手動強制開啟 HIGH 深度推理於輕量對話，自動拉高至 16384 避免思考吃光輸出額度
-      if (level === 'HIGH' && maxOutputTokens < 16384) {
-        maxOutputTokens = 16384;
-      }
+      const maxOutputTokens = maxTokensMap[tokenTier] || 8192;
 
       return { thinkingLevel: level, maxOutputTokens };
     }
@@ -5589,14 +5699,16 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     }
 
     function recordTokenUsage(usageMetadata, meta = {}) {
+      const modelUsed = meta.model || activeAiModel;
+      const pricing = getModelPricingSpec(modelUsed);
       const promptTokens = Number(usageMetadata?.promptTokenCount || 0);
       const thoughtsTokens = Number(usageMetadata?.thoughtsTokenCount || 0);
       const outputTokens = Number(usageMetadata?.candidatesTokenCount || 0);
 
       const callUsd =
-        (promptTokens / 1000000) * GEMINI_PRICING.inputUsdPer1M +
-        ((thoughtsTokens + outputTokens) / 1000000) * GEMINI_PRICING.outputAndThoughtUsdPer1M;
-      const callTwd = callUsd * GEMINI_PRICING.usdToTwd;
+        (promptTokens / 1000000) * pricing.inputUsdPer1M +
+        ((thoughtsTokens + outputTokens) / 1000000) * pricing.outputAndThoughtUsdPer1M;
+      const callTwd = callUsd * pricing.usdToTwd;
 
       tokenUsageStats.calls += 1;
       tokenUsageStats.totalPrompt += promptTokens;
@@ -5610,10 +5722,10 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         outputTokens,
         callUsd,
         callTwd,
-        thinkingLevel: meta.thinkingLevel || 'LOW',
+        thinkingLevel: meta.thinkingLevel || 'N/A',
         finishReason: meta.finishReason || 'STOP',
         taskLabel: meta.taskLabel || 'API 請求',
-        model: meta.model || activeAiModel
+        model: modelUsed
       };
 
       renderTokenUsageMonitor();
@@ -5629,12 +5741,14 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
           lastBox.innerHTML = `<span class="text-[#94A3B8]">本次：尚無呼叫</span>`;
         } else {
           const lc = tokenUsageStats.lastCall;
+          const shortModel = lc.model === 'gemini-3.8-flash' ? '3.8-flash' : '4-hydrogen';
+          const levelTag = lc.model === 'gemini-4-hydrogen' ? `${shortModel}·${lc.thinkingLevel}` : shortModel;
           const reasonBadge = lc.finishReason === 'MAX_TOKENS'
             ? `<span class="px-1.5 py-0.5 rounded bg-red-600 text-white font-bold">${escapeHtml(lc.finishReason)}</span>`
             : `<span class="px-1.5 py-0.5 rounded bg-emerald-600/30 text-emerald-300 border border-emerald-500/40">${escapeHtml(lc.finishReason)}</span>`;
           lastBox.innerHTML = `
-            <span class="text-[#E5C068] font-bold">[${escapeHtml(lc.thinkingLevel)}]</span>
-            <span>本次(${escapeHtml(lc.taskLabel)})：輸入 ${lc.promptTokens.toLocaleString()} · 思考 ${lc.thoughtsTokens.toLocaleString()} · 輸出 ${lc.outputTokens.toLocaleString()}</span>
+            <span class="text-[#E5C068] font-bold">[${escapeHtml(levelTag)}]</span>
+            <span>本次：輸入 ${lc.promptTokens.toLocaleString()} / 思考 ${lc.thoughtsTokens.toLocaleString()} / 輸出 ${lc.outputTokens.toLocaleString()}</span>
             <span class="text-emerald-300 font-bold">｜ ${formatTwdCurrency(lc.callTwd)}</span>
             ${reasonBadge}
           `;
@@ -5643,7 +5757,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
       if (totalBox) {
         totalBox.innerHTML = `
-          <span>累計 (${tokenUsageStats.calls}次)：輸入 ${tokenUsageStats.totalPrompt.toLocaleString()} · 思考 ${tokenUsageStats.totalThoughts.toLocaleString()} · 輸出 ${tokenUsageStats.totalOutput.toLocaleString()}</span>
+          <span>累計 (${tokenUsageStats.calls}次)：輸入 ${tokenUsageStats.totalPrompt.toLocaleString()} / 思考 ${tokenUsageStats.totalThoughts.toLocaleString()} / 輸出 ${tokenUsageStats.totalOutput.toLocaleString()}</span>
           <span class="font-bold text-amber-300">｜ 預估 ${formatTwdCurrency(tokenUsageStats.totalTwd)}</span>
         `;
       }
@@ -5653,7 +5767,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
           adminMirror.textContent = '尚無 API 呼叫紀錄';
         } else {
           const lc = tokenUsageStats.lastCall;
-          adminMirror.textContent = `本次 [${lc.thinkingLevel} / ${lc.finishReason}] 輸入 ${lc.promptTokens} · 思考 ${lc.thoughtsTokens} · 輸出 ${lc.outputTokens} (${formatTwdCurrency(lc.callTwd)}) ｜ 累計 ${formatTwdCurrency(tokenUsageStats.totalTwd)}`;
+          adminMirror.textContent = `本次 [${lc.model} / ${lc.thinkingLevel} / ${lc.finishReason}] 輸入 ${lc.promptTokens} / 思考 ${lc.thoughtsTokens} / 輸出 ${lc.outputTokens} (${formatTwdCurrency(lc.callTwd)}) ｜ 累計 ${formatTwdCurrency(tokenUsageStats.totalTwd)}`;
         }
       }
     }
@@ -5673,7 +5787,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       showToast('已歸零本工作階段 Token 與台幣費用統計');
     }
 
-    function showApiDiagnosticBanner(title, finishReason, usageMetadata, extraNote = '') {
+    function showApiDiagnosticBanner(title, finishReason, usageMetadata, parseError = 'NONE') {
       const banner = document.getElementById('api-diagnostic-banner');
       const titleEl = document.getElementById('api-diagnostic-title');
       const detailEl = document.getElementById('api-diagnostic-detail');
@@ -5688,9 +5802,9 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       });
 
       if (titleEl) {
-        titleEl.innerHTML = `<i data-lucide="alert-octagon" class="w-4 h-4 text-red-400 shrink-0"></i><span>${escapeHtml(title)}（已阻擋自動重試以防止燒雙倍錢）</span>`;
+        titleEl.innerHTML = `<i data-lucide="alert-octagon" class="w-4 h-4 text-red-400 shrink-0"></i><span>${escapeHtml(title)}（已停止背景自動重試以防止燒雙倍錢）</span>`;
       }
-      detailEl.textContent = `finishReason: "${finishReason || 'UNKNOWN'}" ｜ usageMetadata: ${usageSummary}${extraNote ? ' ｜ 原因：' + extraNote : ''}`;
+      detailEl.textContent = `finishReason: "${finishReason || 'UNKNOWN'}" ｜ parse_error: "${parseError || 'NONE'}" ｜ usageMetadata: ${usageSummary}`;
       banner.classList.remove('hidden');
       if (window.lucide) window.lucide.createIcons();
     }
@@ -5699,11 +5813,12 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       document.getElementById('api-diagnostic-banner')?.classList.add('hidden');
     }
 
-    function reportApiFormatOrTruncation(taskLabel, apiRes, reasonMsg) {
+    function reportApiFormatOrTruncation(taskLabel, apiRes, parseErrorMsg) {
       const fReason = apiRes?.finishReason || 'UNKNOWN';
       const uMeta = apiRes?.usageMetadata || {};
-      showApiDiagnosticBanner(`⚠️ 【${taskLabel}】輸出截斷或格式解析失敗`, fReason, uMeta, reasonMsg);
-      showToast(`⚠️ ${taskLabel}：${reasonMsg} (finishReason=${fReason})`);
+      const pErr = parseErrorMsg || (fReason === 'MAX_TOKENS' ? 'MAX_TOKENS_TRUNCATED' : 'FORMAT_PARSE_FAILED');
+      showApiDiagnosticBanner(`⚠️ 【${taskLabel}】輸出截斷或格式解析失敗`, fReason, uMeta, pErr);
+      showToast(`⚠️ ${taskLabel}：finishReason=${fReason}, parse_error=${pErr}`);
     }
 
     function renderAiLab() {
@@ -5713,12 +5828,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         badgeEl.textContent = `${skill.code} ${skill.title} v${skill.version}`;
       }
 
-      const modelSel = document.getElementById('ai-model-select');
-      if (modelSel && modelSel.value !== activeAiModel) modelSel.value = activeAiModel;
-      const thinkSel = document.getElementById('ai-thinking-select');
-      if (thinkSel && thinkSel.value !== activeThinkingMode) thinkSel.value = activeThinkingMode;
-      const globalThinkSel = document.getElementById('global-thinking-select');
-      if (globalThinkSel && globalThinkSel.value !== activeThinkingMode) globalThinkSel.value = activeThinkingMode;
+      syncModelAndThinkingControlsUI();
 
       const synthLbl = document.getElementById('btn-synthesize-label');
       if (synthLbl && skill) {
@@ -5795,28 +5905,12 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
       }
     }
 
-    async function fetchWithBackoff(url, options, retries = 1) {
-      let lastErr;
-      for (let i = 0; i <= retries; i++) {
-        try {
-          const res = await fetch(url, options);
-          if (res.status !== 429 && res.status < 500) return res;
-          if (i === retries) return res;
-        } catch (err) {
-          lastErr = err;
-          if (i === retries) throw err;
-        }
-        await new Promise(r => setTimeout(r, 800 * Math.pow(2, i)));
-      }
-      throw lastErr;
-    }
-
     async function callGeminiTextApi(payload, options = {}) {
       const apiKey = userGeminiApiKey.trim();
-      const model = activeAiModel || 'gemini-4-hydrogen';
+      const model = ALLOWED_GEMINI_MODELS.includes(activeAiModel) ? activeAiModel : 'gemini-3.8-flash';
       const taskLabel = options.taskLabel || 'AI 任務';
 
-      // 取最後一段使用者文字輔助自動分級判斷
+      // 取最後一段使用者輸入輔助智慧自動分級判斷
       const lastContentText = (payload?.contents || [])
         .map(c => (c?.parts || []).map(p => p?.text || '').join(' '))
         .join('\n')
@@ -5824,19 +5918,20 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
       const { thinkingLevel, maxOutputTokens } = resolveThinkingAndTokenConfig(options, lastContentText);
 
-      // 清理舊版不支援參數（嚴禁傳入 thinkingBudget 或 "MINIMAL"）
+      // 嚴格清理舊版參數：絕對禁止 thinkingBudget 或 "MINIMAL"
       const cleanCallerGenConfig = { ...(payload?.generationConfig || {}) };
       delete cleanCallerGenConfig.thinkingBudget;
+      delete cleanCallerGenConfig.thinkingConfig;
 
       const finalGenConfig = {
         ...cleanCallerGenConfig,
         maxOutputTokens
       };
 
-      // 對 gemini-4 系列（含預設 gemini-4-hydrogen）強制明確設定合法 thinkingConfig.thinkingLevel
-      if (model.startsWith('gemini-4')) {
+      // 嚴格相容性規則：僅在模型為 gemini-4-hydrogen 時加入 thinkingConfig.thinkingLevel
+      if (model === 'gemini-4-hydrogen') {
         finalGenConfig.thinkingConfig = {
-          thinkingLevel // 嚴格限定 "LOW" | "MEDIUM" | "HIGH" | "XHIGH"
+          thinkingLevel // 嚴格限定 "LOW" | "MEDIUM" | "HIGH"
         };
       }
 
@@ -5845,45 +5940,80 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         generationConfig: finalGenConfig
       };
 
+      // 所有 API 請求 URL 統一動態帶入使用者所選的模型名稱
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
       const headers = { 'Content-Type': 'application/json' };
       if (apiKey) headers['x-goog-api-key'] = apiKey;
 
-      // 單次直呼，避免收到 MAX_TOKENS 或空回應後背景自動重試／切換模型燒雙倍錢
+      // 單次直呼，絕不在背景自動重試燒雙倍錢
       const resp = await fetch(url, {
         method: 'POST',
         headers,
         body: JSON.stringify(finalPayload)
       });
 
-      const data = await resp.json().catch(() => ({}));
+      let rawBodyText = '';
+      let data = {};
+      let httpJsonParseError = null;
+      try {
+        rawBodyText = await resp.text();
+        data = rawBodyText ? JSON.parse(rawBodyText) : {};
+      } catch (pErr) {
+        httpJsonParseError = pErr.message || 'Invalid HTTP JSON response';
+      }
+
       const finishReason = data?.candidates?.[0]?.finishReason || (resp.ok ? 'STOP' : `HTTP_${resp.status}`);
       const usageMetadata = data?.usageMetadata || null;
+      const effectiveLevelLabel = model === 'gemini-4-hydrogen' ? thinkingLevel : 'OFF';
 
       if (usageMetadata) {
         recordTokenUsage(usageMetadata, {
-          thinkingLevel: model.startsWith('gemini-4') ? thinkingLevel : 'N/A',
+          thinkingLevel: effectiveLevelLabel,
           finishReason,
           taskLabel,
           model
         });
       }
 
-      const outputText = extractNonThoughtText(data);
-
-      if (finishReason === 'MAX_TOKENS') {
+      if (httpJsonParseError) {
         showApiDiagnosticBanner(
-          `⚠️ 【${taskLabel}】回傳達 MAX_TOKENS 上限`,
+          `⚠️ 【${taskLabel}】API 回應 JSON 解析失敗`,
           finishReason,
           usageMetadata,
-          `thinkingLevel=${thinkingLevel}, maxOutputTokens=${maxOutputTokens}`
+          httpJsonParseError
         );
         return {
           ok: false,
           status: resp.status,
           modelUsed: model,
-          thinkingLevel,
+          thinkingLevel: effectiveLevelLabel,
           finishReason,
+          parse_error: httpJsonParseError,
+          usageMetadata,
+          text: '',
+          result: data,
+          error: `JSON 解析失敗 (${httpJsonParseError})`
+        };
+      }
+
+      // 過濾掉 part.thought === true 的思考區塊，只拼接真正的輸出文字
+      const outputText = extractNonThoughtText(data);
+
+      if (finishReason === 'MAX_TOKENS') {
+        const truncErr = `MAX_TOKENS_TRUNCATED (model=${model}, thinkingLevel=${effectiveLevelLabel}, maxOutputTokens=${maxOutputTokens})`;
+        showApiDiagnosticBanner(
+          `⚠️ 【${taskLabel}】回傳達 MAX_TOKENS 上限`,
+          finishReason,
+          usageMetadata,
+          truncErr
+        );
+        return {
+          ok: false,
+          status: resp.status,
+          modelUsed: model,
+          thinkingLevel: effectiveLevelLabel,
+          finishReason,
+          parse_error: truncErr,
           usageMetadata,
           text: outputText,
           result: data,
@@ -5896,33 +6026,34 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
           ok: true,
           status: resp.status,
           modelUsed: model,
-          thinkingLevel,
+          thinkingLevel: effectiveLevelLabel,
           finishReason,
+          parse_error: null,
           usageMetadata,
           text: outputText,
           result: data
         };
       }
 
-      if (resp.ok && !outputText) {
-        showApiDiagnosticBanner(
-          `⚠️ 【${taskLabel}】未取得非思考輸出文字`,
-          finishReason,
-          usageMetadata,
-          '回傳內容不含有效輸出區塊（不進行背景重試）'
-        );
-      }
+      const emptyErr = data?.error?.message || 'EMPTY_NON_THOUGHT_OUTPUT';
+      showApiDiagnosticBanner(
+        `⚠️ 【${taskLabel}】API 未回傳有效輸出內容`,
+        finishReason,
+        usageMetadata,
+        emptyErr
+      );
 
       return {
         ok: false,
         status: resp.status,
         modelUsed: model,
-        thinkingLevel,
+        thinkingLevel: effectiveLevelLabel,
         finishReason,
+        parse_error: emptyErr,
         usageMetadata,
         text: '',
         result: data,
-        error: data?.error?.message || `無有效文字輸出 (finishReason=${finishReason}, HTTP ${resp.status})`
+        error: `${emptyErr} (finishReason=${finishReason}, HTTP ${resp.status})`
       };
     }
 
@@ -5962,18 +6093,16 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
         if (res.finishReason === 'MAX_TOKENS') {
           const u = res.usageMetadata || {};
-          const diagNote = `\n\n---\n> ⚠️ **輸出截斷診斷（已停止自動重試）**\n> - **finishReason**: \`${res.finishReason}\`（思考層級：\`${res.thinkingLevel}\`）\n> - **usageMetadata**: 輸入 \`${u.promptTokenCount || 0}\` · 思考 \`${u.thoughtsTokenCount || 0}\` · 輸出 \`${u.candidatesTokenCount || 0}\` Tokens`;
+          const diagNote = `\n\n---\n> ⚠️ **輸出截斷透明診斷（已停止自動重試）**\n> - **finishReason**: \`${res.finishReason}\`\n> - **parse_error**: \`${res.parse_error || 'MAX_TOKENS_TRUNCATED'}\`\n> - **usageMetadata**: \`${JSON.stringify({ promptTokenCount: u.promptTokenCount || 0, thoughtsTokenCount: u.thoughtsTokenCount || 0, candidatesTokenCount: u.candidatesTokenCount || 0 })}\``;
           aiChatHistory.push({
             role: 'model',
-            parts: [{ text: (res.text ? res.text : '⚠️ 本次回覆因思考或輸出達到 `MAX_TOKENS` 上限而中斷。') + diagNote }]
+            parts: [{ text: (res.text ? res.text : '⚠️ 本次回覆達到 `MAX_TOKENS` 上限而截斷。') + diagNote }]
           });
         } else if (!res.ok) {
-          const uInfo = res.usageMetadata
-            ? `\n- **finishReason**: \`${res.finishReason}\`\n- **usageMetadata**: \`${JSON.stringify(res.usageMetadata)}\``
-            : '';
+          const diagFields = `\n- **finishReason**: \`${res.finishReason || 'ERROR'}\`\n- **parse_error**: \`${res.parse_error || res.error}\`\n- **usageMetadata**: \`${JSON.stringify(res.usageMetadata || {})}\``;
           aiChatHistory.push({
             role: 'model',
-            parts: [{ text: `⚠️ 無法完成 Gemini API 請求（${res.modelUsed || activeAiModel}）：${res.error}${uInfo}\n\n請確認右上角「已套用自訂 API Key」為有效之 Google AI Studio 金鑰。` }]
+            parts: [{ text: `⚠️ 無法完成 Gemini API 請求（${res.modelUsed || activeAiModel}）：${res.error}${diagFields}\n\n請確認右上角「已套用自訂 API Key」為有效之 Google AI Studio 金鑰。` }]
           });
         } else {
           aiChatHistory.push({ role: 'model', parts: [{ text: res.text }] });
@@ -6635,17 +6764,18 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
 
         if (res.finishReason === 'MAX_TOKENS') {
           if (res.text) {
-            syncCanvasText(`${res.text.trim()}\n\n---\n> ⚠️ **診斷通知**：本次長篇報告回傳 \`finishReason: MAX_TOKENS\`（未背景重試以節省費用），\`usageMetadata\`：\`${JSON.stringify(res.usageMetadata || {})}\``);
+            syncCanvasText(`${res.text.trim()}\n\n---\n> ⚠️ **透明診斷通知**：\`finishReason: "${res.finishReason}"\` ｜ \`parse_error: "${res.parse_error || 'MAX_TOKENS_TRUNCATED'}"\` ｜ \`usageMetadata: ${JSON.stringify(res.usageMetadata || {})}\``);
             setProposalViewMode('preview');
           }
-          showToast(`⚠️ 報告達 MAX_TOKENS 截斷，已於上方監控條顯示 finishReason 與 usageMetadata`);
+          showToast(`⚠️ 報告達 MAX_TOKENS 截斷，已於上方狀態條顯示 finishReason 與 usageMetadata`);
         } else if (!res.ok) {
           showToast(`彙整失敗：${res.error}`);
         } else {
           const fullText = res.text.trim();
           syncCanvasText(fullText);
           setProposalViewMode('preview');
-          showToast(`已完成完整報告（${res.modelUsed} · 思考層級 ${res.thinkingLevel}），可直接匯出 Word / PDF / PPT！`);
+          const modeInfo = res.modelUsed === 'gemini-4-hydrogen' ? `${res.modelUsed} · 思考 ${res.thinkingLevel}` : res.modelUsed;
+          showToast(`已完成完整報告（${modeInfo}），可直接匯出 Word / PDF / PPT！`);
         }
       } catch (err) {
         showToast(`連線失敗：${err.message}`);
@@ -6803,7 +6933,7 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
         const imageModels = ['gemini-3.1-flash-image-preview', 'gemini-2.5-flash-image-preview', 'gemini-3.1-flash-image'];
         for (const mName of imageModels) {
           const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${mName}:generateContent?key=${encodeURIComponent(apiKey)}`;
-          const response = await fetchWithBackoff(apiUrl, {
+          const response = await fetch(apiUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
             body: JSON.stringify({
@@ -6812,15 +6942,23 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
             })
           });
           const result = await response.json().catch(() => ({}));
+          if (result?.usageMetadata) {
+            recordTokenUsage(result.usageMetadata, {
+              thinkingLevel: 'IMG',
+              finishReason: result?.candidates?.[0]?.finishReason || `HTTP_${response.status}`,
+              taskLabel: 'AI 視覺生圖',
+              model: activeAiModel
+            });
+          }
           const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
           if (response.ok && part) {
             return { ok: true, url: `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}` };
           }
-          if (response.status !== 404 && response.status !== 400) {
+          if (response.status !== 404) {
             return { ok: false, status: response.status, error: result?.error?.message || '生圖失敗' };
           }
         }
-        return { ok: false, status: 400, error: '請確認 API Key 支援 Gemini Image 生圖模型' };
+        return { ok: false, status: 404, error: '請確認 API Key 支援 Gemini Image 生圖模型' };
       };
 
       try {
@@ -6842,13 +6980,13 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
           }, { taskCategory: 'light', tokenTier: 'general', taskLabel: 'M01 四張空間分鏡規劃' });
 
           if (planRes.finishReason === 'MAX_TOKENS') {
-            reportApiFormatOrTruncation('M01 四張空間分鏡規劃', planRes, '分鏡 JSON 達 MAX_TOKENS 截斷（已停止生圖與重試）');
+            reportApiFormatOrTruncation('M01 四張空間分鏡規劃', planRes, 'MAX_TOKENS_TRUNCATED（分鏡 JSON 被截斷，已停止生圖與重試）');
             return;
           }
           if (planRes.ok) {
             const jsonMatch = (planRes.text || '').match(/\[[\s\S]*\]/);
             if (!jsonMatch) {
-              reportApiFormatOrTruncation('M01 四張空間分鏡規劃', planRes, '分鏡 JSON 陣列格式解析失敗（已停止重試）');
+              reportApiFormatOrTruncation('M01 四張空間分鏡規劃', planRes, 'Missing JSON array in response');
               return;
             }
             try {
@@ -6861,11 +6999,11 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
                   englishPrompt: String(p.englishPrompt || '').trim()
                 }));
               } else {
-                reportApiFormatOrTruncation('M01 四張空間分鏡規劃', planRes, '分鏡 JSON 數量不符預期 4 張（已停止重試）');
+                reportApiFormatOrTruncation('M01 四張空間分鏡規劃', planRes, `Expected 4 shot items, got ${Array.isArray(parsed) ? parsed.length : 0}`);
                 return;
               }
             } catch (parseErr) {
-              reportApiFormatOrTruncation('M01 四張空間分鏡規劃', planRes, `JSON.parse 失敗：${parseErr.message}（已停止重試）`);
+              reportApiFormatOrTruncation('M01 四張空間分鏡規劃', planRes, parseErr.message);
               return;
             }
           }
@@ -6920,13 +7058,13 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
           }, { taskCategory: 'light', tokenTier: 'general', taskLabel: 'M-10 雙概念圖分鏡規劃' });
 
           if (planRes.finishReason === 'MAX_TOKENS') {
-            reportApiFormatOrTruncation('M-10 雙概念圖分鏡規劃', planRes, '雙概念圖 JSON 達 MAX_TOKENS 截斷（已停止生圖與重試）');
+            reportApiFormatOrTruncation('M-10 雙概念圖分鏡規劃', planRes, 'MAX_TOKENS_TRUNCATED（雙概念圖 JSON 被截斷，已停止生圖與重試）');
             return;
           }
           if (planRes.ok) {
             const jsonMatch = (planRes.text || '').match(/\[[\s\S]*\]/);
             if (!jsonMatch) {
-              reportApiFormatOrTruncation('M-10 雙概念圖分鏡規劃', planRes, '雙概念圖 JSON 陣列格式解析失敗（已停止重試）');
+              reportApiFormatOrTruncation('M-10 雙概念圖分鏡規劃', planRes, 'Missing JSON array in response');
               return;
             }
             try {
@@ -6947,11 +7085,11 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
                   }
                 ];
               } else {
-                reportApiFormatOrTruncation('M-10 雙概念圖分鏡規劃', planRes, '雙概念圖 JSON 數量不足 2 張（已停止重試）');
+                reportApiFormatOrTruncation('M-10 雙概念圖分鏡規劃', planRes, `Expected 2 diagram items, got ${Array.isArray(parsed) ? parsed.length : 0}`);
                 return;
               }
             } catch (parseErr) {
-              reportApiFormatOrTruncation('M-10 雙概念圖分鏡規劃', planRes, `JSON.parse 失敗：${parseErr.message}（已停止重試）`);
+              reportApiFormatOrTruncation('M-10 雙概念圖分鏡規劃', planRes, parseErr.message);
               return;
             }
           }
@@ -7859,6 +7997,8 @@ description: 以五階段感知、預測、模擬、行動、學習引導學員�
     // ==================== 18. BOOTSTRAP ====================
     try {
       initMermaidOnce();
+      syncModelAndThinkingControlsUI();
+      renderTokenUsageMonitor();
       renderAll();
       if (window.lucide) window.lucide.createIcons();
     } catch (e) {
